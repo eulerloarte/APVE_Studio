@@ -1,0 +1,965 @@
+{
+  "normalizedBrief": {
+    "schemaVersion": "1.0.0",
+    "brief": {
+      "schemaVersion": "1.0.0",
+      "topic": "Automatización",
+      "objective": "Explicar el ciclo de alertas",
+      "audience": "Operadores",
+      "language": "es-PE",
+      "targetDurationSeconds": 4,
+      "mode": "ASSISTED",
+      "executionPolicy": "REVIEW_REQUIRED",
+      "script": "La automatización procesa el 30% de las alertas. La API publica datos. Datos confiables.",
+      "audioMode": "imported",
+      "importedAudio": {
+        "id": "voice-source:c87ba96d1d6a862ff3d58496cc88f513",
+        "uri": "audio/generated/voice.wav",
+        "sha256": "fb3ef7b305fed3590e02255ee2685622f575ba6485b9b7d94eed74de4d6f6b52",
+        "mediaType": "audio/wav",
+        "byteSize": 373124
+      },
+      "narrativeProfile": {
+        "typologies": [
+          "programacion",
+          "visualizacion-de-datos",
+          "hibrido"
+        ],
+        "pronunciation": [
+          {
+            "term": "API",
+            "spoken": "a pe i"
+          }
+        ],
+        "captions": {
+          "enabled": false
+        },
+        "claims": [
+          {
+            "key": "procesamiento-alertas",
+            "statement": "La automatización procesa el 30% de las alertas.",
+            "kind": "FACT",
+            "entities": [
+              "automatización",
+              "alertas"
+            ]
+          }
+        ]
+      }
+    },
+    "requiredConstraints": {
+      "durationStrict": true,
+      "toleranceUs": 1000000,
+      "audioMode": "imported",
+      "constraints": []
+    },
+    "preferences": {
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "aspectRatio": "9:16"
+      },
+      "speed": 1,
+      "captions": {
+        "enabled": false,
+        "maxCharacters": 42
+      },
+      "factualPolicy": "VERIFY_GENERATED",
+      "mix": "off"
+    },
+    "derived": {
+      "targetUs": 4000000,
+      "aspectRatio": "9:16",
+      "unavailable": [
+        "named-emphasis",
+        "ssml",
+        "timed-effects",
+        "custom-mix",
+        "caption-render-placement"
+      ]
+    }
+  },
+  "narrativePlan": {
+    "schemaVersion": "1.0.0",
+    "revision": 1,
+    "plan": {
+      "schemaVersion": "1.0.0",
+      "title": "Automatización",
+      "narrative": "Explicar el ciclo de alertas",
+      "scenes": [
+        {
+          "id": "scene-1",
+          "narrativePurpose": "Explicar el ciclo de alertas",
+          "strategy": "composition",
+          "targetDurationSeconds": 1.3333333333333333,
+          "layers": [],
+          "narration": "La automatización procesa el 30% de las alertas. ",
+          "narrativeTrace": {
+            "delivery": "spoken",
+            "segmentIds": [
+              "script-0-49"
+            ],
+            "storyBeatIds": [
+              "beat-1-1"
+            ],
+            "requirementIds": [
+              "requirement-1"
+            ],
+            "shots": [
+              {
+                "id": "shot-1"
+              }
+            ]
+          },
+          "datasetIds": []
+        },
+        {
+          "id": "scene-2",
+          "narrativePurpose": "Explicar el ciclo de alertas",
+          "strategy": "composition",
+          "targetDurationSeconds": 1.3333333333333333,
+          "layers": [],
+          "narration": "La API publica datos. ",
+          "narrativeTrace": {
+            "delivery": "spoken",
+            "segmentIds": [
+              "script-49-71"
+            ],
+            "storyBeatIds": [
+              "beat-2-1"
+            ],
+            "requirementIds": [
+              "requirement-2"
+            ],
+            "shots": [
+              {
+                "id": "shot-2"
+              }
+            ]
+          },
+          "datasetIds": []
+        },
+        {
+          "id": "scene-3",
+          "narrativePurpose": "Explicar el ciclo de alertas",
+          "strategy": "composition",
+          "targetDurationSeconds": 1.3333333333333333,
+          "layers": [],
+          "narration": "Datos confiables.",
+          "narrativeTrace": {
+            "delivery": "spoken",
+            "segmentIds": [
+              "script-71-88"
+            ],
+            "storyBeatIds": [
+              "beat-3-1"
+            ],
+            "requirementIds": [
+              "requirement-3"
+            ],
+            "shots": [
+              {
+                "id": "shot-3"
+              }
+            ]
+          },
+          "datasetIds": []
+        }
+      ],
+      "narrativeLayout": {
+        "schemaVersion": "1.0.0",
+        "normalization": "whitespace-only",
+        "sources": [
+          {
+            "id": "objective",
+            "kind": "objective",
+            "text": "Explicar el ciclo de alertas",
+            "provenance": "provided"
+          },
+          {
+            "id": "script",
+            "kind": "script",
+            "text": "La automatización procesa el 30% de las alertas. La API publica datos. Datos confiables.",
+            "provenance": "provided"
+          }
+        ],
+        "segments": [
+          {
+            "id": "objective-0-28",
+            "sourceId": "objective",
+            "start": 0,
+            "end": 28,
+            "text": "Explicar el ciclo de alertas"
+          },
+          {
+            "id": "script-0-49",
+            "sourceId": "script",
+            "start": 0,
+            "end": 49,
+            "text": "La automatización procesa el 30% de las alertas. "
+          },
+          {
+            "id": "script-49-71",
+            "sourceId": "script",
+            "start": 49,
+            "end": 71,
+            "text": "La API publica datos. "
+          },
+          {
+            "id": "script-71-88",
+            "sourceId": "script",
+            "start": 71,
+            "end": 88,
+            "text": "Datos confiables."
+          }
+        ],
+        "storyBeats": [
+          {
+            "id": "beat-1-1",
+            "narrativePurpose": "Explicar el ciclo de alertas",
+            "segmentIds": [
+              "script-0-49",
+              "objective-0-28"
+            ],
+            "entities": [],
+            "concepts": [
+              "Automatización"
+            ],
+            "datasetIds": [],
+            "constraints": [],
+            "estimatedDurationSeconds": 1.3333333333333333
+          },
+          {
+            "id": "beat-2-1",
+            "narrativePurpose": "Explicar el ciclo de alertas",
+            "segmentIds": [
+              "script-49-71",
+              "objective-0-28"
+            ],
+            "entities": [],
+            "concepts": [
+              "Automatización"
+            ],
+            "datasetIds": [],
+            "constraints": [],
+            "estimatedDurationSeconds": 1.3333333333333333
+          },
+          {
+            "id": "beat-3-1",
+            "narrativePurpose": "Explicar el ciclo de alertas",
+            "segmentIds": [
+              "script-71-88",
+              "objective-0-28"
+            ],
+            "entities": [],
+            "concepts": [
+              "Automatización"
+            ],
+            "datasetIds": [],
+            "constraints": [],
+            "estimatedDurationSeconds": 1.3333333333333333
+          }
+        ],
+        "sceneRequirements": [
+          {
+            "schemaVersion": "1.0.0",
+            "id": "requirement-1",
+            "narrativePurpose": "Explicar el ciclo de alertas",
+            "concepts": [
+              "Automatización"
+            ],
+            "targetDurationSeconds": 1.3333333333333333,
+            "datasetIds": [],
+            "storyBeatIds": [
+              "beat-1-1"
+            ],
+            "segmentIds": [
+              "script-0-49",
+              "objective-0-28"
+            ],
+            "anchorIds": [],
+            "constraints": []
+          },
+          {
+            "schemaVersion": "1.0.0",
+            "id": "requirement-2",
+            "narrativePurpose": "Explicar el ciclo de alertas",
+            "concepts": [
+              "Automatización"
+            ],
+            "targetDurationSeconds": 1.3333333333333333,
+            "datasetIds": [],
+            "storyBeatIds": [
+              "beat-2-1"
+            ],
+            "segmentIds": [
+              "script-49-71",
+              "objective-0-28"
+            ],
+            "anchorIds": [],
+            "constraints": []
+          },
+          {
+            "schemaVersion": "1.0.0",
+            "id": "requirement-3",
+            "narrativePurpose": "Explicar el ciclo de alertas",
+            "concepts": [
+              "Automatización"
+            ],
+            "targetDurationSeconds": 1.3333333333333333,
+            "datasetIds": [],
+            "storyBeatIds": [
+              "beat-3-1"
+            ],
+            "segmentIds": [
+              "script-71-88",
+              "objective-0-28"
+            ],
+            "anchorIds": [],
+            "constraints": []
+          }
+        ],
+        "dataFacts": []
+      },
+      "datasets": []
+    },
+    "editorialScript": "La automatización procesa el 30% de las alertas. La API publica datos. Datos confiables.",
+    "claims": [
+      {
+        "id": "92b92a59-9f01-5538-89a0-f3f771743b36",
+        "key": "procesamiento-alertas",
+        "statement": "La automatización procesa el 30% de las alertas.",
+        "entities": [
+          "automatización",
+          "alertas"
+        ],
+        "provenance": "USER_PROVIDED",
+        "status": "UNVERIFIED",
+        "evidenceIds": [],
+        "segmentIds": [
+          "script-0-49"
+        ],
+        "beatIds": [
+          "beat-1-1"
+        ]
+      }
+    ],
+    "classifications": [
+      {
+        "key": "procesamiento-alertas",
+        "statement": "La automatización procesa el 30% de las alertas.",
+        "kind": "FACT",
+        "segmentIds": [
+          "script-0-49"
+        ],
+        "beatIds": [
+          "beat-1-1"
+        ]
+      }
+    ],
+    "relations": [],
+    "status": "READY",
+    "diagnostics": [
+      {
+        "code": "narrative.claim.unverified",
+        "message": "procesamiento-alertas: La automatización procesa el 30% de las alertas.",
+        "severity": "warning"
+      }
+    ]
+  },
+  "speechAndBudget": {
+    "schemaVersion": "1.0.0",
+    "revision": 1,
+    "narrativeRevision": 1,
+    "script": {
+      "editorial": "La automatización procesa el 30% de las alertas. La API publica datos. Datos confiables.",
+      "spoken": "la automatización procesa el treinta por ciento de las alertas. la a pe i publica datos. datos confiables.",
+      "words": [
+        {
+          "id": "c94453ad-7902-5b9a-9a6f-706054cdc5e2",
+          "sceneId": "scene-1",
+          "original": "La",
+          "spoken": "la",
+          "originalStart": 0,
+          "originalEnd": 2,
+          "normalizedStart": 0,
+          "normalizedEnd": 2
+        },
+        {
+          "id": "11d91bd1-bedf-5095-be6c-fa5b7eeb96fe",
+          "sceneId": "scene-1",
+          "original": "automatización",
+          "spoken": "automatización",
+          "originalStart": 3,
+          "originalEnd": 17,
+          "normalizedStart": 3,
+          "normalizedEnd": 17
+        },
+        {
+          "id": "4494effa-79df-54f1-9035-446a5c9b069b",
+          "sceneId": "scene-1",
+          "original": "procesa",
+          "spoken": "procesa",
+          "originalStart": 18,
+          "originalEnd": 25,
+          "normalizedStart": 18,
+          "normalizedEnd": 25
+        },
+        {
+          "id": "b88bbf89-c158-574e-a911-feba9cf566e3",
+          "sceneId": "scene-1",
+          "original": "el",
+          "spoken": "el",
+          "originalStart": 26,
+          "originalEnd": 28,
+          "normalizedStart": 26,
+          "normalizedEnd": 28
+        },
+        {
+          "id": "f97d787a-0965-57d7-8068-932ef8543eb5",
+          "sceneId": "scene-1",
+          "original": "30%",
+          "spoken": "treinta por ciento",
+          "originalStart": 29,
+          "originalEnd": 32,
+          "normalizedStart": 29,
+          "normalizedEnd": 47
+        },
+        {
+          "id": "e6cb17f6-c373-59f9-b4d7-e8cb13232c1e",
+          "sceneId": "scene-1",
+          "original": "de",
+          "spoken": "de",
+          "originalStart": 33,
+          "originalEnd": 35,
+          "normalizedStart": 48,
+          "normalizedEnd": 50
+        },
+        {
+          "id": "f83015f9-1729-5907-b5f8-024933e3ac58",
+          "sceneId": "scene-1",
+          "original": "las",
+          "spoken": "las",
+          "originalStart": 36,
+          "originalEnd": 39,
+          "normalizedStart": 51,
+          "normalizedEnd": 54
+        },
+        {
+          "id": "f68ada78-f983-5580-88b2-3911bdad9f5c",
+          "sceneId": "scene-1",
+          "original": "alertas",
+          "spoken": "alertas",
+          "originalStart": 40,
+          "originalEnd": 47,
+          "normalizedStart": 55,
+          "normalizedEnd": 62
+        },
+        {
+          "id": "08b18ef4-0a60-547f-a43b-a098b90ed52c",
+          "sceneId": "scene-2",
+          "original": "La",
+          "spoken": "la",
+          "originalStart": 49,
+          "originalEnd": 51,
+          "normalizedStart": 64,
+          "normalizedEnd": 66
+        },
+        {
+          "id": "57ca2c72-8359-5eb2-8e16-d27351f34754",
+          "sceneId": "scene-2",
+          "original": "API",
+          "spoken": "a pe i",
+          "originalStart": 52,
+          "originalEnd": 55,
+          "normalizedStart": 67,
+          "normalizedEnd": 73
+        },
+        {
+          "id": "89eed2a4-a5ca-56b8-9e49-7afdbed6b8b9",
+          "sceneId": "scene-2",
+          "original": "publica",
+          "spoken": "publica",
+          "originalStart": 56,
+          "originalEnd": 63,
+          "normalizedStart": 74,
+          "normalizedEnd": 81
+        },
+        {
+          "id": "db914d3b-ba7f-52cf-ae26-662a185e27e8",
+          "sceneId": "scene-2",
+          "original": "datos",
+          "spoken": "datos",
+          "originalStart": 64,
+          "originalEnd": 69,
+          "normalizedStart": 82,
+          "normalizedEnd": 87
+        },
+        {
+          "id": "cf981934-bb51-584d-bfb4-f69f46716ed2",
+          "sceneId": "scene-3",
+          "original": "Datos",
+          "spoken": "datos",
+          "originalStart": 71,
+          "originalEnd": 76,
+          "normalizedStart": 89,
+          "normalizedEnd": 94
+        },
+        {
+          "id": "6480d1c5-651c-5793-8b81-955f4212a792",
+          "sceneId": "scene-3",
+          "original": "confiables",
+          "spoken": "confiables",
+          "originalStart": 77,
+          "originalEnd": 87,
+          "normalizedStart": 95,
+          "normalizedEnd": 105
+        }
+      ],
+      "pronunciation": [
+        {
+          "term": "API",
+          "spoken": "a pe i"
+        }
+      ]
+    },
+    "budget": {
+      "targetUs": 4000000,
+      "toleranceUs": 1000000,
+      "estimatedUs": 7200000,
+      "spokenWordCount": 18,
+      "wordsPerMinute": 150
+    },
+    "scenes": [
+      {
+        "id": "scene-1",
+        "start": 0,
+        "end": 49,
+        "pauseAfterUs": 0
+      },
+      {
+        "id": "scene-2",
+        "start": 49,
+        "end": 71,
+        "pauseAfterUs": 0
+      },
+      {
+        "id": "scene-3",
+        "start": 71,
+        "end": 88,
+        "pauseAfterUs": 0
+      }
+    ]
+  },
+  "timeline": {
+    "schemaVersion": "1.0.0",
+    "speechRevision": 1,
+    "audioMode": "imported",
+    "durationUs": 8459875,
+    "status": "BLOCKED_DURATION",
+    "manifest": {
+      "schemaVersion": "1.0.0",
+      "id": "audio-manifest:7f370d2ca57a522a7af1e6a10384b61f",
+      "source": {
+        "id": "voice-source:c87ba96d1d6a862ff3d58496cc88f513",
+        "uri": "audio/generated/voice.wav",
+        "sha256": "fb3ef7b305fed3590e02255ee2685622f575ba6485b9b7d94eed74de4d6f6b52",
+        "mediaType": "audio/wav",
+        "byteSize": 373124
+      },
+      "voice": {
+        "id": "voice-processed:3708f8f8245ed6dd81e25aff14fc1fa6",
+        "uri": "audio/imported/narration.wav",
+        "sha256": "650d10e143ff0880e78fb78f4070468b3a52b908aadd4ab84985036efdef87df",
+        "mediaType": "audio/wav",
+        "byteSize": 270794
+      },
+      "durationUs": 8459875,
+      "sampleRate": 16000,
+      "channels": 1,
+      "language": "es-PE",
+      "method": "forced",
+      "alignment": {
+        "id": "alignment:94c275d0ff28df06fb996be6c4255003",
+        "uri": "audio/imported/alignment.json",
+        "sha256": "2ff8d3e3ff4499e8e155d8693ca7b505a0f169edd010677a7158d411096b744c",
+        "mediaType": "application/json",
+        "byteSize": 4694
+      },
+      "diagnostics": [
+        {
+          "code": "audio.words.unaligned",
+          "message": "Cobertura alineada: 92.9%. Los tiempos restantes son nulos.",
+          "severity": "warning"
+        }
+      ],
+      "originalScript": "La automatización procesa el 30% de las alertas. La API publica datos. Datos confiables.",
+      "normalizedScript": "la automatización procesa el treinta por ciento de las alertas. la a pe i publica datos. datos confiables.",
+      "normalizationMap": [
+        {
+          "originalStart": 0,
+          "originalEnd": 2,
+          "normalizedStart": 0,
+          "normalizedEnd": 2
+        },
+        {
+          "originalStart": 3,
+          "originalEnd": 17,
+          "normalizedStart": 3,
+          "normalizedEnd": 17
+        },
+        {
+          "originalStart": 18,
+          "originalEnd": 25,
+          "normalizedStart": 18,
+          "normalizedEnd": 25
+        },
+        {
+          "originalStart": 26,
+          "originalEnd": 28,
+          "normalizedStart": 26,
+          "normalizedEnd": 28
+        },
+        {
+          "originalStart": 29,
+          "originalEnd": 32,
+          "normalizedStart": 29,
+          "normalizedEnd": 47
+        },
+        {
+          "originalStart": 33,
+          "originalEnd": 35,
+          "normalizedStart": 48,
+          "normalizedEnd": 50
+        },
+        {
+          "originalStart": 36,
+          "originalEnd": 39,
+          "normalizedStart": 51,
+          "normalizedEnd": 54
+        },
+        {
+          "originalStart": 40,
+          "originalEnd": 47,
+          "normalizedStart": 55,
+          "normalizedEnd": 62
+        },
+        {
+          "originalStart": 49,
+          "originalEnd": 51,
+          "normalizedStart": 64,
+          "normalizedEnd": 66
+        },
+        {
+          "originalStart": 52,
+          "originalEnd": 55,
+          "normalizedStart": 67,
+          "normalizedEnd": 73
+        },
+        {
+          "originalStart": 56,
+          "originalEnd": 63,
+          "normalizedStart": 74,
+          "normalizedEnd": 81
+        },
+        {
+          "originalStart": 64,
+          "originalEnd": 69,
+          "normalizedStart": 82,
+          "normalizedEnd": 87
+        },
+        {
+          "originalStart": 71,
+          "originalEnd": 76,
+          "normalizedStart": 89,
+          "normalizedEnd": 94
+        },
+        {
+          "originalStart": 77,
+          "originalEnd": 87,
+          "normalizedStart": 95,
+          "normalizedEnd": 105
+        }
+      ],
+      "asrModel": {
+        "id": "whisper-small-ct2",
+        "version": "536b0662742c02347bc0e980a01041f333bce120",
+        "sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+        "license": "MIT"
+      },
+      "alignmentModel": {
+        "id": "wav2vec2-large-xlsr-53-spanish",
+        "version": "96d7e9b4e4a78af515a3c6d3cee7c0826045d276",
+        "sha256": "41c110e55d2eac8c79486ad87dbe8f9527ed034fe087a6adf03c891eeba914c1",
+        "license": "Apache-2.0"
+      },
+      "parameters": {
+        "coverage": 0.9285714285714286,
+        "asrUsed": true,
+        "timeUnit": "microseconds",
+        "normalizationOffsets": "unicode-code-points",
+        "medianReportedConfidence": 0.938,
+        "asrTranscript": "La automatización procesa el 30% de las alertas, la PI publica datos, datos confiables."
+      },
+      "timeMap": [
+        {
+          "sourceStartUs": 0,
+          "sourceEndUs": 8459864,
+          "voiceStartUs": 0,
+          "voiceEndUs": 8459875
+        }
+      ]
+    },
+    "alignment": {
+      "schemaVersion": "1.0.0",
+      "id": "alignment:94c275d0ff28df06fb996be6c4255003",
+      "language": "es-PE",
+      "audioHash": "650d10e143ff0880e78fb78f4070468b3a52b908aadd4ab84985036efdef87df",
+      "durationUs": 8459875,
+      "segments": [
+        {
+          "schemaVersion": "1.0.0",
+          "id": "scene-1",
+          "text": "La automatización procesa el 30% de las alertas",
+          "startUs": 60000,
+          "endUs": 4090000,
+          "wordIds": [
+            "c94453ad-7902-5b9a-9a6f-706054cdc5e2",
+            "11d91bd1-bedf-5095-be6c-fa5b7eeb96fe",
+            "4494effa-79df-54f1-9035-446a5c9b069b",
+            "b88bbf89-c158-574e-a911-feba9cf566e3",
+            "f97d787a-0965-57d7-8068-932ef8543eb5",
+            "e6cb17f6-c373-59f9-b4d7-e8cb13232c1e",
+            "f83015f9-1729-5907-b5f8-024933e3ac58",
+            "f68ada78-f983-5580-88b2-3911bdad9f5c"
+          ],
+          "language": "es-PE"
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "id": "scene-2",
+          "text": "La API publica datos",
+          "startUs": 4130000,
+          "endUs": 6295000,
+          "wordIds": [
+            "08b18ef4-0a60-547f-a43b-a098b90ed52c",
+            "57ca2c72-8359-5eb2-8e16-d27351f34754",
+            "89eed2a4-a5ca-56b8-9e49-7afdbed6b8b9",
+            "db914d3b-ba7f-52cf-ae26-662a185e27e8"
+          ],
+          "language": "es-PE"
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "id": "scene-3",
+          "text": "Datos confiables",
+          "startUs": 6916000,
+          "endUs": 7337000,
+          "wordIds": [
+            "cf981934-bb51-584d-bfb4-f69f46716ed2",
+            "6480d1c5-651c-5793-8b81-955f4212a792"
+          ],
+          "language": "es-PE"
+        }
+      ],
+      "words": [
+        {
+          "wordId": "c94453ad-7902-5b9a-9a6f-706054cdc5e2",
+          "segmentId": "scene-1",
+          "position": 0,
+          "original": "La",
+          "normalized": "la",
+          "startUs": 60000,
+          "endUs": 200000,
+          "status": "aligned",
+          "provenance": "whisperx:ctc:known-script",
+          "confidence": 0.996
+        },
+        {
+          "wordId": "11d91bd1-bedf-5095-be6c-fa5b7eeb96fe",
+          "segmentId": "scene-1",
+          "position": 1,
+          "original": "automatización",
+          "normalized": "automatización",
+          "startUs": 281000,
+          "endUs": 1323000,
+          "status": "aligned",
+          "provenance": "whisperx:ctc:known-script",
+          "confidence": 0.946
+        },
+        {
+          "wordId": "4494effa-79df-54f1-9035-446a5c9b069b",
+          "segmentId": "scene-1",
+          "position": 2,
+          "original": "procesa",
+          "normalized": "procesa",
+          "startUs": 1363000,
+          "endUs": 1824000,
+          "status": "aligned",
+          "provenance": "whisperx:ctc:known-script",
+          "confidence": 0.928
+        },
+        {
+          "wordId": "b88bbf89-c158-574e-a911-feba9cf566e3",
+          "segmentId": "scene-1",
+          "position": 3,
+          "original": "el",
+          "normalized": "el",
+          "startUs": 1925000,
+          "endUs": 2025000,
+          "status": "aligned",
+          "provenance": "whisperx:ctc:known-script",
+          "confidence": 0.874
+        },
+        {
+          "wordId": "f97d787a-0965-57d7-8068-932ef8543eb5",
+          "segmentId": "scene-1",
+          "position": 4,
+          "original": "30%",
+          "normalized": "treinta por ciento",
+          "startUs": 2105000,
+          "endUs": 3167000,
+          "status": "aligned",
+          "provenance": "whisperx:ctc:known-script",
+          "confidence": 0.9146666666666667
+        },
+        {
+          "wordId": "e6cb17f6-c373-59f9-b4d7-e8cb13232c1e",
+          "segmentId": "scene-1",
+          "position": 5,
+          "original": "de",
+          "normalized": "de",
+          "startUs": 3228000,
+          "endUs": 3328000,
+          "status": "aligned",
+          "provenance": "whisperx:ctc:known-script",
+          "confidence": 0.938
+        },
+        {
+          "wordId": "f83015f9-1729-5907-b5f8-024933e3ac58",
+          "segmentId": "scene-1",
+          "position": 6,
+          "original": "las",
+          "normalized": "las",
+          "startUs": 3368000,
+          "endUs": 3508000,
+          "status": "aligned",
+          "provenance": "whisperx:ctc:known-script",
+          "confidence": 0.985
+        },
+        {
+          "wordId": "f68ada78-f983-5580-88b2-3911bdad9f5c",
+          "segmentId": "scene-1",
+          "position": 7,
+          "original": "alertas",
+          "normalized": "alertas",
+          "startUs": 3608000,
+          "endUs": 4090000,
+          "status": "aligned",
+          "provenance": "whisperx:ctc:known-script",
+          "confidence": 0.905
+        },
+        {
+          "wordId": "08b18ef4-0a60-547f-a43b-a098b90ed52c",
+          "segmentId": "scene-2",
+          "position": 8,
+          "original": "La",
+          "normalized": "la",
+          "startUs": 4130000,
+          "endUs": 4250000,
+          "status": "aligned",
+          "provenance": "whisperx:ctc:known-script",
+          "confidence": 0.614
+        },
+        {
+          "wordId": "57ca2c72-8359-5eb2-8e16-d27351f34754",
+          "segmentId": "scene-2",
+          "position": 9,
+          "original": "API",
+          "normalized": "a pe i",
+          "startUs": 4350000,
+          "endUs": 5032000,
+          "status": "aligned",
+          "provenance": "whisperx:ctc:known-script",
+          "confidence": 0.882
+        },
+        {
+          "wordId": "89eed2a4-a5ca-56b8-9e49-7afdbed6b8b9",
+          "segmentId": "scene-2",
+          "position": 10,
+          "original": "publica",
+          "normalized": "publica",
+          "startUs": 5132000,
+          "endUs": 5713000,
+          "status": "aligned",
+          "provenance": "whisperx:ctc:known-script",
+          "confidence": 0.999
+        },
+        {
+          "wordId": "db914d3b-ba7f-52cf-ae26-662a185e27e8",
+          "segmentId": "scene-2",
+          "position": 11,
+          "original": "datos",
+          "normalized": "datos",
+          "startUs": 5754000,
+          "endUs": 6295000,
+          "status": "aligned",
+          "provenance": "whisperx:ctc:known-script",
+          "confidence": 0.984
+        },
+        {
+          "wordId": "cf981934-bb51-584d-bfb4-f69f46716ed2",
+          "segmentId": "scene-3",
+          "position": 12,
+          "original": "Datos",
+          "normalized": "datos",
+          "startUs": 6916000,
+          "endUs": 7337000,
+          "status": "aligned",
+          "provenance": "whisperx:ctc:known-script",
+          "confidence": 0.998
+        },
+        {
+          "wordId": "6480d1c5-651c-5793-8b81-955f4212a792",
+          "segmentId": "scene-3",
+          "position": 13,
+          "original": "confiables",
+          "normalized": "confiables",
+          "startUs": null,
+          "endUs": null,
+          "status": "unaligned",
+          "provenance": "whisperx:ctc:known-script"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "audio.words.unaligned",
+          "message": "Cobertura alineada: 92.9%. Los tiempos restantes son nulos.",
+          "severity": "warning"
+        }
+      ],
+      "revision": 1
+    },
+    "acoustics": {
+      "coverage": 0.9285714285714286,
+      "peakDbfs": -1.408,
+      "clippedSamples": 0,
+      "frames": 135358,
+      "durationDeltaUs": 11,
+      "perceptualReview": "PENDING"
+    },
+    "diagnostics": [
+      {
+        "code": "audio.words.unaligned",
+        "message": "Cobertura alineada: 92.9%. Los tiempos restantes son nulos.",
+        "severity": "warning"
+      },
+      {
+        "code": "audio.duration.outside-tolerance",
+        "message": "La duración medida queda fuera de la tolerancia.",
+        "severity": "warning"
+      }
+    ]
+  }
+}

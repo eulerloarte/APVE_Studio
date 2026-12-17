@@ -1,0 +1,17 @@
+{
+  "name": "@apve/messaging",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@apve/contracts": "workspace:*",
+    "amqplib": "2.4.2"
+  },
+  "devDependencies": {
+    "@types/amqplib": "2.2.1"
+  }
+}

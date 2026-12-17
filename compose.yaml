@@ -1,0 +1,44 @@
+name: apve
+
+services:
+  rabbitmq:
+    image: rabbitmq:4.2.9-management
+    hostname: apve-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${APVE_RABBITMQ_USER:-apve}
+      RABBITMQ_DEFAULT_PASS: ${APVE_RABBITMQ_PASSWORD:?set APVE_RABBITMQ_PASSWORD}
+      RABBITMQ_DEFAULT_VHOST: apve
+    ports:
+      - "127.0.0.1:${APVE_AMQP_PORT:-5672}:5672"
+      - "127.0.0.1:${APVE_RABBITMQ_UI_PORT:-15672}:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+      - ./backend/infrastructure/rabbitmq/rabbitmq.conf:/etc/rabbitmq/conf.d/20-apve.conf:ro
+      - ./backend/infrastructure/rabbitmq/definitions.json:/etc/apve/rabbitmq-definitions.json:ro
+    post_start:
+      - command:
+          - /bin/sh
+          - -ec
+          - |
+            attempts=20
+            until rabbitmq-diagnostics -q --timeout 3 check_running >/dev/null 2>&1; do
+              attempts=$$((attempts - 1))
+              if [ "$$attempts" -eq 0 ]; then
+                echo 'RabbitMQ did not become ready for APVE topology import.' >&2
+                exit 1
+              fi
+              sleep 2
+            done
+            exec rabbitmqctl -q import_definitions /etc/apve/rabbitmq-definitions.json
+    healthcheck:
+      test: ["CMD-SHELL", "rabbitmq-diagnostics -q check_running && rabbitmq-diagnostics -q check_port_connectivity"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    cpus: 2
+    mem_limit: 1g
+    restart: unless-stopped
+
+volumes:
+  rabbitmq-data:

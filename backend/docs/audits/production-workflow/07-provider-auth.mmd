@@ -1,0 +1,12 @@
+flowchart TD
+  Studio["Studio · diagnóstico de proveedores"] --> API["API de APVE · consulta de disponibilidad"]
+  API --> Broker["RabbitMQ · ruta y consumidor creativo"]
+  Broker --> Worker["Creative Worker · comprobación de cuenta y cuota"]
+  Operator["Operador · codex:login, codex:status o codex:logout"] --> CLI["CLI de la versión del SDK"]
+  CLI --> Session["Directorio CODEX_HOME dedicado al worker"]
+  Worker --> CLI
+  Session --> SDK["SDK · sesión aislada por trabajo creativo"]
+  API --> Gate{"¿APVE tiene elegibilidad y consentimiento verificados?"}
+  Gate -->|Estado comprobado en APVE| Disabled["ChatGPT deshabilitado · autorización sin verificar"]
+  Gate -.->|Ruta condicionada a autorización| Consent["OAuth PKCE y permiso de inferencia independientes"]
+  Consent -.-> Responses["Responses API público · modelos de la cuenta y respuesta SSE"]

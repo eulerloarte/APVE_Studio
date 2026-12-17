@@ -1,0 +1,18 @@
+{
+  "alignment": "alignment:1e0c5aa213013fef49a2832ed9c5a76f",
+  "media": {
+    "id": "voice-processed:97974c4992e2c44bd116704dd45c920a",
+    "uri": "samples/tts-known/narration.wav",
+    "sha256": "1ff105638703e1b0235418cc4d89d14bfe453e6885b5468e33b053090b1f9ce4",
+    "mediaType": "audio/wav",
+    "byteSize": 212216
+  },
+  "narrationInputHash": "86250c48144e8f43f2bfddf038e5e97dd71485f6442ac79e64f298551cd0fce7",
+  "anchor": {
+    "frame": 62,
+    "target": "heading",
+    "event": "show",
+    "anchorId": "reveal",
+    "source": "word"
+  }
+}

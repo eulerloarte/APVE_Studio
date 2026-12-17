@@ -1,0 +1,69 @@
+[
+  {
+    "id": "historia-tecnologica",
+    "source": "backend/docs/architecture/progress.md",
+    "topic": "Del render manual al video narrado",
+    "objective": "Ilustrar la secuencia documentada de APVE: render programático, luego narración alineada.",
+    "scenes": [
+      {"id":"manual", "purpose":"Presentar el origen manual", "narration":"Las primeras fases convirtieron planes manuales en video.", "layer":{"componentId":"interface.timeline", "props":{"title":"Fases 1 a 3", "items":[{"label":"Plan manual"},{"label":"Render Remotion"}]}}},
+      {"id":"audio", "purpose":"Mostrar la siguiente capacidad", "narration":"Piper y WhisperX incorporaron narración y alineación local.", "layer":{"componentId":"typography.animated-title", "props":{"text":"Narración alineada"}}}
+    ]
+  },
+  {
+    "id": "emprendimiento",
+    "source": "backend/examples/business-automation.json",
+    "topic": "Validar un flujo de trabajo de oficina",
+    "objective": "Visualizar una propuesta ficticia de automatización sin presentar resultados comerciales como evidencia.",
+    "repair": true,
+    "scenes": [
+      {"id":"problema", "purpose":"Situar al público en la oficina", "narration":"Un equipo registra sus solicitudes a mano.", "layer":{"componentId":"environment.office", "props":{"lighting":"day"}}},
+      {"id":"propuesta", "purpose":"Explicar la hipótesis de servicio", "narration":"Un formulario compartido podría reducir el trabajo repetido.", "layer":{"componentId":"interface.product-card", "props":{"title":"Propuesta", "items":[{"label":"Un solo registro"},{"label":"Seguimiento compartido"}]}}}
+    ]
+  },
+  {
+    "id": "programacion",
+    "source": "backend/examples/terminal-reuse.json",
+    "topic": "Del plan al Video DSL",
+    "objective": "Separar la edición declarativa de su compilación.",
+    "script": "El plan indica qué se verá en cada escena. El compilador determina la posición de cada capa en fotogramas.",
+    "scenes": [
+      {"id":"scene-1", "purpose":"Mostrar una entrada declarativa", "layer":{"componentId":"interface.code-editor", "props":{"title":"Plan", "lines":["Creative Plan", "Escena: entrada declarativa"]}}},
+      {"id":"scene-2", "purpose":"Mostrar la salida del compilador", "layer":{"componentId":"interface.terminal", "props":{"title":"Compilación", "lines":["Creative Plan → Video DSL"]}}}
+    ]
+  },
+  {
+    "id": "inteligencia-artificial",
+    "source": "backend/docs/audits/production-workflow/07-creative-providers.md",
+    "topic": "Capacidades de un proveedor creativo",
+    "objective": "Explicar el reparto de narrativa y composición en APVE sin afirmaciones sobre rendimiento de modelos.",
+    "scenes": [
+      {"id":"roles", "purpose":"Presentar las capacidades", "narration":"ChatGPT puede proponer narrativa. Codex puede proponer narrativa y composición.", "layer":{"componentId":"interface.comparison-card", "props":{"title":"Capacidades", "items":[{"label":"ChatGPT", "detail":"Narrativa"},{"label":"Codex SDK", "detail":"Narrativa y composición"}]}}},
+      {"id":"control", "purpose":"Ilustrar la revisión humana", "narration":"Un productor puede revisar el plan antes de pasarlo a render.", "layer":{"componentId":"character.vector", "props":{"name":"Productora", "action":"Point"}}}
+    ]
+  },
+  {
+    "id": "visualizacion-de-datos",
+    "source": "backend/workers/creative/benchmark/cases.json#visualizacion-de-datos",
+    "topic": "Lecturas de energía ficticias",
+    "objective": "Mostrar un gráfico y verificar que conserve las filas, unidades y fuente de la tabla controlada.",
+    "unit": "kWh",
+    "rows": [{"label":"Enero", "value":35},{"label":"Febrero", "value":29},{"label":"Marzo", "value":32}],
+    "scenes": [
+      {"id":"contexto", "purpose":"Identificar las lecturas como sintéticas", "narration":"Estas lecturas son datos sintéticos para verificar el gráfico.", "layer":{"componentId":"typography.animated-title", "props":{"text":"Lecturas de energía sintéticas"}}},
+      {"id":"grafico", "purpose":"Comparar visualmente las tres lecturas", "narration":"La serie tiene un descenso en el segundo periodo y sube en el tercero.", "layer":{"componentId":"data.line-chart", "props":{"dataset":{"id":"fixture-data", "labelKey":"label", "valueKey":"value"}}}}
+    ]
+  },
+  {
+    "id": "hibrido",
+    "source": "backend/workers/creative/benchmark/cases.json#hibrido",
+    "topic": "Un almacén explicado con datos",
+    "objective": "Combinar contexto 3D, personaje, pausas y barras con una tabla sintética.",
+    "unit": "cajas",
+    "rows": [{"label":"Norte", "value":12},{"label":"Sur", "value":18}],
+    "scenes": [
+      {"id":"escenario", "purpose":"Establecer el espacio", "silent":true, "layer":{"componentId":"environment.warehouse", "props":{"lighting":"day"}}},
+      {"id":"persona", "purpose":"Presentar la pregunta operativa", "narration":"¿Cuántas cajas se asignan a cada zona del almacén ficticio?", "layer":{"componentId":"character.pixel", "props":{"name":"Operador", "action":"Point"}}},
+      {"id":"datos", "purpose":"Visualizar el reparto", "narration":"Las barras representan las dos zonas de la tabla sintética.", "layer":{"componentId":"data.bar-chart-3d", "props":{"dataset":{"id":"fixture-data", "labelKey":"label", "valueKey":"value"}}}}
+    ]
+  }
+]

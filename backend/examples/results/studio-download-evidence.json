@@ -1,0 +1,13 @@
+{
+  "productionId": "dc8f0081-0aef-4d44-90b2-3f4f61807af5",
+  "state": "COMPLETED",
+  "view": "APVE Studio",
+  "interaction": "Click en Descargar MP4 en Chromium",
+  "file": "studio-download.mp4",
+  "filename": "final.mp4",
+  "sha256": "0b39106c6ba7648841b34824e110f5976df8ca416d6b0ac525537fd62625aed1",
+  "byteSize": 1652139,
+  "matchesPublishedArtifact": true,
+  "playwrightTest": "creates a project and downloads a production rendered by real workers",
+  "playwrightSuitePassed": 4
+}

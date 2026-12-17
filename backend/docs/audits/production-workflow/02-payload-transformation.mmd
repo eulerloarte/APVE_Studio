@@ -1,0 +1,78 @@
+sequenceDiagram
+  actor User as Persona usuaria
+  participant Studio as Studio / BriefForm
+  participant API as FastAPI / ProductionStore
+  participant DB as PostgreSQL
+  participant MQ as RabbitMQ
+  participant W as Workers
+  participant Codex as Codex SDK
+  participant FS as Archivos / Remotion / FFmpeg
+  rect rgb(220,252,231)
+    User->>Studio: Selecciona modo, entrada y narración
+    opt Archivo de datos o narración
+      Studio->>API: POST dataset import o media upload, multipart
+      API-->>Studio: Dataset normalizado o ArtifactReference
+    end
+    Studio->>API: POST productions {projectId, brief}
+    API->>DB: brief.wire(), CREATED, evento
+    API-->>Studio: 201 ProductionView
+    opt Manual o plantilla propia/editada
+      Studio->>API: POST plans {expectedVersion, plan}
+      API->>DB: Nueva versión del plan y evento
+      API-->>Studio: 201 PLAN_VALIDATED
+    end
+    User->>Studio: Renderizar
+    Studio->>API: POST start, sin cuerpo
+  end
+  alt Plan existente
+    API->>DB: Reutiliza el plan
+  else Plantilla original, sin plan
+    rect rgb(254,226,226)
+      API->>API: create_template_plan: 2.0 mantiene contenido y datos originales
+      API->>DB: Inserta plan de plantilla y evento
+    end
+  else Asistido o Automático, sin plan
+    rect rgb(254,243,199)
+      API->>DB: PLANNING + job + outbox
+      API->>MQ: commands / creative.plan.v1
+      MQ->>W: Envelope, ids y versiones
+      W->>API: Lease, input y reserva por fencingToken
+      API-->>W: Brief, catálogo y autorización presupuestaria
+      W->>Codex: Instrucciones y brief sin referencia de audio, catálogo y outputSchema
+      Codex-->>W: Plan estructurado, uso o error
+      opt Una escena reparable
+        W->>Codex: Escena concreta, catálogo, datos y esquema de escena
+        Codex-->>W: Escena revisada
+      end
+      W->>FS: plan.json y usage.json si éxito
+      W->>MQ: events / production.job-result.v1
+      MQ->>API: JobResult y referencias
+      API->>DB: Valida y guarda plan, luego avanza al procesamiento
+    end
+  end
+  rect rgb(220,252,231)
+    loop Audio opcional, compilación, preview, calidad, final y calidad final
+      API->>DB: Estado, job, evento y outbox
+      API->>MQ: ProductionJob en MessageEnvelope
+      MQ->>W: tipo.v1
+      W->>API: Lease, GET input, heartbeat
+      API-->>W: Brief, plan, snapshot al compilar, DSL y artefactos si existen
+      W->>FS: audio/alineación/subtítulos, DSL, MP4 o quality.json
+      W->>MQ: JobResult con fencingToken y referencias
+      MQ->>API: Resultado
+      API->>FS: Verifica archivo, tamaño y SHA-256
+      API->>DB: Inbox, metadatos, transiciones o fallo
+    end
+    Studio->>API: GET events SSE y GET producción, planes y artefactos
+    API-->>Studio: Estados persistidos y referencias
+    opt COMPLETED
+      Studio->>API: GET media/artifacts/id?download_file=true
+      API-->>Studio: final.mp4
+    end
+  end
+  Note over Studio,FS: Verde = prueba aislada o evidencia histórica
+  Note over W,Codex: Amarillo = camino implementado con ejecución autenticada pendiente
+  Note over API,DB: Rojo = datos nuevos descartados por la plantilla 2.0
+  rect rgb(241,245,249)
+    Note over API,Codex: Gris = revisión visual por SDK y generación de recursos fuera del workflow
+  end

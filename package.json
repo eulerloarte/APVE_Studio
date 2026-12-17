@@ -1,0 +1,39 @@
+{
+  "name": "apve",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.28.4",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "bootstrap": "pnpm install --frozen-lockfile && python -m uv sync --project backend --locked",
+    "dev": "turbo run dev --env-mode=loose",
+    "lint": "eslint backend frontend --no-error-on-unmatched-pattern --max-warnings=0 && python -m uv run --project backend --locked ruff check backend",
+    "typecheck": "turbo run typecheck && python -m uv run --project backend --locked pyright -p backend",
+    "test": "turbo run test && python -m uv run --project backend --locked pytest backend -m \"not integration\"",
+    "test-integration": "python -m uv run --project backend --locked pytest backend -m integration",
+    "test-e2e": "pnpm --filter @apve/studio run test-e2e",
+    "test-visual": "pnpm --filter @apve/studio run test-visual",
+    "verify-formal": "python backend/verification/formal/verify.py",
+    "build": "turbo run build && python -m uv build --project backend --out-dir backend/dist",
+    "check:architecture": "node backend/scripts/check-dependencies.mjs && python -m uv run --project backend --locked lint-imports backend/pyproject.toml && python -m uv run --project backend --locked backend/scripts/check_python_dependencies.py",
+    "check": "pnpm lint && pnpm check:architecture && pnpm typecheck && pnpm test && pnpm build",
+    "format": "prettier --write . && python -m uv run --project backend --locked ruff format backend",
+    "openapi:generate": "python -m uv run --project backend --locked python backend/scripts/export_openapi.py && openapi-typescript backend/contracts/openapi.json -o frontend/src/shared/api/generated.ts",
+    "openapi:check": "python -m uv run --project backend --locked python backend/scripts/export_openapi.py --check && openapi-typescript backend/contracts/openapi.json -o frontend/src/shared/api/generated.ts --check"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "dependency-cruiser": "18.9.0",
+    "eslint": "10.16.0",
+    "fast-check": "4.8.0",
+    "prettier": "3.10.1",
+    "turbo": "2.11.13",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "4.0.18",
+    "openapi-typescript": "7.13.0"
+  }
+}

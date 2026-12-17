@@ -1,0 +1,22 @@
+{
+  "P-8D6B6EDB": {
+    "case": "BC06",
+    "architecture": "monolithic",
+    "repeat": 1
+  },
+  "P-037FFEDE": {
+    "case": "BC06",
+    "architecture": "sequential",
+    "repeat": 1
+  },
+  "P-C1EAF32E": {
+    "case": "BC03",
+    "architecture": "monolithic",
+    "repeat": 1
+  },
+  "P-A81E9653": {
+    "case": "BC03",
+    "architecture": "sequential",
+    "repeat": 1
+  }
+}

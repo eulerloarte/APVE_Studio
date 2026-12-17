@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Verificación de reutilización",
+  "narrative": "El componente aprobado se usa desde un plan declarativo.",
+  "scenes": [
+    {
+      "id": "reuse",
+      "narrativePurpose": "Demostrar que se resuelve la versión aprobada sin código adicional.",
+      "strategy": "composition",
+      "targetDurationSeconds": 6,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Reutilización aprobada"
+          }
+        },
+        {
+          "componentId": "interface.terminal",
+          "version": "1.0.0",
+          "props": {
+            "title": "Registro de APVE",
+            "lines": [
+              "> recurso interface.terminal@1.0.0",
+              "✓ huella registrada",
+              "✓ instancia reutilizada"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

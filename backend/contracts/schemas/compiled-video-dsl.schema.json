@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/compiled-video-dsl.schema.json",
+  "title": "CompiledVideoDSL",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "width",
+    "height",
+    "fps",
+    "durationInFrames",
+    "registrySnapshot",
+    "seed",
+    "tracks",
+    "renderManifest"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8192
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8192
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120
+    },
+    "durationInFrames": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 432000
+    },
+    "registrySnapshot": {
+      "$ref": "https://schemas.apve.invalid/v1/registry-snapshot.schema.json"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/TimelineTrack"
+      },
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "renderManifest": {
+      "$ref": "https://schemas.apve.invalid/v1/render-manifest.schema.json"
+    }
+  },
+  "$defs": {
+    "TimelineKeyframe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frame",
+        "property",
+        "value"
+      ],
+      "properties": {
+        "frame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "property": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "value": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonValue"
+        },
+        "easing": {
+          "type": "string",
+          "enum": [
+            "linear",
+            "ease-in",
+            "ease-out",
+            "ease-in-out"
+          ]
+        }
+      }
+    },
+    "CompiledSemanticEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frame",
+        "target",
+        "event",
+        "anchorId",
+        "source"
+      ],
+      "properties": {
+        "frame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "event": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "anchorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "word",
+            "segment"
+          ]
+        },
+        "parameters": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+        }
+      }
+    },
+    "TimelineAudio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact"
+      ],
+      "properties": {
+        "artifact": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+        },
+        "gainDb": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 20
+        }
+      }
+    },
+    "TimelineTransform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -1000000000000,
+          "maximum": 1000000000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000000000,
+          "maximum": 1000000000000
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "rotationDeg": {
+          "type": "number",
+          "minimum": -1000000000000,
+          "maximum": 1000000000000
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "TimelineClip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "startFrame",
+        "durationInFrames"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "startFrame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "durationInFrames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sourceStartFrame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sourceDurationInFrames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "layer": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "component": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"
+        },
+        "props": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+        },
+        "transform": {
+          "$ref": "#/$defs/TimelineTransform"
+        },
+        "keyframes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TimelineKeyframe"
+          },
+          "minItems": 0,
+          "maxItems": 500
+        },
+        "audio": {
+          "$ref": "#/$defs/TimelineAudio"
+        },
+        "captions": {
+          "$ref": "https://schemas.apve.invalid/v1/caption-track.schema.json"
+        },
+        "camera": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Camera"
+        },
+        "transition": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Transition"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CompiledSemanticEvent"
+          },
+          "minItems": 0,
+          "maxItems": 500
+        }
+      }
+    },
+    "TimelineTrack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "clips"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "visual",
+            "audio",
+            "captions"
+          ]
+        },
+        "clips": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TimelineClip"
+          },
+          "minItems": 1,
+          "maxItems": 5000
+        }
+      }
+    }
+  }
+}

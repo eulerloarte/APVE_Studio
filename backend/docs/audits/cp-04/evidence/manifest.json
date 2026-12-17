@@ -1,0 +1,95 @@
+{
+  "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+  "planVersion": 1,
+  "contentHash": "aec0b195a65cf7ec100b2565c860c27cbd3f27e71e1de6bea47bd93c9ce45196",
+  "inputs": [
+    {
+      "stage": "T00",
+      "workUnitId": "9859c64d-a53d-5566-b3d9-3630a9a05423",
+      "artifact": {
+        "id": "0a83d11d-354b-5c36-beea-4ea56fcb83e0",
+        "revision": 1,
+        "contract": "normalized-production-brief",
+        "contractVersion": "1.0.0",
+        "contentHash": "573d34900f343c32279908e06ec3ba266db65dd3fc71fe4e2c84ff4768448444"
+      }
+    },
+    {
+      "stage": "T01",
+      "workUnitId": "c0d19142-44ff-5f95-8b51-d8ce1758b0f3",
+      "artifact": {
+        "id": "4e1e146a-aedd-5c3d-9097-4815e6ce72d0",
+        "revision": 1,
+        "contract": "narrative-plan",
+        "contractVersion": "1.0.0",
+        "contentHash": "ce5f3ad6c9c4817bc39b3515bbf58266d90c046c76a8077edb1906408adca0ad"
+      }
+    },
+    {
+      "stage": "T02",
+      "workUnitId": "cb326323-7c53-5e0e-90b2-28b1b6a6028b",
+      "artifact": {
+        "id": "21733b62-79a3-5757-b6aa-fc60fba33a19",
+        "revision": 1,
+        "contract": "narration-preparation",
+        "contractVersion": "1.0.0",
+        "contentHash": "0ada1dd4bbce3dbcb1fbf16edbc5b0938f685c83f3a46d6011f12002632d720d"
+      }
+    },
+    {
+      "stage": "T03",
+      "workUnitId": "da7efafa-c103-526c-8ebe-02eda7144e84",
+      "artifact": {
+        "id": "84f09f3e-509a-5f62-b996-0b1e4e655d46",
+        "revision": 1,
+        "contract": "narration-timeline",
+        "contractVersion": "1.0.0",
+        "contentHash": "dde0faecdc4fad5d80396e233f5fc5a99d48533493947ad9becdc9909ce0d6de"
+      }
+    },
+    {
+      "stage": "T04",
+      "workUnitId": "3c90ab69-ccbd-58af-bc3d-8a9d34ba4b32",
+      "artifact": {
+        "id": "f1cb5be4-34fd-5a64-9483-59782492d0d2",
+        "revision": 1,
+        "contract": "direction-reference",
+        "contractVersion": "1.0.0",
+        "contentHash": "55bd590181ee0c90f06fc5183da0514cf3596bf7b415abd121f38b5d5204e9a3"
+      }
+    },
+    {
+      "stage": "T05",
+      "workUnitId": "56fd7281-abb9-50c7-8789-f98bf45e6b50",
+      "artifact": {
+        "id": "c9ce1404-af7b-599a-9d2d-a8e4947cf284",
+        "revision": 1,
+        "contract": "resource-manifests",
+        "contractVersion": "1.0.0",
+        "contentHash": "01e37b2ee90c25d33cb6233f4b33bd5a22526c8c012c1d8dac5d7f3ef04333d7"
+      }
+    },
+    {
+      "stage": "T06",
+      "workUnitId": "ae908886-2a8a-512d-a73f-2b9d9681a32d",
+      "artifact": {
+        "id": "0bcfd9e8-2d46-5f7a-bbd4-437571640edf",
+        "revision": 1,
+        "contract": "cinematic-plan",
+        "contractVersion": "1.0.0",
+        "contentHash": "bc8d90844a6d64227d9504e60842c8a85f08eb3d6a6bdd628dc19fc3712cadd3"
+      }
+    },
+    {
+      "stage": "T07",
+      "workUnitId": "6ed465f5-681d-51d1-a823-23503a81d4aa",
+      "artifact": {
+        "id": "f6024606-7b01-5a0e-b8db-0092e0e2bfd3",
+        "revision": 2,
+        "contract": "compiled-video-dsl",
+        "contractVersion": "1.0.0",
+        "contentHash": "a7ee15f890d2495d74d77cd31e1c1bd2feeea6d08fd94ddd322bef14a1c2048e"
+      }
+    }
+  ]
+}

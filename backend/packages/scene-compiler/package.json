@@ -1,0 +1,19 @@
+{
+  "name": "@apve/scene-compiler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@apve/contracts": "workspace:*",
+    "@apve/component-registry": "workspace:*",
+    "@noble/hashes": "2.4.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14"
+  }
+}

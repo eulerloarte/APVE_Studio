@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/asset-request.schema.json",
+  "title": "AssetRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "productionId",
+    "sceneId",
+    "narrativeNeed",
+    "justification",
+    "alternatives",
+    "propsSchema",
+    "capabilities",
+    "actions",
+    "technicalConstraints",
+    "budget",
+    "acceptanceCriteria",
+    "status"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "productionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "sceneId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "narrativeNeed": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384
+    },
+    "justification": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 192
+      },
+      "minItems": 0,
+      "maxItems": 200,
+      "uniqueItems": true
+    },
+    "propsSchema": {
+      "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "minItems": 0,
+      "maxItems": 500,
+      "uniqueItems": true
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "minItems": 0,
+      "maxItems": 500,
+      "uniqueItems": true
+    },
+    "technicalConstraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 192
+      },
+      "minItems": 0,
+      "maxItems": 200,
+      "uniqueItems": true
+    },
+    "budget": {
+      "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/TokenBudget"
+    },
+    "acceptanceCriteria": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "REQUESTED",
+        "IN_REVIEW",
+        "APPROVED",
+        "REJECTED",
+        "PUBLISHED"
+      ]
+    },
+    "approvedResource": {
+      "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"
+    }
+  }
+}

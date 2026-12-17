@@ -1,0 +1,243 @@
+[
+  {
+    "case": "BC03",
+    "fixture": "programacion",
+    "architecture": "monolithic",
+    "phase": "b02",
+    "repeat": 1,
+    "passed": true,
+    "failure": null,
+    "simulatedProviderCalls": 1,
+    "realProviderCalls": 0,
+    "repairs": 0,
+    "retries": 0,
+    "estimatedContextTokens": 3816,
+    "maxEnvelopeBytes": 8707,
+    "totalEnvelopeBytes": 8707,
+    "simulatedReceiptTokens": {
+      "input": 120,
+      "output": 45,
+      "cachedInput": 0,
+      "reasoning": null
+    },
+    "simulatedReceiptTotal": 165,
+    "reportedProviderTokens": null,
+    "effectiveQuota": null,
+    "billedCost": null,
+    "planningMsLocal": 389.1440999999995,
+    "batchBridgeStartupMsLocal": 6768.6638,
+    "compilationMsLocal": 159.0002000000004,
+    "stageLatencyMsLocal": {
+      "plan": 182.58419999999933
+    },
+    "totalProductionMs": null,
+    "mandatoryCoverage": {
+      "required": 2,
+      "covered": 2
+    },
+    "missingResources": 0,
+    "invalidReferences": 0,
+    "literalChanges": 0,
+    "narrativeSegments": 3,
+    "durationDeltaSeconds": 0.0,
+    "reusedCheckpoints": 0,
+    "registrySnapshot": "registry-1cd9761bc678deff1bcb973ad1afdc45a7af88be3c054f5c2367cd3f205b55ee",
+    "planSha256": "116a98943bdbe50789b034e2b3a133d21262b89f9c5016e40d254afd1b96343d",
+    "dslSha256": "88e62ee061ffce375c5ef460f4205458a157957fe472cb720d2dc0955b9e219d",
+    "assemblySha256": null,
+    "visual": null,
+    "qualityGate": null,
+    "report": "b02/monolithic/r1/programacion/report.json"
+  },
+  {
+    "case": "BC03",
+    "fixture": "programacion",
+    "architecture": "sequential",
+    "phase": "b02",
+    "repeat": 1,
+    "passed": true,
+    "failure": "BC03",
+    "simulatedProviderCalls": 3,
+    "realProviderCalls": 0,
+    "repairs": 0,
+    "retries": 0,
+    "estimatedContextTokens": 7082,
+    "maxEnvelopeBytes": 7715,
+    "totalEnvelopeBytes": 21245,
+    "simulatedReceiptTokens": {
+      "input": 360,
+      "output": 135,
+      "cachedInput": 0,
+      "reasoning": null
+    },
+    "simulatedReceiptTotal": 495,
+    "reportedProviderTokens": null,
+    "effectiveQuota": null,
+    "billedCost": null,
+    "planningMsLocal": 4025.6497000000018,
+    "batchBridgeStartupMsLocal": 9215.0693,
+    "compilationMsLocal": null,
+    "stageLatencyMsLocal": {
+      "T00": 11.40410004882142,
+      "T01": 75.5871000001207,
+      "T02": 2.1954000112600625,
+      "T03": 0.8663000189699233,
+      "T01ContextMs": 0.004000000000814907,
+      "T04": 111.9382999999998,
+      "T05": 2600.0093000000015,
+      "T06": 38.094399999994494,
+      "T07": 85.47209999999905,
+      "T08": 416.4542999933474
+    },
+    "totalProductionMs": null,
+    "mandatoryCoverage": {
+      "required": 2,
+      "covered": 2
+    },
+    "missingResources": 0,
+    "invalidReferences": 0,
+    "literalChanges": 0,
+    "narrativeSegments": 3,
+    "durationDeltaSeconds": 0.0,
+    "reusedCheckpoints": 0,
+    "registrySnapshot": "registry-1cd9761bc678deff1bcb973ad1afdc45a7af88be3c054f5c2367cd3f205b55ee",
+    "planSha256": "bbffd1d932201cae177b3b144fb959ba5a4856fe4a3b9b472d48d7cb9e847029",
+    "dslSha256": "0a773037edbea331f2a10a2f4e45f93dbfb348001bb38d55d66ef1322826a4d8",
+    "assemblySha256": "4ade3e466e9c93d7df091a4eb100e9acf2113e6ba0c18d98fcf1f4c9b98d591b",
+    "visual": {
+      "sceneCount": 2,
+      "shotCount": 2,
+      "identities": [],
+      "multiShotScenes": [],
+      "fixture": "programacion"
+    },
+    "qualityGate": null,
+    "report": "b02/sequential/r1/programacion/report.json"
+  },
+  {
+    "case": "BC06",
+    "fixture": "hibrido",
+    "architecture": "monolithic",
+    "phase": "b02",
+    "repeat": 1,
+    "passed": true,
+    "failure": null,
+    "simulatedProviderCalls": 1,
+    "realProviderCalls": 0,
+    "repairs": 0,
+    "retries": 0,
+    "estimatedContextTokens": 4677,
+    "maxEnvelopeBytes": 10112,
+    "totalEnvelopeBytes": 10112,
+    "simulatedReceiptTokens": {
+      "input": 120,
+      "output": 45,
+      "cachedInput": 0,
+      "reasoning": null
+    },
+    "simulatedReceiptTotal": 165,
+    "reportedProviderTokens": null,
+    "effectiveQuota": null,
+    "billedCost": null,
+    "planningMsLocal": 179.17339999999967,
+    "batchBridgeStartupMsLocal": 6768.6638,
+    "compilationMsLocal": 22.58849999999984,
+    "stageLatencyMsLocal": {
+      "plan": 2.411499999998341
+    },
+    "totalProductionMs": null,
+    "mandatoryCoverage": {
+      "required": 3,
+      "covered": 3
+    },
+    "missingResources": 0,
+    "invalidReferences": 0,
+    "literalChanges": null,
+    "narrativeSegments": 4,
+    "durationDeltaSeconds": 0.0,
+    "reusedCheckpoints": 0,
+    "registrySnapshot": "registry-1cd9761bc678deff1bcb973ad1afdc45a7af88be3c054f5c2367cd3f205b55ee",
+    "planSha256": "2c3543bbd9d8d0f69bd8cbc2d8c77976fc7f91d30c226b1304ba7306802f538f",
+    "dslSha256": "8a1ff0e6c9c1538d8c8df062618517782307f1b92b7d804f7c665361372a60d5",
+    "assemblySha256": null,
+    "visual": null,
+    "qualityGate": null,
+    "report": "b02/monolithic/r1/hibrido/report.json"
+  },
+  {
+    "case": "BC06",
+    "fixture": "hibrido",
+    "architecture": "sequential",
+    "phase": "b02",
+    "repeat": 1,
+    "passed": true,
+    "failure": "BC06",
+    "simulatedProviderCalls": 5,
+    "realProviderCalls": 0,
+    "repairs": 0,
+    "retries": 0,
+    "estimatedContextTokens": 13596,
+    "maxEnvelopeBytes": 9076,
+    "totalEnvelopeBytes": 40784,
+    "simulatedReceiptTokens": {
+      "input": 600,
+      "output": 225,
+      "cachedInput": 0,
+      "reasoning": null
+    },
+    "simulatedReceiptTotal": 825,
+    "reportedProviderTokens": null,
+    "effectiveQuota": null,
+    "billedCost": null,
+    "planningMsLocal": 951.0728999999992,
+    "batchBridgeStartupMsLocal": 9215.0693,
+    "compilationMsLocal": null,
+    "stageLatencyMsLocal": {
+      "T00": 12.165200023446232,
+      "T01": 75.64510003430769,
+      "T02": 1.276399998459965,
+      "T03": 0.7187000010162592,
+      "T01ContextMs": 61.4477999999981,
+      "T04": 4.7563999999983935,
+      "T05": 4.95260000000053,
+      "T06": 11.83129999999801,
+      "T07": 22.5512000000017,
+      "T08": 619.1644000355154
+    },
+    "totalProductionMs": null,
+    "mandatoryCoverage": {
+      "required": 3,
+      "covered": 3
+    },
+    "missingResources": 0,
+    "invalidReferences": 0,
+    "literalChanges": null,
+    "narrativeSegments": 4,
+    "durationDeltaSeconds": 0.0,
+    "reusedCheckpoints": 0,
+    "registrySnapshot": "registry-1cd9761bc678deff1bcb973ad1afdc45a7af88be3c054f5c2367cd3f205b55ee",
+    "planSha256": "f47e3aaaeb6bf8467943f1d797c02ce443a2a610994ab28ee89b2c7ba967d68e",
+    "dslSha256": "2b3cee4787b1192c423d1196253f4b44d579e76c4eee9ab7bd4aa46ae262b9ff",
+    "assemblySha256": "c9a17bb9077c04983f4966cbbc44e5b1d9dea56121196a104ef77ae551b57c5d",
+    "visual": {
+      "sceneCount": 3,
+      "shotCount": 4,
+      "identities": [
+        {
+          "id": "character-persona",
+          "label": "Operador",
+          "references": [
+            "persona-take-1",
+            "persona-take-2"
+          ]
+        }
+      ],
+      "multiShotScenes": [
+        "persona"
+      ],
+      "fixture": "hibrido"
+    },
+    "qualityGate": null,
+    "report": "b02/sequential/r1/hibrido/report.json"
+  }
+]

@@ -1,0 +1,33 @@
+import {mkdir} from "node:fs/promises";
+import {expect,test} from "@playwright/test";
+import {mockCatalog,openProject} from "./project-fixtures.js";
+
+test("the project catalog and editor fit desktop and narrow viewports",async ({page},testInfo)=>{
+  await mockCatalog(page);
+  await page.goto("/");
+  await expect(page.getByRole("heading",{name:"Catálogo de proyectos"})).toBeVisible();
+  await page.setViewportSize({width:390,height:844});
+  await expect(page.getByRole("button",{name:"Abrir proyecto"})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await mkdir(testInfo.outputDir,{recursive:true});
+  await page.screenshot({path:testInfo.outputPath("catalogo-mobile.png"),animations:"disabled",caret:"hide"});
+  await page.setViewportSize({width:1440,height:960});
+  await page.screenshot({path:testInfo.outputPath("catalogo-desktop.png"),animations:"disabled",caret:"hide"});
+  await openProject(page);
+  const preview=page.getByRole("region",{name:"Previsualización"});
+  const title=page.getByRole("heading",{name:"Del comando al fotograma",exact:true});
+  await expect(title).toBeVisible();
+  await expect(preview).toBeVisible();
+  await expect(page.getByRole("region",{name:"Inspector"})).toBeVisible();
+  await page.evaluate(async()=>{await document.fonts.ready;});
+  const panel=await preview.boundingBox();
+  expect(panel?.width).toBeGreaterThan(500);
+  expect(panel?.height).toBeGreaterThan(550);
+  const reference=await page.screenshot({path:testInfo.outputPath("studio-desktop.png"),animations:"disabled",caret:"hide"});
+  const repeat=await page.screenshot({animations:"disabled",caret:"hide"});
+  expect(repeat.equals(reference)).toBe(true);
+  await page.setViewportSize({width:390,height:844});
+  await expect(preview).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.screenshot({path:testInfo.outputPath("studio-mobile.png"),animations:"disabled",caret:"hide",fullPage:true});
+});

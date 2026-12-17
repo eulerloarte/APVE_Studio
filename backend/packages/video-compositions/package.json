@@ -1,0 +1,23 @@
+{
+  "name": "@apve/video-compositions",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "exports": "./src/index.tsx",
+  "dependencies": {
+    "@apve/motion": "workspace:*",
+    "react": "19.2.4",
+    "@apve/contracts": "workspace:*",
+    "@apve/component-registry": "workspace:*",
+    "remotion": "4.0.547",
+    "react-dom": "19.2.4",
+    "@fontsource-variable/inter": "5.2.8",
+    "@fontsource-variable/newsreader": "5.2.10"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14"
+  }
+}

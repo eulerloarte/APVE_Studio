@@ -1,0 +1,543 @@
+[
+  {
+    "id": "exchange-1",
+    "sceneId": "exchange",
+    "directionId": "direction-demo",
+    "beatIds": [
+      "beat-1-1"
+    ],
+    "camera": {
+      "preset": "camera.dolly-forward"
+    },
+    "layers": [
+      {
+        "slotId": "office",
+        "resource": {
+          "componentId": "environment.office",
+          "version": "1.0.0"
+        },
+        "props": {
+          "lighting": "day",
+          "seed": 107
+        },
+        "initial": {
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.88,
+          "opacity": 1
+        },
+        "final": {
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.88,
+          "opacity": 1
+        }
+      },
+      {
+        "slotId": "ada",
+        "resource": {
+          "componentId": "character.vector",
+          "version": "1.0.0"
+        },
+        "props": {
+          "name": "Ada",
+          "action": "Idle"
+        },
+        "initial": {
+          "x": 0.34,
+          "y": 0.46,
+          "scale": 0.64,
+          "opacity": 1
+        },
+        "final": {
+          "x": 0.34,
+          "y": 0.46,
+          "scale": 0.64,
+          "opacity": 1
+        }
+      },
+      {
+        "slotId": "noe",
+        "resource": {
+          "componentId": "character.vector",
+          "version": "1.0.0"
+        },
+        "props": {
+          "name": "Noé",
+          "action": "Idle"
+        },
+        "initial": {
+          "x": 0.68,
+          "y": 0.46,
+          "scale": 0.64,
+          "opacity": 1
+        },
+        "final": {
+          "x": 0.68,
+          "y": 0.46,
+          "scale": 0.64,
+          "opacity": 1
+        }
+      }
+    ],
+    "actions": [
+      {
+        "id": "exchange-1:point",
+        "slotId": "ada",
+        "withSlotId": "noe",
+        "beatId": "beat-1-1",
+        "event": "action",
+        "action": "Point",
+        "at": {
+          "kind": "relative",
+          "relation": "ON_START",
+          "progress": 0.45
+        }
+      }
+    ]
+  },
+  {
+    "id": "exchange-2",
+    "sceneId": "exchange",
+    "directionId": "direction-demo",
+    "beatIds": [
+      "beat-1-1"
+    ],
+    "camera": {
+      "preset": "camera.orbit"
+    },
+    "layers": [
+      {
+        "slotId": "office",
+        "resource": {
+          "componentId": "environment.office",
+          "version": "1.0.0"
+        },
+        "props": {
+          "lighting": "day",
+          "seed": 107
+        },
+        "initial": {
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.88,
+          "opacity": 1
+        },
+        "final": {
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.88,
+          "opacity": 1
+        }
+      },
+      {
+        "slotId": "ada",
+        "resource": {
+          "componentId": "character.vector",
+          "version": "1.0.0"
+        },
+        "props": {
+          "name": "Ada",
+          "action": "Idle"
+        },
+        "initial": {
+          "x": 0.34,
+          "y": 0.46,
+          "scale": 0.64,
+          "opacity": 1
+        },
+        "final": {
+          "x": 0.34,
+          "y": 0.46,
+          "scale": 0.64,
+          "opacity": 1
+        }
+      },
+      {
+        "slotId": "noe",
+        "resource": {
+          "componentId": "character.vector",
+          "version": "1.0.0"
+        },
+        "props": {
+          "name": "Noé",
+          "action": "Idle"
+        },
+        "initial": {
+          "x": 0.68,
+          "y": 0.46,
+          "scale": 0.64,
+          "opacity": 1
+        },
+        "final": {
+          "x": 0.68,
+          "y": 0.46,
+          "scale": 0.64,
+          "opacity": 1
+        }
+      }
+    ],
+    "actions": [
+      {
+        "id": "exchange-2:point",
+        "slotId": "ada",
+        "withSlotId": "noe",
+        "beatId": "beat-1-1",
+        "event": "action",
+        "action": "Point",
+        "at": {
+          "kind": "relative",
+          "relation": "ON_START",
+          "progress": 0.45
+        }
+      }
+    ]
+  },
+  {
+    "id": "exchange-3",
+    "sceneId": "exchange",
+    "directionId": "direction-demo",
+    "beatIds": [
+      "beat-1-1"
+    ],
+    "camera": {
+      "preset": "camera.dolly-forward"
+    },
+    "layers": [
+      {
+        "slotId": "office",
+        "resource": {
+          "componentId": "environment.office",
+          "version": "1.0.0"
+        },
+        "props": {
+          "lighting": "day",
+          "seed": 107
+        },
+        "initial": {
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.88,
+          "opacity": 1
+        },
+        "final": {
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.88,
+          "opacity": 1
+        }
+      },
+      {
+        "slotId": "ada",
+        "resource": {
+          "componentId": "character.vector",
+          "version": "1.0.0"
+        },
+        "props": {
+          "name": "Ada",
+          "action": "Idle"
+        },
+        "initial": {
+          "x": 0.34,
+          "y": 0.46,
+          "scale": 0.64,
+          "opacity": 1
+        },
+        "final": {
+          "x": 0.34,
+          "y": 0.46,
+          "scale": 0.64,
+          "opacity": 1
+        }
+      },
+      {
+        "slotId": "noe",
+        "resource": {
+          "componentId": "character.vector",
+          "version": "1.0.0"
+        },
+        "props": {
+          "name": "Noé",
+          "action": "Idle"
+        },
+        "initial": {
+          "x": 0.68,
+          "y": 0.46,
+          "scale": 0.64,
+          "opacity": 1
+        },
+        "final": {
+          "x": 0.68,
+          "y": 0.46,
+          "scale": 0.64,
+          "opacity": 1
+        }
+      }
+    ],
+    "actions": [
+      {
+        "id": "exchange-3:point",
+        "slotId": "ada",
+        "withSlotId": "noe",
+        "beatId": "beat-1-1",
+        "event": "action",
+        "action": "Point",
+        "at": {
+          "kind": "relative",
+          "relation": "ON_START",
+          "progress": 0.45
+        }
+      }
+    ]
+  },
+  {
+    "id": "exchange-4",
+    "sceneId": "exchange",
+    "directionId": "direction-demo",
+    "beatIds": [
+      "beat-1-1"
+    ],
+    "camera": {
+      "preset": "camera.orbit"
+    },
+    "layers": [
+      {
+        "slotId": "office",
+        "resource": {
+          "componentId": "environment.office",
+          "version": "1.0.0"
+        },
+        "props": {
+          "lighting": "day",
+          "seed": 107
+        },
+        "initial": {
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.88,
+          "opacity": 1
+        },
+        "final": {
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.88,
+          "opacity": 1
+        }
+      },
+      {
+        "slotId": "ada",
+        "resource": {
+          "componentId": "character.vector",
+          "version": "1.0.0"
+        },
+        "props": {
+          "name": "Ada",
+          "action": "Idle"
+        },
+        "initial": {
+          "x": 0.34,
+          "y": 0.46,
+          "scale": 0.64,
+          "opacity": 1
+        },
+        "final": {
+          "x": 0.34,
+          "y": 0.46,
+          "scale": 0.64,
+          "opacity": 1
+        }
+      },
+      {
+        "slotId": "noe",
+        "resource": {
+          "componentId": "character.vector",
+          "version": "1.0.0"
+        },
+        "props": {
+          "name": "Noé",
+          "action": "Idle"
+        },
+        "initial": {
+          "x": 0.68,
+          "y": 0.46,
+          "scale": 0.64,
+          "opacity": 1
+        },
+        "final": {
+          "x": 0.68,
+          "y": 0.46,
+          "scale": 0.64,
+          "opacity": 1
+        }
+      }
+    ],
+    "actions": [
+      {
+        "id": "exchange-4:point",
+        "slotId": "ada",
+        "withSlotId": "noe",
+        "beatId": "beat-1-1",
+        "event": "action",
+        "action": "Point",
+        "at": {
+          "kind": "relative",
+          "relation": "ON_START",
+          "progress": 0.45
+        }
+      }
+    ]
+  },
+  {
+    "id": "code-1",
+    "sceneId": "code",
+    "directionId": "direction-demo",
+    "beatIds": [
+      "beat-2-1"
+    ],
+    "layers": [
+      {
+        "slotId": "heading",
+        "resource": {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0"
+        },
+        "props": {
+          "text": "Del comando\nal fotograma",
+          "kicker": "INGENIERÍA AUDIOVISUAL",
+          "subtitle": "Un plan JSON puede dirigir una producción completa."
+        },
+        "initial": {
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.88,
+          "opacity": 1
+        },
+        "final": {
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.88,
+          "opacity": 1
+        }
+      },
+      {
+        "slotId": "terminal",
+        "resource": {
+          "componentId": "interface.terminal",
+          "version": "1.0.0"
+        },
+        "props": {
+          "title": "apve · terminal",
+          "lines": [
+            "$ apve compile demo.json",
+            "✓ recursos verificados",
+            "✓ timeline: 2 400 fotogramas",
+            "$ apve render timeline.json"
+          ]
+        },
+        "initial": {
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.88,
+          "opacity": 1
+        },
+        "final": {
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.88,
+          "opacity": 1
+        }
+      }
+    ],
+    "actions": []
+  },
+  {
+    "id": "diagram-1",
+    "sceneId": "diagram",
+    "directionId": "direction-demo",
+    "beatIds": [
+      "beat-3-1"
+    ],
+    "transition": {
+      "kind": "fade",
+      "fraction": 0.2
+    },
+    "layers": [
+      {
+        "slotId": "flow",
+        "resource": {
+          "componentId": "interface.flow-diagram",
+          "version": "1.0.0"
+        },
+        "props": {
+          "title": "Dependencias",
+          "items": [
+            {
+              "label": "Brief",
+              "detail": "Define la intención"
+            },
+            {
+              "label": "Router",
+              "detail": "Reúne recursos aprobados"
+            },
+            {
+              "label": "Render",
+              "detail": "Evalúa cada fotograma"
+            }
+          ]
+        },
+        "initial": {
+          "x": 0.39,
+          "y": 0.5,
+          "scale": 0.88,
+          "opacity": 1
+        },
+        "final": {
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.88,
+          "opacity": 1
+        },
+        "easing": "ease-out"
+      }
+    ],
+    "actions": []
+  },
+  {
+    "id": "results-1",
+    "sceneId": "results",
+    "directionId": "direction-demo",
+    "beatIds": [
+      "beat-4-1"
+    ],
+    "layers": [
+      {
+        "slotId": "adoption",
+        "resource": {
+          "componentId": "data.bar-chart",
+          "version": "1.0.0"
+        },
+        "props": {
+          "title": "Adopción sintética",
+          "dataset": {
+            "id": "serie",
+            "labelKey": "tool",
+            "valueKey": "total"
+          }
+        },
+        "initial": {
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.88,
+          "opacity": 1
+        },
+        "final": {
+          "x": 0.5,
+          "y": 0.5,
+          "scale": 0.88,
+          "opacity": 1
+        }
+      }
+    ],
+    "actions": []
+  }
+]

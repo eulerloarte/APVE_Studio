@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/render-manifest.schema.json",
+  "title": "RenderManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "compilerVersion",
+    "createdAt",
+    "registrySnapshotId",
+    "sourceHash"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "compilerVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)*$"
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?Z$",
+      "format": "date-time"
+    },
+    "registrySnapshotId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "sourceHash": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "rendererVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "codec": {
+      "type": "string",
+      "enum": [
+        "h264"
+      ]
+    },
+    "audioCodec": {
+      "type": "string",
+      "enum": [
+        "aac"
+      ]
+    },
+    "artifact": {
+      "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+    },
+    "environment": {
+      "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+    }
+  }
+}

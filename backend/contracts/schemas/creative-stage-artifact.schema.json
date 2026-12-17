@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/creative-stage-artifact.schema.json",
+  "title": "CreativeStageArtifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stage",
+    "value"
+  ],
+  "properties": {
+    "stage": {
+      "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeStage"
+    },
+    "value": {
+      "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonValue"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "T00"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "language",
+                  "mode",
+                  "duration"
+                ],
+                "properties": {
+                  "language": {
+                    "type": "string"
+                  },
+                  "mode": {
+                    "const": "ASSISTED"
+                  },
+                  "duration": {
+                    "type": "number",
+                    "minimum": 1
+                  }
+                }
+              },
+              {
+                "$ref": "https://schemas.apve.invalid/v1/normalized-production-brief.schema.json"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "T06"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "anyOf": [
+              {"$ref": "https://schemas.apve.invalid/v1/creative-plan.schema.json"},
+              {"$ref": "https://schemas.apve.invalid/v1/cinematic-plan.schema.json"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"stage": {"const": "T08"}}},
+      "then": {"properties": {"value": {"anyOf": [
+        {"$ref": "https://schemas.apve.invalid/v1/creative-plan.schema.json"},
+        {"$ref": "https://schemas.apve.invalid/v1/creative-assembly.schema.json"}
+      ]}}}
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "T02"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              {
+                "$ref": "https://schemas.apve.invalid/v1/narration-preparation.schema.json"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "T03"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "audioMode"
+                    ],
+                    "properties": {
+                      "audioMode": {
+                        "const": "none"
+                      }
+                    }
+                  },
+                  {
+                    "$ref": "https://schemas.apve.invalid/v1/audio-manifest.schema.json"
+                  }
+                ]
+              },
+              {
+                "$ref": "https://schemas.apve.invalid/v1/narration-timeline.schema.json"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "T04"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "$ref": "#/$defs/CreativeDirectionReference"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "T05"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "$ref": "https://schemas.apve.invalid/v1/resource-manifest.schema.json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "T07"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "anyOf": [
+              {"type": "object", "minProperties": 1, "additionalProperties": {
+                "type": "array", "items": {"type": "string"}
+              }},
+              {"$ref": "https://schemas.apve.invalid/v1/compiled-video-dsl.schema.json"}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "T01"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "$ref": "https://schemas.apve.invalid/v1/creative-plan.schema.json"
+              },
+              {
+                "$ref": "https://schemas.apve.invalid/v1/narrative-plan.schema.json"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "CreativeDirectionReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "objective",
+        "style",
+        "constraints"
+      ],
+      "properties": {
+        "objective": {
+          "type": "string"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

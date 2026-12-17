@@ -1,0 +1,25 @@
+{
+  "engine": "piper",
+  "model": "es_MX-ald-medium",
+  "revision": "7d1912925c997866f80a3948d2122926c87a6058",
+  "initializationSeconds": 1.503859999938868,
+  "paidAudioApiCalls": 0,
+  "measurements": [
+    {
+      "sample": "automatizacion",
+      "speed": 1.0,
+      "durationSeconds": 6.629297052154195,
+      "synthesisSeconds": 8.590967099997215,
+      "realTimeFactor": 1.295909209137879,
+      "sha256": "15ebc0f8b9fb7a2889e7252c264c4b7ea71dd5ffdb7f0068e9f8d2ccc5580680"
+    },
+    {
+      "sample": "lima",
+      "speed": 0.9,
+      "durationSeconds": 8.881632653061224,
+      "synthesisSeconds": 1.20350399997551,
+      "realTimeFactor": 0.1355048161737132,
+      "sha256": "6cf7f604aec6d5ce7076efcf1fa55e62d78cd9c8c80b78ac3e31d6323dc963eb"
+    }
+  ]
+}

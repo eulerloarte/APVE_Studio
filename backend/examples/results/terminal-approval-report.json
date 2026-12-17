@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "terminal-approval-technology-motion",
+  "status": "passed",
+  "findings": [],
+  "durationInFrames": 2400,
+  "measurements": {
+    "resourceId": "interface.terminal",
+    "resourceVersion": "1.0.0",
+    "resourceContentHash": "a47c87cb34a3ab243a8c5a6a1344a561e60b0d8822505da97435f07575a49bf9",
+    "reviewedFrame": 180,
+    "video": "technology-motion.mp4",
+    "videoSha256": "70686aee9e653049116861a33948242cacc0be36e1bbe737c97a4e1f0ec20acd",
+    "sample": "terminal-approval-frame.png",
+    "sampleSha256": "372490ec40bf2380d08e5bc695a1f1988b9e491af8a8eed8ca3b98cc44984ca9",
+    "checks": [
+      "terminal legible",
+      "contenido dentro del panel",
+      "contraste suficiente a 540 × 960"
+    ]
+  }
+}

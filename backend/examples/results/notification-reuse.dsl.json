@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 120,
+  "registrySnapshot": {
+    "schemaVersion": "1.0.0",
+    "id": "registry-8c9d6f9b2daa19e52fa2c0bfca9b1db9b23b0aea76758d50d17d5187d2406c62",
+    "createdAt": "2026-11-29T13:40:37Z",
+    "resources": [
+      {
+        "resourceId": "interface.notification-banner",
+        "version": "1.1.0",
+        "contentHash": "ae51b0a9bf179a5cc7e2e3fe4e6cab0de14c5e4216f9a9b75dd312562d945907"
+      },
+      {
+        "resourceId": "typography.animated-title",
+        "version": "1.0.0",
+        "contentHash": "08324e7cc4fb133430af35bd0306c6ef9883ef79067c329cc8ff5f4c1860bb0e"
+      }
+    ]
+  },
+  "seed": 14,
+  "tracks": [
+    {
+      "id": "visual",
+      "kind": "visual",
+      "clips": [
+        {
+          "id": "warning:layer-1",
+          "startFrame": 0,
+          "durationInFrames": 120,
+          "layer": 0,
+          "component": {
+            "componentId": "typography.animated-title",
+            "version": "1.0.0"
+          },
+          "props": {
+            "text": "Compras en seguimiento",
+            "kicker": "VALIDACIÓN"
+          }
+        },
+        {
+          "id": "warning:layer-2",
+          "startFrame": 0,
+          "durationInFrames": 120,
+          "layer": 1,
+          "component": {
+            "componentId": "interface.notification-banner",
+            "version": "1.1.0"
+          },
+          "props": {
+            "level": "warning",
+            "title": "Revisión pendiente",
+            "message": "La solicitud de compra necesita la validación del responsable."
+          }
+        }
+      ]
+    }
+  ],
+  "renderManifest": {
+    "schemaVersion": "1.0.0",
+    "id": "render-4f0adb44b1881d029e9bb756dbedaea6dcb95492ef2896b210bde6c69dde3a3c",
+    "compilerVersion": "1.0.0",
+    "createdAt": "1970-01-01T00:00:00Z",
+    "registrySnapshotId": "registry-8c9d6f9b2daa19e52fa2c0bfca9b1db9b23b0aea76758d50d17d5187d2406c62",
+    "sourceHash": "4f0adb44b1881d029e9bb756dbedaea6dcb95492ef2896b210bde6c69dde3a3c",
+    "rendererVersion": "4.0.547",
+    "codec": "h264",
+    "audioCodec": "aac"
+  }
+}

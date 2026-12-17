@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/normalized-production-brief.schema.json",
+  "title": "NormalizedProductionBrief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "brief",
+    "requiredConstraints",
+    "preferences",
+    "derived"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "brief": {
+      "$ref": "https://schemas.apve.invalid/v1/production-brief.schema.json"
+    },
+    "requiredConstraints": {
+      "$ref": "https://schemas.apve.invalid/v1/normalized-production-brief.schema.json#/$defs/BriefConstraints"
+    },
+    "preferences": {
+      "$ref": "https://schemas.apve.invalid/v1/normalized-production-brief.schema.json#/$defs/BriefPreferences"
+    },
+    "derived": {
+      "$ref": "https://schemas.apve.invalid/v1/normalized-production-brief.schema.json#/$defs/DerivedBriefParameters"
+    }
+  },
+  "$defs": {
+    "BriefConstraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "durationStrict",
+        "toleranceUs",
+        "audioMode",
+        "constraints"
+      ],
+      "properties": {
+        "durationStrict": {
+          "type": "boolean"
+        },
+        "toleranceUs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7200000000
+        },
+        "audioMode": {
+          "type": "string",
+          "enum": [
+            "none",
+            "generated",
+            "imported"
+          ]
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200
+        },
+        "safeZones": {
+          "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/SafeZones"
+        }
+      }
+    },
+    "BriefPreferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "speed",
+        "captions",
+        "factualPolicy",
+        "mix"
+      ],
+      "properties": {
+        "format": {
+          "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/ProductionFormat"
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0.75,
+          "maximum": 1.25
+        },
+        "captions": {
+          "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/CaptionPreferences"
+        },
+        "factualPolicy": {
+          "type": "string",
+          "enum": [
+            "REPORT",
+            "VERIFY_GENERATED",
+            "VERIFY_ALL"
+          ]
+        },
+        "mix": {
+          "type": "string",
+          "enum": [
+            "existing-voice-mix",
+            "off"
+          ]
+        }
+      }
+    },
+    "DerivedBriefParameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "targetUs",
+        "aspectRatio",
+        "unavailable"
+      ],
+      "properties": {
+        "targetUs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7200000000
+        },
+        "aspectRatio": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "unavailable": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "named-emphasis",
+              "ssml",
+              "timed-effects",
+              "custom-mix",
+              "caption-render-placement"
+            ]
+          },
+          "maxItems": 8,
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/narrative-plan.schema.json",
+  "title": "NarrativePlan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "revision",
+    "plan",
+    "editorialScript",
+    "claims",
+    "classifications",
+    "relations",
+    "status",
+    "diagnostics"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "plan": {
+      "$ref": "https://schemas.apve.invalid/v1/creative-plan.schema.json"
+    },
+    "editorialScript": {
+      "type": "string",
+      "maxLength": 1000000
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.apve.invalid/v1/narrative-plan.schema.json#/$defs/ClaimRecord"
+      },
+      "maxItems": 4000
+    },
+    "classifications": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.apve.invalid/v1/narrative-plan.schema.json#/$defs/NarrativeClassification"
+      },
+      "maxItems": 4000
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/NarrativeRelation"
+      },
+      "maxItems": 500
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "READY",
+        "BLOCKED_REVIEW",
+        "BLOCKED_DURATION"
+      ]
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Diagnostic"
+      },
+      "maxItems": 4000
+    }
+  },
+  "$defs": {
+    "ClaimRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "key",
+        "statement",
+        "entities",
+        "provenance",
+        "status",
+        "evidenceIds",
+        "segmentIds",
+        "beatIds"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200
+        },
+        "provenance": {
+          "type": "string",
+          "enum": [
+            "USER_PROVIDED",
+            "DATASET",
+            "EXTERNAL",
+            "LLM"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "UNVERIFIED",
+            "CONTRADICTED"
+          ]
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        },
+        "segmentIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        },
+        "beatIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        },
+        "verifiedOn": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "NarrativeClassification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "statement",
+        "kind",
+        "segmentIds",
+        "beatIds"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "FACT",
+            "OPINION",
+            "HYPOTHESIS",
+            "FICTION",
+            "VISUAL_METAPHOR"
+          ]
+        },
+        "segmentIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        },
+        "beatIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

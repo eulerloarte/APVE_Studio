@@ -1,0 +1,9 @@
+{
+  "name": "@apve/backend",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "python -m uv run --locked --extra piper --env-file ../.env uvicorn apve.bootstrap.api:app --host 127.0.0.1 --port 8000 --reload --loop asyncio:SelectorEventLoop",
+    "worker:quality": "python -m uv run --locked --env-file ../.env workers/quality/run.py"
+  }
+}

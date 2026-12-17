@@ -1,0 +1,36 @@
+sequenceDiagram
+  participant S as APVE Studio
+  participant O as Orchestrator
+  participant P as PostgreSQL
+  participant W as Creative Worker vía RabbitMQ
+  participant C as Codex SDK
+  participant H as ChatGPT
+  participant R as Router y Registry
+  S->>O: Crear Asistido con proveedor y política
+  O->>P: Fijar configuración de producción
+  alt Plan vigente aportado o reutilizado
+    O->>O: Validar y aplicar política
+  else Falta composición
+    alt Guion definitivo sin interpretación pendiente
+      O->>P: Guardar narrativa resuelta de forma determinista
+    else ChatGPT seleccionado con autorización verificada
+      Note over O,H: Ruta condicionada. El despliegue actual bloquea ChatGPT.
+      O-->>W: creative.narrative
+      W-->>H: Solicitud narrativa estructurada
+      H-->>W: Resultado de narrativa
+      W-->>O: Propuesta
+      O->>P: Validar y guardar la revisión
+    else Codex seleccionado y hace falta interpretar
+      O->>W: creative.narrative
+      W->>C: Turno narrativo
+      C-->>O: Propuesta vía worker
+      O->>P: Validar y guardar la revisión
+    end
+    O->>R: Recuperar candidatos según Scene Requirements
+    O->>W: creative.compose con narrativa persistida
+    W->>C: Turno de composición sobre la revisión vigente
+    C-->>O: Propuesta audiovisual vía worker
+    O->>P: Combinar con narrativa y guardar Creative Plan
+    Note over O,P: Un reintento audiovisual recupera la misma narrativa
+  end
+  O-->>S: Plan revisable o continuación autorizada

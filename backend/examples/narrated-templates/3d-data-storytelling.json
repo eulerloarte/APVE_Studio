@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Ciudades en los datos",
+  "narrative": "Una ciudad ficticia explica cómo leer representaciones territoriales mediante escenarios y datos sintéticos.",
+  "scenes": [
+    {
+      "id": "vista",
+      "narrativePurpose": "vista",
+      "strategy": "template",
+      "targetDurationSeconds": 18,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Ciudades\nen los datos",
+            "kicker": "GEOMETRÍA PROCEDURAL",
+            "subtitle": "Un entorno ficticio para interpretar datos territoriales."
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "environment.procedural-city",
+          "version": "1.0.0",
+          "props": {
+            "seed": 704,
+            "lighting": "dusk"
+          },
+          "id": "world"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      },
+      "camera": {
+        "preset": "camera.orbit"
+      },
+      "template": {
+        "componentId": "template.data-story",
+        "version": "2.0.0"
+      },
+      "narration": "Observemos una ciudad ficticia desde arriba. Los edificios, las calles y los vehículos forman un mapa que podemos volver a generar. Mantener la misma distribución nos permite cambiar de perspectiva sin cambiar el territorio que estamos observando."
+    },
+    {
+      "id": "movilidad",
+      "narrativePurpose": "movilidad",
+      "strategy": "template",
+      "targetDurationSeconds": 18,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Calles que\nconectan zonas",
+            "kicker": "MOVILIDAD"
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "environment.procedural-city",
+          "version": "1.0.0",
+          "props": {
+            "seed": 704,
+            "lighting": "day"
+          },
+          "id": "world"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      },
+      "camera": {
+        "preset": "camera.pan"
+      },
+      "template": {
+        "componentId": "template.data-story",
+        "version": "2.0.0"
+      },
+      "narration": "La cámara recorre las conexiones entre las zonas. Las avenidas muestran por dónde se mueven los vehículos y nos ayudan a ubicar cada sector antes de comparar sus medidas. El recorrido usa el mismo mapa que vimos al comienzo."
+    },
+    {
+      "id": "produccion",
+      "narrativePurpose": "produccion",
+      "strategy": "template",
+      "targetDurationSeconds": 18,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Cuatro zonas,\ncuatro medidas",
+            "kicker": "DATOS SINTÉTICOS"
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "data.bar-chart-3d",
+          "version": "1.0.0",
+          "props": {
+            "source": "Serie de demostración APVE",
+            "synthetic": true,
+            "values": [
+              31,
+              49,
+              27,
+              66
+            ],
+            "labels": [
+              "Norte",
+              "Este",
+              "Sur",
+              "Oeste"
+            ],
+            "unit": "unidades"
+          },
+          "id": "graph"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      },
+      "template": {
+        "componentId": "template.data-story",
+        "version": "2.0.0"
+      },
+      "narration": "Ahora comparamos cuatro zonas con datos sintéticos. Cada altura representa una cantidad en la misma unidad. Podemos reconocer qué zona tiene un valor mayor, porque todas parten de la misma base y comparten una escala."
+    },
+    {
+      "id": "escala",
+      "narrativePurpose": "escala",
+      "strategy": "template",
+      "targetDurationSeconds": 18,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "La altura\nrepresenta valor",
+            "kicker": "COMPARACIÓN"
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "data.data-driven-building",
+          "version": "1.0.0",
+          "props": {
+            "source": "Serie de demostración APVE",
+            "synthetic": true,
+            "values": [
+              20,
+              67,
+              30,
+              49
+            ],
+            "labels": [
+              "Norte",
+              "Este",
+              "Sur",
+              "Oeste"
+            ],
+            "unit": "unidades"
+          },
+          "id": "graph"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      },
+      "camera": {
+        "preset": "camera.dolly-forward"
+      },
+      "template": {
+        "componentId": "template.data-story",
+        "version": "2.0.0"
+      },
+      "narration": "Los edificios también pueden representar datos. En este segundo gráfico, su altura depende del valor de cada grupo. Comparemos primero las diferencias sobre la base común y luego leamos las etiquetas para confirmar lo que vemos."
+    },
+    {
+      "id": "noche",
+      "narrativePurpose": "noche",
+      "strategy": "template",
+      "targetDurationSeconds": 18,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "El mapa vuelve\na encenderse",
+            "kicker": "LECTURA FINAL"
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "environment.procedural-city",
+          "version": "1.0.0",
+          "props": {
+            "seed": 704,
+            "lighting": "night"
+          },
+          "id": "world"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      },
+      "template": {
+        "componentId": "template.data-story",
+        "version": "2.0.0"
+      },
+      "narration": "La iluminación cambia al caer la noche, pero la ubicación de las calles y la escala de los datos siguen iguales. Con un escenario estable, podemos cambiar el encuadre y el ambiente sin alterar la comparación."
+    }
+  ]
+}

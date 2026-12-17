@@ -1,0 +1,6 @@
+services:
+  rabbitmq-test:
+    post_start: !reset []
+    environment:
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "+S 2:2 +A 4"
+      RABBITMQ_CTL_ERL_ARGS: "+S 1:1 +A 2"

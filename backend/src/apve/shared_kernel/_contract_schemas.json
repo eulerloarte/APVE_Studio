@@ -1,0 +1,7147 @@
+{
+  "alignment-segment": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/alignment-segment.schema.json",
+    "title": "AlignmentSegment",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "text",
+      "startUs",
+      "endUs"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "startUs": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "endUs": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "wordIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "minItems": 0,
+        "maxItems": 500,
+        "uniqueItems": true
+      },
+      "language": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 40,
+        "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"
+      }
+    }
+  },
+  "asset-request": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/asset-request.schema.json",
+    "title": "AssetRequest",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "productionId",
+      "sceneId",
+      "narrativeNeed",
+      "justification",
+      "alternatives",
+      "propsSchema",
+      "capabilities",
+      "actions",
+      "technicalConstraints",
+      "budget",
+      "acceptanceCriteria",
+      "status"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "productionId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "sceneId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "narrativeNeed": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "justification": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "alternatives": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "minItems": 0,
+        "maxItems": 200,
+        "uniqueItems": true
+      },
+      "propsSchema": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+      },
+      "capabilities": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "minItems": 0,
+        "maxItems": 500,
+        "uniqueItems": true
+      },
+      "actions": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "minItems": 0,
+        "maxItems": 500,
+        "uniqueItems": true
+      },
+      "technicalConstraints": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "minItems": 0,
+        "maxItems": 200,
+        "uniqueItems": true
+      },
+      "budget": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/TokenBudget"
+      },
+      "acceptanceCriteria": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        },
+        "minItems": 1,
+        "maxItems": 100
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "REQUESTED",
+          "IN_REVIEW",
+          "APPROVED",
+          "REJECTED",
+          "PUBLISHED"
+        ]
+      },
+      "approvedResource": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"
+      }
+    }
+  },
+  "audio-manifest": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/audio-manifest.schema.json",
+    "title": "AudioManifest",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "source",
+      "voice",
+      "durationUs",
+      "sampleRate",
+      "channels",
+      "language",
+      "method",
+      "alignment",
+      "diagnostics"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "source": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+      },
+      "voice": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+      },
+      "durationUs": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "sampleRate": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 384000
+      },
+      "channels": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 32
+      },
+      "language": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 40,
+        "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"
+      },
+      "method": {
+        "type": "string",
+        "enum": [
+          "forced",
+          "asr-aligned",
+          "manual"
+        ]
+      },
+      "alignment": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+      },
+      "captions": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+      },
+      "diagnostics": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Diagnostic"
+        },
+        "minItems": 0,
+        "maxItems": 1000
+      },
+      "originalScript": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "normalizedScript": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "normalizationMap": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/NormalizationMapping"
+        },
+        "minItems": 0,
+        "maxItems": 50000
+      },
+      "voiceProfile": {
+        "$ref": "https://schemas.apve.invalid/v1/voice-profile.schema.json"
+      },
+      "asrModel": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ModelReference"
+      },
+      "alignmentModel": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ModelReference"
+      },
+      "parameters": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+      },
+      "mix": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+      },
+      "mixSources": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+        },
+        "minItems": 0,
+        "maxItems": 100
+      },
+      "timeMap": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/AudioTimeMapping"
+        },
+        "minItems": 0,
+        "maxItems": 1000
+      }
+    },
+    "$defs": {
+      "AudioTimeMapping": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sourceStartUs",
+          "sourceEndUs",
+          "voiceStartUs",
+          "voiceEndUs"
+        ],
+        "properties": {
+          "sourceStartUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "sourceEndUs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "voiceStartUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "voiceEndUs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "NormalizationMapping": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "originalStart",
+          "originalEnd",
+          "normalizedStart",
+          "normalizedEnd"
+        ],
+        "properties": {
+          "originalStart": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "originalEnd": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "normalizedStart": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "normalizedEnd": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      }
+    }
+  },
+  "caption-track": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/caption-track.schema.json",
+    "title": "CaptionTrack",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "language",
+      "cues"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "language": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 40,
+        "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"
+      },
+      "cues": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/CaptionCue"
+        },
+        "minItems": 0,
+        "maxItems": 5000
+      },
+      "style": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+      },
+      "revision": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "alignmentId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      }
+    },
+    "$defs": {
+      "CaptionCue": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "wordIds",
+          "text",
+          "startUs",
+          "endUs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "wordIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "minItems": 1,
+            "maxItems": 500,
+            "uniqueItems": true
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          },
+          "startUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "endUs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        }
+      }
+    }
+  },
+  "chatgpt-narrative-settings": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/chatgpt-narrative-settings.schema.json",
+    "title": "ChatGPTNarrativeSettings",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "model"
+    ],
+    "properties": {
+      "model": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+      },
+      "reasoningEffort": {
+        "type": "string",
+        "enum": [
+          "none",
+          "minimal",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    }
+  },
+  "cinematic-handoff": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/cinematic-handoff.schema.json",
+    "title": "CinematicHandoff",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "workUnitId",
+      "workRevision",
+      "dependencyHash",
+      "cinematic",
+      "synchronized"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "workUnitId": {
+        "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+      },
+      "workRevision": {
+        "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitRevision"
+      },
+      "dependencyHash": {
+        "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeContentHash"
+      },
+      "cinematic": {
+        "$ref": "https://schemas.apve.invalid/v1/cinematic-plan.schema.json"
+      },
+      "synchronized": {
+        "$ref": "https://schemas.apve.invalid/v1/compiled-video-dsl.schema.json"
+      }
+    }
+  },
+  "cinematic-plan": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/cinematic-plan.schema.json",
+    "title": "CinematicPlan",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "direction",
+      "assignments",
+      "shots"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "direction": {
+        "$ref": "#/$defs/GlobalVisualDirection"
+      },
+      "assignments": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "$ref": "#/$defs/CinematicResourceAssignment"
+        }
+      },
+      "shots": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "$ref": "#/$defs/CinematicShot"
+        }
+      }
+    },
+    "$defs": {
+      "CinematicId": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+      },
+      "CinematicText": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      },
+      "CinematicIds": {
+        "type": "array",
+        "uniqueItems": true,
+        "maxItems": 200,
+        "items": {
+          "$ref": "#/$defs/CinematicId"
+        }
+      },
+      "CinematicRatio": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "CinematicEasing": {
+        "type": "string",
+        "enum": [
+          "linear",
+          "ease-in",
+          "ease-out",
+          "ease-in-out"
+        ]
+      },
+      "CinematicFormat": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "width",
+          "height",
+          "fps",
+          "safeInset"
+        ],
+        "properties": {
+          "width": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 4096,
+            "multipleOf": 2
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 4096,
+            "multipleOf": 2
+          },
+          "fps": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120
+          },
+          "safeInset": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 0.4
+          }
+        }
+      },
+      "GlobalVisualDirection": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "style",
+          "rhythm",
+          "format",
+          "constraints",
+          "beats",
+          "entities",
+          "scenes"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "style": {
+            "$ref": "#/$defs/CinematicText"
+          },
+          "rhythm": {
+            "$ref": "#/$defs/CinematicText"
+          },
+          "format": {
+            "$ref": "#/$defs/CinematicFormat"
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            }
+          },
+          "beats": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/$defs/CinematicBeatIntent"
+            }
+          },
+          "entities": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/$defs/CinematicEntity"
+            }
+          },
+          "scenes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/$defs/CinematicSceneRequirement"
+            }
+          }
+        }
+      },
+      "CinematicBeatIntent": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "beatId",
+          "visualEvent",
+          "claimIds"
+        ],
+        "properties": {
+          "beatId": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "visualEvent": {
+            "$ref": "#/$defs/CinematicText"
+          },
+          "claimIds": {
+            "$ref": "#/$defs/CinematicIds"
+          }
+        }
+      },
+      "CinematicEntity": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "character",
+              "object"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 28
+          }
+        }
+      },
+      "CinematicSceneRequirement": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sceneId",
+          "directionId",
+          "beatIds",
+          "requirementIds",
+          "typologies",
+          "continuity",
+          "constraints",
+          "shots"
+        ],
+        "properties": {
+          "sceneId": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "directionId": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "beatIds": {
+            "$ref": "#/$defs/CinematicIds"
+          },
+          "requirementIds": {
+            "$ref": "#/$defs/CinematicIds"
+          },
+          "typologies": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/StoredTypology"
+            }
+          },
+          "continuity": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "previousSceneId": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "nextSceneId": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            }
+          },
+          "theme": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "maxRenderCost": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/RenderCostClass"
+          },
+          "shots": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 24,
+            "items": {
+              "$ref": "#/$defs/CinematicShotRequirement"
+            }
+          }
+        }
+      },
+      "CinematicShotRequirement": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "beatIds",
+          "weight",
+          "framing",
+          "slots"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "beatIds": {
+            "$ref": "#/$defs/CinematicIds"
+          },
+          "weight": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          },
+          "framing": {
+            "$ref": "#/$defs/CinematicText"
+          },
+          "lighting": {
+            "type": "string",
+            "enum": [
+              "day",
+              "dusk",
+              "night"
+            ]
+          },
+          "slots": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "$ref": "#/$defs/CinematicSlot"
+            }
+          }
+        }
+      },
+      "CinematicSlot": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "capabilities",
+          "actions",
+          "purpose"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "entityId": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "capabilities": {
+            "$ref": "#/$defs/CinematicIds"
+          },
+          "actions": {
+            "$ref": "#/$defs/CinematicIds"
+          },
+          "purpose": {
+            "$ref": "#/$defs/CinematicText"
+          },
+          "textRationale": {
+            "$ref": "#/$defs/CinematicText"
+          }
+        }
+      },
+      "CinematicResourceAssignment": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sceneId",
+          "strategy",
+          "slots",
+          "missing"
+        ],
+        "properties": {
+          "sceneId": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "recipe": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"
+          },
+          "knowledgeRecipe": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-knowledge.schema.json#/$defs/KnowledgeUse"
+          },
+          "slots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/CinematicResourceSlot"
+            }
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/CinematicId"
+            }
+          },
+          "request": {
+            "$ref": "https://schemas.apve.invalid/v1/asset-request.schema.json"
+          }
+        }
+      },
+      "CinematicResourceSlot": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "shotId",
+          "slotId",
+          "resource",
+          "contentHash",
+          "dependencyRefs"
+        ],
+        "properties": {
+          "shotId": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "slotId": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "resource": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"
+          },
+          "contentHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "dependencyRefs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/CinematicDependency"
+            }
+          }
+        }
+      },
+      "CinematicDependency": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "resource",
+          "contentHash"
+        ],
+        "properties": {
+          "resource": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"
+          },
+          "contentHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "CinematicShotBatch": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "shots"
+        ],
+        "properties": {
+          "shots": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 24,
+            "items": {
+              "$ref": "#/$defs/CinematicShot"
+            }
+          }
+        }
+      },
+      "CinematicShot": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "sceneId",
+          "directionId",
+          "beatIds",
+          "layers",
+          "actions"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "sceneId": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "directionId": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "beatIds": {
+            "$ref": "#/$defs/CinematicIds"
+          },
+          "camera": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Camera"
+          },
+          "transition": {
+            "$ref": "#/$defs/CinematicTransition"
+          },
+          "layers": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "$ref": "#/$defs/CinematicLayer"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/$defs/CinematicAction"
+            }
+          }
+        }
+      },
+      "CinematicLayer": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slotId",
+          "resource",
+          "props",
+          "initial",
+          "final"
+        ],
+        "properties": {
+          "slotId": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "resource": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"
+          },
+          "props": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+          },
+          "initial": {
+            "$ref": "#/$defs/CinematicPose"
+          },
+          "final": {
+            "$ref": "#/$defs/CinematicPose"
+          },
+          "easing": {
+            "$ref": "#/$defs/CinematicEasing"
+          }
+        }
+      },
+      "CinematicPose": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "x",
+          "y",
+          "scale",
+          "opacity"
+        ],
+        "properties": {
+          "x": {
+            "$ref": "#/$defs/CinematicRatio"
+          },
+          "y": {
+            "$ref": "#/$defs/CinematicRatio"
+          },
+          "scale": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 1.5
+          },
+          "opacity": {
+            "$ref": "#/$defs/CinematicRatio"
+          }
+        }
+      },
+      "CinematicTransition": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "fraction"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "fade",
+              "slide",
+              "wipe"
+            ]
+          },
+          "fraction": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 0.4
+          }
+        }
+      },
+      "CinematicAction": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "slotId",
+          "beatId",
+          "event",
+          "at"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "slotId": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "withSlotId": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "beatId": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "event": {
+            "type": "string",
+            "enum": [
+              "action",
+              "show",
+              "emphasize",
+              "count",
+              "camera"
+            ]
+          },
+          "action": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "preset": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "at": {
+            "$ref": "#/$defs/CinematicAnchorIntent"
+          }
+        }
+      },
+      "CinematicAnchorIntent": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "relation"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "word",
+              "segment",
+              "beat",
+              "action",
+              "relative"
+            ]
+          },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "BEFORE",
+              "AFTER",
+              "ON_START",
+              "ON_END"
+            ]
+          },
+          "reference": {
+            "$ref": "#/$defs/CinematicId"
+          },
+          "progress": {
+            "$ref": "#/$defs/CinematicRatio"
+          }
+        }
+      }
+    }
+  },
+  "codex-model-selection": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/codex-model-selection.schema.json",
+    "title": "CodexModelSelection",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "model"
+    ],
+    "properties": {
+      "model": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+      },
+      "reasoningEffort": {
+        "type": "string",
+        "enum": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    }
+  },
+  "common": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/common.schema.json",
+    "title": "Common",
+    "$defs": {
+      "JsonValue": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonValue"
+            },
+            "minItems": 0,
+            "maxItems": 10000
+          },
+          {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+          }
+        ]
+      },
+      "JsonObject": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonValue"
+        },
+        "maxProperties": 500,
+        "propertyNames": {
+          "not": {
+            "enum": [
+              "__proto__",
+              "constructor",
+              "prototype"
+            ]
+          }
+        }
+      },
+      "ArtifactReference": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "uri",
+          "sha256"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "uri": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "mediaType": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "byteSize": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "TemplateProfile": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "acceptedInputs",
+          "styleProfile",
+          "parameterSchema",
+          "fixed",
+          "substitutable",
+          "capabilities",
+          "restrictions"
+        ],
+        "properties": {
+          "acceptedInputs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "literal",
+                "script-segments",
+                "dataset"
+              ]
+            }
+          },
+          "styleProfile": {
+            "type": "string"
+          },
+          "parameterSchema": {
+            "$ref": "#/$defs/JsonObject"
+          },
+          "fixed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "substitutable": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "restrictions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ComponentReference": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "componentId",
+          "version"
+        ],
+        "properties": {
+          "componentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)*$"
+          }
+        }
+      },
+      "ComponentSelection": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "componentId",
+          "version",
+          "props"
+        ],
+        "properties": {
+          "componentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)*$"
+          },
+          "props": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/MotionAction"
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "layer": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      },
+      "ModelReference": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "version"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        }
+      },
+      "MotionAction": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "offsetUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "parameters": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+          }
+        }
+      },
+      "Camera": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "preset"
+        ],
+        "properties": {
+          "preset": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "parameters": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+          }
+        }
+      },
+      "Transition": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "durationInFrames"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "cut",
+              "fade",
+              "slide",
+              "wipe"
+            ]
+          },
+          "durationInFrames": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1800
+          }
+        }
+      },
+      "Diagnostic": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          },
+          "relatedId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "warning",
+              "error",
+              "critical"
+            ]
+          }
+        }
+      },
+      "RenderCostClass": {
+        "type": "string",
+        "enum": [
+          "LOW",
+          "MEDIUM",
+          "HIGH"
+        ]
+      },
+      "SourceAttribution": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "uri": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        }
+      },
+      "TokenBudget": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "maxCalls",
+          "maxRepairs",
+          "targetTokens",
+          "maxCandidates",
+          "maxContextTokens",
+          "maxSeconds",
+          "maxConcurrency",
+          "allowAssetExtension"
+        ],
+        "properties": {
+          "maxCalls": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "maxRepairs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "targetTokens": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 250000
+          },
+          "maxCandidates": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "maxContextTokens": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 250000
+          },
+          "maxSeconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600
+          },
+          "maxConcurrency": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "allowAssetExtension": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "compiled-video-dsl": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/compiled-video-dsl.schema.json",
+    "title": "CompiledVideoDSL",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "width",
+      "height",
+      "fps",
+      "durationInFrames",
+      "registrySnapshot",
+      "seed",
+      "tracks",
+      "renderManifest"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "width": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8192
+      },
+      "height": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8192
+      },
+      "fps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 120
+      },
+      "durationInFrames": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 432000
+      },
+      "registrySnapshot": {
+        "$ref": "https://schemas.apve.invalid/v1/registry-snapshot.schema.json"
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4294967295
+      },
+      "tracks": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/TimelineTrack"
+        },
+        "minItems": 1,
+        "maxItems": 100
+      },
+      "renderManifest": {
+        "$ref": "https://schemas.apve.invalid/v1/render-manifest.schema.json"
+      }
+    },
+    "$defs": {
+      "TimelineKeyframe": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "frame",
+          "property",
+          "value"
+        ],
+        "properties": {
+          "frame": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "property": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "value": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonValue"
+          },
+          "easing": {
+            "type": "string",
+            "enum": [
+              "linear",
+              "ease-in",
+              "ease-out",
+              "ease-in-out"
+            ]
+          }
+        }
+      },
+      "CompiledSemanticEvent": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "frame",
+          "target",
+          "event",
+          "anchorId",
+          "source"
+        ],
+        "properties": {
+          "frame": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "event": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "anchorId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "word",
+              "segment"
+            ]
+          },
+          "parameters": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+          }
+        }
+      },
+      "TimelineAudio": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact"
+        ],
+        "properties": {
+          "artifact": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+          },
+          "gainDb": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 20
+          }
+        }
+      },
+      "TimelineTransform": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "x": {
+            "type": "number",
+            "minimum": -1000000000000,
+            "maximum": 1000000000000
+          },
+          "y": {
+            "type": "number",
+            "minimum": -1000000000000,
+            "maximum": 1000000000000
+          },
+          "scale": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "rotationDeg": {
+            "type": "number",
+            "minimum": -1000000000000,
+            "maximum": 1000000000000
+          },
+          "opacity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "TimelineClip": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "startFrame",
+          "durationInFrames"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "startFrame": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "durationInFrames": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "sourceStartFrame": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "sourceDurationInFrames": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "layer": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "component": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"
+          },
+          "props": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+          },
+          "transform": {
+            "$ref": "#/$defs/TimelineTransform"
+          },
+          "keyframes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/TimelineKeyframe"
+            },
+            "minItems": 0,
+            "maxItems": 500
+          },
+          "audio": {
+            "$ref": "#/$defs/TimelineAudio"
+          },
+          "captions": {
+            "$ref": "https://schemas.apve.invalid/v1/caption-track.schema.json"
+          },
+          "camera": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Camera"
+          },
+          "transition": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Transition"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/CompiledSemanticEvent"
+            },
+            "minItems": 0,
+            "maxItems": 500
+          }
+        }
+      },
+      "TimelineTrack": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "clips"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "visual",
+              "audio",
+              "captions"
+            ]
+          },
+          "clips": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/TimelineClip"
+            },
+            "minItems": 1,
+            "maxItems": 5000
+          }
+        }
+      }
+    }
+  },
+  "creative-assembly": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/creative-assembly.schema.json",
+    "title": "CreativeAssembly",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "manifest",
+      "coverage",
+      "validation"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "plan": {
+        "$ref": "https://schemas.apve.invalid/v1/creative-plan.schema.json"
+      },
+      "manifest": {
+        "$ref": "#/$defs/CreativeAssemblyManifest"
+      },
+      "coverage": {
+        "$ref": "#/$defs/CreativeCoverageReport"
+      },
+      "validation": {
+        "$ref": "#/$defs/CreativeValidationReport"
+      }
+    },
+    "$defs": {
+      "CreativeAssemblyManifest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "productionId",
+          "planVersion",
+          "contentHash",
+          "inputs"
+        ],
+        "properties": {
+          "productionId": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+          },
+          "planVersion": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitRevision"
+          },
+          "contentHash": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeContentHash"
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/AssemblyInput"
+            }
+          }
+        }
+      },
+      "AssemblyInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage",
+          "workUnitId",
+          "artifact"
+        ],
+        "properties": {
+          "stage": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeStage"
+          },
+          "workUnitId": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+          },
+          "artifact": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeArtifactRevision"
+          }
+        }
+      },
+      "CreativeCoverageReport": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "required",
+          "covered",
+          "requirements"
+        ],
+        "properties": {
+          "required": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "covered": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/CreativeRequirementCoverage"
+            }
+          }
+        }
+      },
+      "CreativeRequirementCoverage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requirementId",
+          "sceneId",
+          "shotIds",
+          "status"
+        ],
+        "properties": {
+          "requirementId": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+          },
+          "sceneId": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+          },
+          "shotIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+            }
+          },
+          "status": {
+            "enum": [
+              "COVERED",
+              "MISSING"
+            ]
+          }
+        }
+      },
+      "CreativeValidationReport": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "checks",
+          "diagnostics",
+          "semantic",
+          "perceptual"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "VALIDATED",
+              "BLOCKED"
+            ]
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+            }
+          },
+          "diagnostics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/CreativeAssemblyDiagnostic"
+            }
+          },
+          "semantic": {
+            "enum": [
+              "REVIEW_REQUIRED"
+            ]
+          },
+          "perceptual": {
+            "enum": [
+              "REVIEW_REQUIRED"
+            ]
+          }
+        }
+      },
+      "CreativeAssemblyDiagnostic": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "severity",
+          "artifactId",
+          "field",
+          "stage",
+          "workUnitId",
+          "revision",
+          "affectedStages",
+          "action"
+        ],
+        "properties": {
+          "code": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+          },
+          "severity": {
+            "enum": [
+              "error",
+              "warning"
+            ]
+          },
+          "artifactId": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "stage": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeStage"
+          },
+          "workUnitId": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+          },
+          "revision": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitRevision"
+          },
+          "affectedStages": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeStage"
+            }
+          },
+          "action": {
+            "enum": [
+              "REVIEW_BRIEF",
+              "REVIEW_NARRATIVE",
+              "PREPARE_SPEECH",
+              "MEASURE_AUDIO",
+              "REVISE_DIRECTION",
+              "ROUTE_APPROVED",
+              "REVISE_SHOTS",
+              "RESYNCHRONIZE",
+              "REASSEMBLE"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "creative-knowledge": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/creative-knowledge.schema.json",
+    "title": "CreativeKnowledge",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "version",
+      "contentHash",
+      "projectId",
+      "source",
+      "licenseRef",
+      "status",
+      "fragment",
+      "dependencies"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "id": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "version": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 2147483647
+      },
+      "contentHash": {
+        "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeContentHash"
+      },
+      "projectId": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "source": {
+        "$ref": "#/$defs/KnowledgeSource"
+      },
+      "licenseRef": {
+        "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+      },
+      "status": {
+        "$ref": "#/$defs/KnowledgeStatus"
+      },
+      "fragment": {
+        "$ref": "#/$defs/KnowledgeFragment"
+      },
+      "dependencies": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/KnowledgeDependency"
+        },
+        "maxItems": 32,
+        "minItems": 0
+      }
+    },
+    "$defs": {
+      "KnowledgeCategory": {
+        "type": "string",
+        "enum": [
+          "NARRATIVE_RECIPE",
+          "STORYTELLING",
+          "HOOK",
+          "SCENE_RECIPE",
+          "SHOT",
+          "CAMERA",
+          "MOTION",
+          "CHARACTER_INTERACTION",
+          "STYLE",
+          "VISUAL_METAPHOR",
+          "TECHNICAL_VISUALIZATION",
+          "SEMANTIC_SYNC"
+        ]
+      },
+      "KnowledgeStatus": {
+        "type": "string",
+        "enum": [
+          "CANDIDATE",
+          "VALIDATED",
+          "APPROVED",
+          "DEPRECATED",
+          "REJECTED",
+          "REVOKED"
+        ]
+      },
+      "KnowledgeDependency": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "resource",
+          "contentHash",
+          "licenseRef"
+        ],
+        "properties": {
+          "resource": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"
+          },
+          "contentHash": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeContentHash"
+          },
+          "licenseRef": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+          }
+        }
+      },
+      "KnowledgeSource": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "productionId",
+          "planVersion",
+          "executionVersion",
+          "origin",
+          "artifacts",
+          "finalArtifact",
+          "qualityArtifact"
+        ],
+        "properties": {
+          "productionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "planVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "executionVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "origin": {
+            "const": "CONTROLLED"
+          },
+          "sceneId": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeArtifactRevision"
+            },
+            "maxItems": 5,
+            "minItems": 1
+          },
+          "finalArtifact": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "contentHash"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "contentHash": {
+                "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeContentHash"
+              }
+            }
+          },
+          "qualityArtifact": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "contentHash"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "contentHash": {
+                "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeContentHash"
+              }
+            }
+          }
+        }
+      },
+      "KnowledgeParameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "beatCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4000
+          },
+          "beatSequence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Hook",
+                "Context",
+                "Explanation",
+                "Conflict",
+                "Comparison",
+                "TurningPoint",
+                "Resolution",
+                "Conclusion"
+              ]
+            },
+            "maxItems": 12,
+            "minItems": 1
+          },
+          "cue": {
+            "type": "string",
+            "enum": [
+              "OPENING",
+              "CHRONOLOGY",
+              "RECONSTRUCTION",
+              "INTERFACE",
+              "COMPARISON",
+              "INTERACTION",
+              "TITLE_FROM_BRIEF"
+            ]
+          },
+          "shotCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24
+          },
+          "layerCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "actionCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "transition": {
+            "$ref": "https://schemas.apve.invalid/v1/cinematic-plan.schema.json#/$defs/CinematicTransition"
+          },
+          "cameraPreset": {
+            "type": "string",
+            "enum": [
+              "camera.orbit",
+              "camera.dolly-forward",
+              "camera.pan",
+              "camera.zoom",
+              "camera.fixed"
+            ]
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "minimal",
+              "technical",
+              "cinematic",
+              "documentary",
+              "editorial",
+              "abstract"
+            ]
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "word",
+                "segment",
+                "beat",
+                "action",
+                "relative"
+              ]
+            },
+            "maxItems": 5,
+            "minItems": 1
+          }
+        }
+      },
+      "KnowledgeFragment": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "stage",
+          "typologies",
+          "capabilities",
+          "beats",
+          "parameters"
+        ],
+        "properties": {
+          "category": {
+            "$ref": "#/$defs/KnowledgeCategory"
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "T01",
+              "T04",
+              "T05",
+              "T06",
+              "T07"
+            ]
+          },
+          "typologies": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/StoredTypology"
+            },
+            "maxItems": 8,
+            "minItems": 1
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+            },
+            "maxItems": 24,
+            "minItems": 0
+          },
+          "beats": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Hook",
+                "Context",
+                "Explanation",
+                "Conflict",
+                "Comparison",
+                "TurningPoint",
+                "Resolution",
+                "Conclusion"
+              ]
+            },
+            "maxItems": 8,
+            "minItems": 0
+          },
+          "parameters": {
+            "$ref": "#/$defs/KnowledgeParameters"
+          }
+        }
+      },
+      "KnowledgeSuggestion": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "version",
+          "contentHash",
+          "sourceProductionId",
+          "sourcePlanVersion",
+          "fragment",
+          "dependencies"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "contentHash": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeContentHash"
+          },
+          "sourceProductionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sourcePlanVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "fragment": {
+            "$ref": "#/$defs/KnowledgeFragment"
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/KnowledgeDependency"
+            },
+            "maxItems": 32,
+            "minItems": 0
+          }
+        }
+      },
+      "KnowledgeUse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "version",
+          "contentHash",
+          "sourceProductionId",
+          "sourcePlanVersion",
+          "stage",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "contentHash": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeContentHash"
+          },
+          "sourceProductionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sourcePlanVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "T01",
+              "T04",
+              "T05",
+              "T06",
+              "T07"
+            ]
+          },
+          "sceneId": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "CONTEXT_MATCH",
+              "LOCAL_RECIPE",
+              "TIMING_REFERENCE"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "creative-narrative": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/creative-narrative.schema.json",
+    "title": "CreativeNarrative",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "narrative",
+      "units"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "narrative": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "units": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 24,
+        "items": {
+          "$ref": "#/$defs/NarrativeUnit"
+        }
+      },
+      "claims": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/ClaimInput"
+        },
+        "maxItems": 500
+      },
+      "relations": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/NarrativeRelation"
+        },
+        "maxItems": 500
+      }
+    },
+    "$defs": {
+      "NarrativeUnit": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "narrativePurpose",
+          "estimatedDurationSeconds",
+          "intent",
+          "datasetIds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "narrativePurpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "estimatedDurationSeconds": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 3600
+          },
+          "narration": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          },
+          "intent": {
+            "$ref": "https://schemas.apve.invalid/v1/narrative-layout.schema.json#/$defs/NarrativeIntent"
+          },
+          "datasetIds": {
+            "type": "array",
+            "maxItems": 100,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+          }
+        }
+      }
+    }
+  },
+  "creative-plan": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/creative-plan.schema.json",
+    "title": "CreativePlan",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "title",
+      "narrative",
+      "scenes"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "narrative": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "scenes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/CreativeScene"
+        },
+        "minItems": 1,
+        "maxItems": 500
+      },
+      "planVersion": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "narrativeLayout": {
+        "$ref": "https://schemas.apve.invalid/v1/narrative-layout.schema.json"
+      },
+      "cinematic": {
+        "$ref": "https://schemas.apve.invalid/v1/cinematic-plan.schema.json"
+      },
+      "datasets": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/dataset.schema.json"
+        },
+        "minItems": 0,
+        "maxItems": 100
+      }
+    },
+    "$defs": {
+      "CreativeScene": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "narrativePurpose",
+          "strategy",
+          "targetDurationSeconds",
+          "layers"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "narrativePurpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "template",
+              "composition",
+              "asset-extension"
+            ]
+          },
+          "targetDurationSeconds": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 3600
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentSelection"
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "narration": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          },
+          "intent": {
+            "$ref": "https://schemas.apve.invalid/v1/narrative-layout.schema.json#/$defs/NarrativeIntent"
+          },
+          "narrativeTrace": {
+            "$ref": "https://schemas.apve.invalid/v1/narrative-layout.schema.json#/$defs/SceneNarrative"
+          },
+          "environment": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentSelection"
+          },
+          "template": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"
+          },
+          "camera": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Camera"
+          },
+          "transition": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Transition"
+          },
+          "datasetIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "minItems": 0,
+            "maxItems": 500,
+            "uniqueItems": true
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.apve.invalid/v1/semantic-anchor.schema.json"
+            },
+            "minItems": 0,
+            "maxItems": 100
+          }
+        }
+      }
+    }
+  },
+  "creative-provider-settings": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/creative-provider-settings.schema.json",
+    "title": "CreativeProviderSettings",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "narrativeProvider",
+      "audiovisualProvider",
+      "timeoutSeconds",
+      "concurrency"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "narrativeProvider": {
+        "type": "string",
+        "enum": [
+          "CODEX_SDK",
+          "CHATGPT"
+        ]
+      },
+      "audiovisualProvider": {
+        "const": "CODEX_SDK"
+      },
+      "chatgptNarrative": {
+        "$ref": "https://schemas.apve.invalid/v1/chatgpt-narrative-settings.schema.json"
+      },
+      "codexSelection": {
+        "$ref": "https://schemas.apve.invalid/v1/codex-model-selection.schema.json"
+      },
+      "model": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+      },
+      "reasoningEffort": {
+        "type": "string",
+        "enum": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "ultra",
+          "persistent"
+        ]
+      },
+      "timeoutSeconds": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 480
+      },
+      "concurrency": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4
+      }
+    }
+  },
+  "creative-stage-artifact": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/creative-stage-artifact.schema.json",
+    "title": "CreativeStageArtifact",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "stage",
+      "value"
+    ],
+    "properties": {
+      "stage": {
+        "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeStage"
+      },
+      "value": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonValue"
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "stage": {
+              "const": "T00"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "language",
+                    "mode",
+                    "duration"
+                  ],
+                  "properties": {
+                    "language": {
+                      "type": "string"
+                    },
+                    "mode": {
+                      "const": "ASSISTED"
+                    },
+                    "duration": {
+                      "type": "number",
+                      "minimum": 1
+                    }
+                  }
+                },
+                {
+                  "$ref": "https://schemas.apve.invalid/v1/normalized-production-brief.schema.json"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "stage": {
+              "const": "T06"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "$ref": "https://schemas.apve.invalid/v1/creative-plan.schema.json"
+                },
+                {
+                  "$ref": "https://schemas.apve.invalid/v1/cinematic-plan.schema.json"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "stage": {
+              "const": "T08"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "$ref": "https://schemas.apve.invalid/v1/creative-plan.schema.json"
+                },
+                {
+                  "$ref": "https://schemas.apve.invalid/v1/creative-assembly.schema.json"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "stage": {
+              "const": "T02"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                {
+                  "$ref": "https://schemas.apve.invalid/v1/narration-preparation.schema.json"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "stage": {
+              "const": "T03"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "audioMode"
+                      ],
+                      "properties": {
+                        "audioMode": {
+                          "const": "none"
+                        }
+                      }
+                    },
+                    {
+                      "$ref": "https://schemas.apve.invalid/v1/audio-manifest.schema.json"
+                    }
+                  ]
+                },
+                {
+                  "$ref": "https://schemas.apve.invalid/v1/narration-timeline.schema.json"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "stage": {
+              "const": "T04"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/CreativeDirectionReference"
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "stage": {
+              "const": "T05"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "value": {
+              "type": "array",
+              "maxItems": 200,
+              "items": {
+                "$ref": "https://schemas.apve.invalid/v1/resource-manifest.schema.json"
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "stage": {
+              "const": "T07"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                {
+                  "$ref": "https://schemas.apve.invalid/v1/compiled-video-dsl.schema.json"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "stage": {
+              "const": "T01"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "$ref": "https://schemas.apve.invalid/v1/creative-plan.schema.json"
+                },
+                {
+                  "$ref": "https://schemas.apve.invalid/v1/narrative-plan.schema.json"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "$defs": {
+      "CreativeDirectionReference": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "objective",
+          "style",
+          "constraints"
+        ],
+        "properties": {
+          "objective": {
+            "type": "string"
+          },
+          "style": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "creative-work-unit": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json",
+    "title": "CreativeWorkUnit",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "revision",
+      "productionId",
+      "productionVersion",
+      "executionVersion",
+      "targetPlanVersion",
+      "stage",
+      "key",
+      "state",
+      "attempt",
+      "dependencyHash",
+      "inputs",
+      "outputs",
+      "provider",
+      "skills",
+      "budget",
+      "validations",
+      "errors",
+      "provenance"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "id": {
+        "$ref": "#/$defs/CreativeUnitId"
+      },
+      "revision": {
+        "$ref": "#/$defs/CreativeUnitRevision"
+      },
+      "productionId": {
+        "$ref": "#/$defs/CreativeUnitId"
+      },
+      "productionVersion": {
+        "$ref": "#/$defs/CreativeUnitRevision"
+      },
+      "executionVersion": {
+        "$ref": "#/$defs/CreativeUnitRevision"
+      },
+      "targetPlanVersion": {
+        "$ref": "#/$defs/CreativeUnitRevision"
+      },
+      "stage": {
+        "$ref": "#/$defs/CreativeStage"
+      },
+      "key": {
+        "$ref": "#/$defs/CreativeUnitId"
+      },
+      "state": {
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "RUNNING",
+          "VALIDATED",
+          "FAILED",
+          "CANCELLED"
+        ]
+      },
+      "attempt": {
+        "$ref": "#/$defs/CreativeUnitRevision"
+      },
+      "dependencyHash": {
+        "$ref": "#/$defs/CreativeContentHash"
+      },
+      "inputs": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/CreativeArtifactRevision"
+        }
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/CreativeArtifactRevision"
+        }
+      },
+      "provider": {
+        "type": "string",
+        "enum": [
+          "LOCAL",
+          "CODEX_SDK",
+          "CHATGPT"
+        ]
+      },
+      "model": {
+        "$ref": "#/$defs/CreativeUnitId"
+      },
+      "skills": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/CreativeSkillReference"
+        },
+        "maxItems": 30
+      },
+      "batches": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/CreativeContextBatch"
+        },
+        "maxItems": 50
+      },
+      "knowledge": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/creative-knowledge.schema.json#/$defs/KnowledgeUse"
+        },
+        "maxItems": 2048
+      },
+      "budget": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/TokenBudget"
+      },
+      "usage": {
+        "$ref": "https://schemas.apve.invalid/v1/usage-report.schema.json"
+      },
+      "validations": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/CreativeUnitId"
+        }
+      },
+      "errors": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/CreativeUnitId"
+        }
+      },
+      "durationMs": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "provenance": {
+        "type": "string",
+        "enum": [
+          "DETERMINISTIC",
+          "SIMULATED"
+        ]
+      }
+    },
+    "$defs": {
+      "CreativeStage": {
+        "type": "string",
+        "enum": [
+          "T00",
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07",
+          "T08"
+        ]
+      },
+      "CreativeUnitId": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+      },
+      "CreativeUnitRevision": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "CreativeContentHash": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "CreativeArtifactRevision": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "revision",
+          "contract",
+          "contractVersion",
+          "contentHash"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/CreativeUnitId"
+          },
+          "revision": {
+            "$ref": "#/$defs/CreativeUnitRevision"
+          },
+          "contract": {
+            "$ref": "#/$defs/CreativeUnitId"
+          },
+          "contractVersion": {
+            "const": "1.0.0"
+          },
+          "contentHash": {
+            "$ref": "#/$defs/CreativeContentHash"
+          }
+        }
+      },
+      "CreativeSkillReference": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "version",
+          "contentHash"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/CreativeUnitId"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "contentHash": {
+            "$ref": "#/$defs/CreativeContentHash"
+          }
+        }
+      },
+      "CreativeContextBatch": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "shotIds",
+          "reason",
+          "estimatedTokens",
+          "skillIds"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/CreativeUnitId"
+          },
+          "shotIds": {
+            "type": "array",
+            "maxItems": 24,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/CreativeUnitId"
+            }
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "production-scope",
+              "compatible-shots",
+              "shot-limit",
+              "context-budget",
+              "incompatible-capabilities-or-continuity"
+            ]
+          },
+          "estimatedTokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 250000
+          },
+          "skillIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 30,
+            "items": {
+              "$ref": "#/$defs/CreativeUnitId"
+            }
+          }
+        }
+      },
+      "CreativeUnitReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "revision",
+          "dependencyHash",
+          "skills",
+          "batches",
+          "model"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/CreativeUnitId"
+          },
+          "revision": {
+            "$ref": "#/$defs/CreativeUnitRevision"
+          },
+          "dependencyHash": {
+            "$ref": "#/$defs/CreativeContentHash"
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/CreativeSkillReference"
+            },
+            "maxItems": 30
+          },
+          "batches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/CreativeContextBatch"
+            },
+            "minItems": 1,
+            "maxItems": 50
+          },
+          "knowledge": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.apve.invalid/v1/creative-knowledge.schema.json#/$defs/KnowledgeUse"
+            },
+            "maxItems": 2048
+          },
+          "model": {
+            "$ref": "#/$defs/CreativeUnitId"
+          },
+          "usage": {
+            "$ref": "https://schemas.apve.invalid/v1/usage-report.schema.json"
+          }
+        }
+      }
+    }
+  },
+  "dataset": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/dataset.schema.json",
+    "title": "Dataset",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "title",
+      "columns",
+      "rows"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "columns": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/DatasetColumn"
+        },
+        "minItems": 1,
+        "maxItems": 100
+      },
+      "rows": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+        },
+        "minItems": 1,
+        "maxItems": 10000
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "source": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/SourceAttribution"
+      }
+    },
+    "$defs": {
+      "DatasetColumn": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "label",
+          "kind"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "category",
+              "number",
+              "date"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        }
+      }
+    }
+  },
+  "job-result": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/job-result.schema.json",
+    "title": "JobResult",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "jobId",
+      "productionId",
+      "planVersion",
+      "executionVersion",
+      "status",
+      "artifacts"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "jobId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "productionId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "planVersion": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "executionVersion": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "SUCCEEDED",
+          "FAILED",
+          "CANCELLED",
+          "WAITING_FOR_AUTH",
+          "WAITING_FOR_QUOTA",
+          "WAITING_FOR_ASSET",
+          "NEEDS_REPAIR"
+        ]
+      },
+      "artifacts": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+        },
+        "minItems": 0,
+        "maxItems": 200
+      },
+      "fencingToken": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "creativeUnit": {
+        "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitReceipt"
+      },
+      "diagnostics": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Diagnostic"
+        },
+        "minItems": 0,
+        "maxItems": 1000
+      }
+    }
+  },
+  "message-envelope": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/message-envelope.schema.json",
+    "title": "MessageEnvelope",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "message_id",
+      "message_type",
+      "schema_version",
+      "correlation_id",
+      "causation_id",
+      "production_id",
+      "job_id",
+      "plan_version",
+      "execution_version",
+      "idempotency_key",
+      "attempt",
+      "created_at",
+      "payload"
+    ],
+    "properties": {
+      "message_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "message_type": {
+        "type": "string",
+        "enum": [
+          "production.job",
+          "production.job-result",
+          "production.event"
+        ]
+      },
+      "schema_version": {
+        "const": "1.0.0"
+      },
+      "correlation_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "causation_id": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "production_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "job_id": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "plan_version": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "execution_version": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "idempotency_key": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "attempt": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "created_at": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32,
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?Z$",
+        "format": "date-time"
+      },
+      "payload": {
+        "anyOf": [
+          {
+            "$ref": "production-job.schema.json"
+          },
+          {
+            "$ref": "job-result.schema.json"
+          },
+          {
+            "$ref": "production-event.schema.json"
+          }
+        ]
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "message_type": {
+              "const": "production.job"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "payload": {
+              "$ref": "production-job.schema.json"
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "message_type": {
+              "const": "production.job-result"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "payload": {
+              "$ref": "job-result.schema.json"
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "message_type": {
+              "const": "production.event"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "payload": {
+              "$ref": "production-event.schema.json"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "narration-preparation": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/narration-preparation.schema.json",
+    "title": "NarrationPreparation",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "revision",
+      "narrativeRevision",
+      "script",
+      "budget",
+      "scenes"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "revision": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000000
+      },
+      "narrativeRevision": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000000
+      },
+      "script": {
+        "$ref": "https://schemas.apve.invalid/v1/narration-preparation.schema.json#/$defs/SpeechScript"
+      },
+      "budget": {
+        "$ref": "https://schemas.apve.invalid/v1/narration-preparation.schema.json#/$defs/DurationBudget"
+      },
+      "scenes": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/narration-preparation.schema.json#/$defs/AcousticSegment"
+        },
+        "maxItems": 500
+      }
+    },
+    "$defs": {
+      "SpeechScript": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "editorial",
+          "spoken",
+          "words",
+          "pronunciation"
+        ],
+        "properties": {
+          "editorial": {
+            "type": "string",
+            "maxLength": 16384
+          },
+          "spoken": {
+            "type": "string",
+            "maxLength": 16384
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.apve.invalid/v1/narration-preparation.schema.json#/$defs/SpeechWord"
+            },
+            "maxItems": 16384
+          },
+          "pronunciation": {
+            "type": "array",
+            "items": {
+              "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/PronunciationEntry"
+            },
+            "maxItems": 100
+          }
+        }
+      },
+      "SpeechWord": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "sceneId",
+          "original",
+          "spoken",
+          "originalStart",
+          "originalEnd",
+          "normalizedStart",
+          "normalizedEnd"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "sceneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "original": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "spoken": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "originalStart": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16384
+          },
+          "originalEnd": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          },
+          "normalizedStart": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16384
+          },
+          "normalizedEnd": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          }
+        }
+      },
+      "DurationBudget": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "targetUs",
+          "toleranceUs",
+          "estimatedUs",
+          "spokenWordCount",
+          "wordsPerMinute"
+        ],
+        "properties": {
+          "targetUs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7200000000
+          },
+          "toleranceUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7200000000
+          },
+          "estimatedUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7200000000
+          },
+          "spokenWordCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16384
+          },
+          "wordsPerMinute": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        }
+      },
+      "AcousticSegment": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "start",
+          "end",
+          "pauseAfterUs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16384
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16384
+          },
+          "pauseAfterUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7200000000
+          }
+        }
+      }
+    }
+  },
+  "narration-timeline": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/narration-timeline.schema.json",
+    "title": "NarrationTimeline",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "speechRevision",
+      "audioMode",
+      "durationUs",
+      "status",
+      "diagnostics"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "speechRevision": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000000
+      },
+      "audioMode": {
+        "type": "string",
+        "enum": [
+          "none",
+          "generated",
+          "imported"
+        ]
+      },
+      "durationUs": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 7200000000
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "READY",
+          "BLOCKED_REVIEW",
+          "BLOCKED_DURATION"
+        ]
+      },
+      "manifest": {
+        "$ref": "https://schemas.apve.invalid/v1/audio-manifest.schema.json"
+      },
+      "alignment": {
+        "$ref": "https://schemas.apve.invalid/v1/word-alignment.schema.json"
+      },
+      "captionPlan": {
+        "$ref": "https://schemas.apve.invalid/v1/caption-track.schema.json"
+      },
+      "calibration": {
+        "$ref": "https://schemas.apve.invalid/v1/narration-timeline.schema.json#/$defs/DurationCalibration"
+      },
+      "acoustics": {
+        "$ref": "https://schemas.apve.invalid/v1/narration-timeline.schema.json#/$defs/AcousticValidation"
+      },
+      "diagnostics": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Diagnostic"
+        },
+        "maxItems": 4000
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "audioMode": {
+              "const": "none"
+            }
+          }
+        },
+        "then": {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "manifest"
+                ],
+                "properties": {
+                  "manifest": {}
+                }
+              },
+              {
+                "required": [
+                  "alignment"
+                ],
+                "properties": {
+                  "alignment": {}
+                }
+              },
+              {
+                "required": [
+                  "captionPlan"
+                ],
+                "properties": {
+                  "captionPlan": {}
+                }
+              },
+              {
+                "required": [
+                  "calibration"
+                ],
+                "properties": {
+                  "calibration": {}
+                }
+              },
+              {
+                "required": [
+                  "acoustics"
+                ],
+                "properties": {
+                  "acoustics": {}
+                }
+              }
+            ]
+          }
+        },
+        "else": {
+          "required": [
+            "manifest",
+            "alignment",
+            "acoustics"
+          ],
+          "properties": {
+            "manifest": {},
+            "alignment": {},
+            "acoustics": {}
+          }
+        }
+      }
+    ],
+    "$defs": {
+      "DurationCalibration": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "originalDurationUs",
+          "originalSpeed",
+          "adjustedSpeed"
+        ],
+        "properties": {
+          "originalDurationUs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7200000000
+          },
+          "originalSpeed": {
+            "type": "number",
+            "minimum": 0.75,
+            "maximum": 1.25
+          },
+          "adjustedSpeed": {
+            "type": "number",
+            "minimum": 0.75,
+            "maximum": 1.25
+          }
+        }
+      },
+      "AcousticValidation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "coverage",
+          "peakDbfs",
+          "clippedSamples",
+          "frames",
+          "durationDeltaUs",
+          "perceptualReview"
+        ],
+        "properties": {
+          "coverage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "peakDbfs": {
+            "type": "number",
+            "minimum": -200,
+            "maximum": 0
+          },
+          "clippedSamples": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 350000000
+          },
+          "frames": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 350000000
+          },
+          "durationDeltaUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7200000000
+          },
+          "perceptualReview": {
+            "const": "PENDING"
+          }
+        }
+      }
+    }
+  },
+  "narrative-layout": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/narrative-layout.schema.json",
+    "title": "NarrativeLayout",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "normalization": {
+        "const": "whitespace-only"
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/NarrativeSource"
+        },
+        "maxItems": 610
+      },
+      "segments": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/NarrativeSegment"
+        },
+        "maxItems": 4000
+      },
+      "storyBeats": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/StoryBeat"
+        },
+        "maxItems": 4000
+      },
+      "sceneRequirements": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/scene-requirement.schema.json"
+        },
+        "maxItems": 500
+      },
+      "dataFacts": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/NarrativeDataset"
+        },
+        "maxItems": 100
+      }
+    },
+    "required": [
+      "schemaVersion",
+      "normalization",
+      "sources",
+      "segments",
+      "storyBeats",
+      "sceneRequirements",
+      "dataFacts"
+    ],
+    "$defs": {
+      "NarrativeSource": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "prompt",
+              "description",
+              "objective",
+              "script",
+              "scene-narration",
+              "dataset"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          },
+          "datasetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "provenance": {
+            "type": "string",
+            "enum": [
+              "provided",
+              "derived"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "provenance"
+        ]
+      },
+      "NarrativeSegment": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "sourceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16384
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16384
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          }
+        },
+        "required": [
+          "id",
+          "sourceId",
+          "start",
+          "end",
+          "text"
+        ]
+      },
+      "NarrativeIntent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "Hook",
+              "Context",
+              "Explanation",
+              "Conflict",
+              "Comparison",
+              "TurningPoint",
+              "Resolution",
+              "Conclusion"
+            ]
+          },
+          "sourceSegmentIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "maxItems": 4000,
+            "uniqueItems": true
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200,
+            "uniqueItems": true
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200,
+            "uniqueItems": true
+          },
+          "environment": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200,
+            "uniqueItems": true
+          },
+          "interactions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200,
+            "uniqueItems": true
+          },
+          "representations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200,
+            "uniqueItems": true
+          },
+          "metaphors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200,
+            "uniqueItems": true
+          },
+          "camera": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200,
+            "uniqueItems": true
+          },
+          "lighting": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200,
+            "uniqueItems": true
+          },
+          "composition": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200,
+            "uniqueItems": true
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200,
+            "uniqueItems": true
+          },
+          "pendingDecisions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200,
+            "uniqueItems": true
+          },
+          "silent": {
+            "type": "boolean"
+          },
+          "typology": {
+            "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/StoredTypology"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200,
+            "uniqueItems": true
+          }
+        },
+        "required": []
+      },
+      "StoryBeat": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "Hook",
+              "Context",
+              "Explanation",
+              "Conflict",
+              "Comparison",
+              "TurningPoint",
+              "Resolution",
+              "Conclusion"
+            ]
+          },
+          "narrativePurpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          },
+          "segmentIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "maxItems": 4000,
+            "uniqueItems": true
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200,
+            "uniqueItems": true
+          },
+          "concepts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200,
+            "uniqueItems": true
+          },
+          "datasetIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "maxItems": 4000,
+            "uniqueItems": true
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200,
+            "uniqueItems": true
+          },
+          "estimatedDurationSeconds": {
+            "type": "number",
+            "minimum": 0.001,
+            "maximum": 3600
+          }
+        },
+        "required": [
+          "id",
+          "narrativePurpose",
+          "segmentIds",
+          "entities",
+          "concepts",
+          "datasetIds",
+          "constraints",
+          "estimatedDurationSeconds"
+        ]
+      },
+      "Shot": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "camera": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Camera"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "SceneNarrative": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "delivery": {
+            "type": "string",
+            "enum": [
+              "spoken",
+              "silent",
+              "unassigned"
+            ]
+          },
+          "segmentIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "maxItems": 4000,
+            "uniqueItems": true
+          },
+          "storyBeatIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "maxItems": 4000,
+            "uniqueItems": true
+          },
+          "requirementIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "maxItems": 4000,
+            "uniqueItems": true
+          },
+          "shots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Shot"
+            },
+            "maxItems": 1,
+            "minItems": 1
+          }
+        },
+        "required": [
+          "delivery",
+          "segmentIds",
+          "storyBeatIds",
+          "requirementIds",
+          "shots"
+        ]
+      },
+      "DatasetComparison": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "valueKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "firstRow": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lastRow": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "increase",
+              "decrease",
+              "unchanged"
+            ]
+          }
+        },
+        "required": [
+          "valueKey",
+          "firstRow",
+          "lastRow",
+          "direction"
+        ]
+      },
+      "NarrativeDataset": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "datasetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "variableKeys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "maxItems": 4000,
+            "uniqueItems": true
+          },
+          "periodKeys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "maxItems": 4000,
+            "uniqueItems": true
+          },
+          "comparisons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/DatasetComparison"
+            },
+            "maxItems": 200
+          }
+        },
+        "required": [
+          "datasetId",
+          "variableKeys",
+          "periodKeys",
+          "comparisons"
+        ]
+      }
+    }
+  },
+  "narrative-plan": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/narrative-plan.schema.json",
+    "title": "NarrativePlan",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "revision",
+      "plan",
+      "editorialScript",
+      "claims",
+      "classifications",
+      "relations",
+      "status",
+      "diagnostics"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "revision": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000000
+      },
+      "plan": {
+        "$ref": "https://schemas.apve.invalid/v1/creative-plan.schema.json"
+      },
+      "editorialScript": {
+        "type": "string",
+        "maxLength": 1000000
+      },
+      "claims": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/narrative-plan.schema.json#/$defs/ClaimRecord"
+        },
+        "maxItems": 4000
+      },
+      "classifications": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/narrative-plan.schema.json#/$defs/NarrativeClassification"
+        },
+        "maxItems": 4000
+      },
+      "relations": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/NarrativeRelation"
+        },
+        "maxItems": 500
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "READY",
+          "BLOCKED_REVIEW",
+          "BLOCKED_DURATION"
+        ]
+      },
+      "diagnostics": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Diagnostic"
+        },
+        "maxItems": 4000
+      }
+    },
+    "$defs": {
+      "ClaimRecord": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "key",
+          "statement",
+          "entities",
+          "provenance",
+          "status",
+          "evidenceIds",
+          "segmentIds",
+          "beatIds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200
+          },
+          "provenance": {
+            "type": "string",
+            "enum": [
+              "USER_PROVIDED",
+              "DATASET",
+              "EXTERNAL",
+              "LLM"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "VERIFIED",
+              "UNVERIFIED",
+              "CONTRADICTED"
+            ]
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "maxItems": 500,
+            "uniqueItems": true
+          },
+          "segmentIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "maxItems": 500,
+            "uniqueItems": true
+          },
+          "beatIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "maxItems": 500,
+            "uniqueItems": true
+          },
+          "verifiedOn": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "NarrativeClassification": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "statement",
+          "kind",
+          "segmentIds",
+          "beatIds"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "FACT",
+              "OPINION",
+              "HYPOTHESIS",
+              "FICTION",
+              "VISUAL_METAPHOR"
+            ]
+          },
+          "segmentIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "maxItems": 500,
+            "uniqueItems": true
+          },
+          "beatIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "maxItems": 500,
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  },
+  "narrative-profile": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/narrative-profile.schema.json",
+    "title": "NarrativeProfile",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+      "visualDescription": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "typologies": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/StoredTypology"
+        },
+        "maxItems": 8,
+        "uniqueItems": true
+      },
+      "platform": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "format": {
+        "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/ProductionFormat"
+      },
+      "safeZones": {
+        "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/SafeZones"
+      },
+      "duration": {
+        "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/DurationPolicy"
+      },
+      "pronunciation": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/PronunciationEntry"
+        },
+        "maxItems": 100
+      },
+      "speed": {
+        "type": "number",
+        "minimum": 0.75,
+        "maximum": 1.25
+      },
+      "captions": {
+        "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/CaptionPreferences"
+      },
+      "music": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+        },
+        "maxItems": 6,
+        "uniqueItems": true
+      },
+      "effects": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+        },
+        "maxItems": 6,
+        "uniqueItems": true
+      },
+      "mix": {
+        "type": "string",
+        "enum": [
+          "existing-voice-mix",
+          "off"
+        ]
+      },
+      "factualPolicy": {
+        "type": "string",
+        "enum": [
+          "REPORT",
+          "VERIFY_GENERATED",
+          "VERIFY_ALL"
+        ]
+      },
+      "authorizedEvidence": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/AuthorizedEvidence"
+        },
+        "maxItems": 500
+      },
+      "claims": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/ClaimInput"
+        },
+        "maxItems": 500
+      }
+    },
+    "$defs": {
+      "Typology": {
+        "type": "string",
+        "enum": [
+          "tecnico-consola",
+          "historia-tecnologica",
+          "comparativa-negocios",
+          "analisis-y-guia"
+        ]
+      },
+      "LegacyTypology": {
+        "description": "Historical labels retained to read stored documents and artifacts without changing their hashes.",
+        "type": "string",
+        "enum": [
+          "emprendimiento",
+          "programacion",
+          "inteligencia-artificial",
+          "finanzas",
+          "visualizacion-de-datos",
+          "divulgacion",
+          "hibrido"
+        ]
+      },
+      "StoredTypology": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Typology"
+          },
+          {
+            "$ref": "#/$defs/LegacyTypology"
+          }
+        ]
+      },
+      "ProductionFormat": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "width",
+          "height",
+          "fps"
+        ],
+        "properties": {
+          "width": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 8192
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 8192
+          },
+          "fps": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120
+          },
+          "aspectRatio": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24,
+            "pattern": "^[1-9][0-9]{0,3}:[1-9][0-9]{0,3}$"
+          }
+        }
+      },
+      "SafeZones": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "top",
+          "right",
+          "bottom",
+          "left"
+        ],
+        "properties": {
+          "top": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.99
+          },
+          "right": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.99
+          },
+          "bottom": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.99
+          },
+          "left": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.99
+          }
+        }
+      },
+      "DurationPolicy": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "toleranceSeconds": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "strict": {
+            "type": "boolean"
+          },
+          "editableSpeedAdjustment": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PronunciationEntry": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "term",
+          "spoken"
+        ],
+        "properties": {
+          "term": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^\\S+$"
+          },
+          "spoken": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        }
+      },
+      "CaptionPreferences": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "position": {
+            "type": "string",
+            "enum": [
+              "top",
+              "center",
+              "bottom"
+            ]
+          },
+          "style": {
+            "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+          },
+          "maxCharacters": {
+            "type": "integer",
+            "minimum": 12,
+            "maximum": 80
+          }
+        }
+      },
+      "ClaimInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "statement",
+          "kind"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "FACT",
+              "OPINION",
+              "HYPOTHESIS",
+              "FICTION",
+              "VISUAL_METAPHOR"
+            ]
+          },
+          "provenance": {
+            "type": "string",
+            "enum": [
+              "USER_PROVIDED",
+              "DATASET",
+              "EXTERNAL"
+            ]
+          },
+          "sceneIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "maxItems": 500,
+            "uniqueItems": true
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200,
+            "uniqueItems": true
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            },
+            "maxItems": 500,
+            "uniqueItems": true
+          }
+        }
+      },
+      "NarrativeRelation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fromSceneId",
+          "toSceneId",
+          "kind"
+        ],
+        "properties": {
+          "fromSceneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "toSceneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "chronology",
+              "causation",
+              "contrast",
+              "depends-on",
+              "explains",
+              "resolves"
+            ]
+          }
+        }
+      },
+      "EvidenceCell": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "row",
+          "column"
+        ],
+        "properties": {
+          "row": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "column": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          }
+        }
+      },
+      "AuthorizedEvidence": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "statement",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "DATASET",
+              "EXTERNAL"
+            ]
+          },
+          "datasetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "cell": {
+            "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/EvidenceCell"
+          },
+          "otherCell": {
+            "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/EvidenceCell"
+          },
+          "periodCell": {
+            "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/EvidenceCell"
+          },
+          "expectedPeriod": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "cell",
+              "difference",
+              "percent-change"
+            ]
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 192
+              }
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "externalReference": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "excerpt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          }
+        }
+      }
+    }
+  },
+  "normalized-production-brief": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/normalized-production-brief.schema.json",
+    "title": "NormalizedProductionBrief",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "brief",
+      "requiredConstraints",
+      "preferences",
+      "derived"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "brief": {
+        "$ref": "https://schemas.apve.invalid/v1/production-brief.schema.json"
+      },
+      "requiredConstraints": {
+        "$ref": "https://schemas.apve.invalid/v1/normalized-production-brief.schema.json#/$defs/BriefConstraints"
+      },
+      "preferences": {
+        "$ref": "https://schemas.apve.invalid/v1/normalized-production-brief.schema.json#/$defs/BriefPreferences"
+      },
+      "derived": {
+        "$ref": "https://schemas.apve.invalid/v1/normalized-production-brief.schema.json#/$defs/DerivedBriefParameters"
+      }
+    },
+    "$defs": {
+      "BriefConstraints": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "durationStrict",
+          "toleranceUs",
+          "audioMode",
+          "constraints"
+        ],
+        "properties": {
+          "durationStrict": {
+            "type": "boolean"
+          },
+          "toleranceUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7200000000
+          },
+          "audioMode": {
+            "type": "string",
+            "enum": [
+              "none",
+              "generated",
+              "imported"
+            ]
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "maxItems": 200
+          },
+          "safeZones": {
+            "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/SafeZones"
+          }
+        }
+      },
+      "BriefPreferences": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "format",
+          "speed",
+          "captions",
+          "factualPolicy",
+          "mix"
+        ],
+        "properties": {
+          "format": {
+            "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/ProductionFormat"
+          },
+          "speed": {
+            "type": "number",
+            "minimum": 0.75,
+            "maximum": 1.25
+          },
+          "captions": {
+            "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/CaptionPreferences"
+          },
+          "factualPolicy": {
+            "type": "string",
+            "enum": [
+              "REPORT",
+              "VERIFY_GENERATED",
+              "VERIFY_ALL"
+            ]
+          },
+          "mix": {
+            "type": "string",
+            "enum": [
+              "existing-voice-mix",
+              "off"
+            ]
+          }
+        }
+      },
+      "DerivedBriefParameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "targetUs",
+          "aspectRatio",
+          "unavailable"
+        ],
+        "properties": {
+          "targetUs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7200000000
+          },
+          "aspectRatio": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "unavailable": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "named-emphasis",
+                "ssml",
+                "timed-effects",
+                "custom-mix",
+                "caption-render-placement"
+              ]
+            },
+            "maxItems": 8,
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  },
+  "production-brief": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/production-brief.schema.json",
+    "title": "ProductionBrief",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "topic",
+      "objective",
+      "audience",
+      "language",
+      "targetDurationSeconds",
+      "mode"
+    ],
+    "properties": {
+      "creativeSettings": {
+        "$ref": "https://schemas.apve.invalid/v1/creative-provider-settings.schema.json"
+      },
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "topic": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "objective": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "audience": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "language": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 40,
+        "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"
+      },
+      "targetDurationSeconds": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 3600
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "MANUAL",
+          "TEMPLATE",
+          "ASSISTED",
+          "AUTOMATIC"
+        ]
+      },
+      "executionPolicy": {
+        "type": "string",
+        "enum": [
+          "REVIEW_REQUIRED",
+          "CONTINUOUS"
+        ],
+        "description": "Policy for assisted planning. New assisted productions default to REVIEW_REQUIRED."
+      },
+      "script": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "creativePrompt": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "narrativeDescription": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "datasets": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/dataset.schema.json"
+        },
+        "minItems": 0,
+        "maxItems": 100
+      },
+      "visualStyle": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "constraints": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "minItems": 0,
+        "maxItems": 200,
+        "uniqueItems": true
+      },
+      "budget": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/TokenBudget"
+      },
+      "template": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"
+      },
+      "templateParameters": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+      },
+      "audioMode": {
+        "type": "string",
+        "enum": [
+          "none",
+          "generated",
+          "imported"
+        ]
+      },
+      "importedAudio": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+      },
+      "voiceProfileId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "narrativeProfile": {
+        "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json"
+      }
+    }
+  },
+  "production-event": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/production-event.schema.json",
+    "title": "ProductionEvent",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "productionId",
+      "type",
+      "sequence",
+      "createdAt",
+      "executionVersion",
+      "workflowType",
+      "workflowVersion",
+      "payload"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "productionId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "type": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "sequence": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "createdAt": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32,
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?Z$",
+        "format": "date-time"
+      },
+      "executionVersion": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "workflowType": {
+        "const": "GENERATOR"
+      },
+      "workflowVersion": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)*$"
+      },
+      "payload": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+      }
+    }
+  },
+  "production-job": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/production-job.schema.json",
+    "title": "ProductionJob",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "productionId",
+      "type",
+      "planVersion",
+      "executionVersion",
+      "productionVersion",
+      "snapshotId",
+      "inputs"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "productionId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "creative.plan",
+          "creative.narrative",
+          "creative.compose",
+          "creative.repair",
+          "creative.review",
+          "audio.generate",
+          "audio.transcribe",
+          "audio.align",
+          "audio.captions",
+          "audio.mix",
+          "render.compile",
+          "render.preview",
+          "render.scene",
+          "render.final",
+          "quality.validate"
+        ]
+      },
+      "planVersion": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "executionVersion": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "productionVersion": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "snapshotId": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "inputs": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+        },
+        "minItems": 0,
+        "maxItems": 200
+      },
+      "parameters": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+      },
+      "fencingToken": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    }
+  },
+  "quality-report": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/quality-report.schema.json",
+    "title": "QualityReport",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "status",
+      "findings"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "passed",
+          "failed",
+          "review"
+        ]
+      },
+      "findings": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/QualityFinding"
+        },
+        "minItems": 0,
+        "maxItems": 5000
+      },
+      "artifactId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "durationInFrames": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "measurements": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+      }
+    },
+    "$defs": {
+      "QualityFinding": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "severity",
+          "repairable"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "warning",
+              "error",
+              "critical"
+            ]
+          },
+          "repairable": {
+            "type": "boolean"
+          },
+          "sceneId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "frame": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "structural",
+              "temporal",
+              "visual",
+              "statistical",
+              "multimedia",
+              "performance",
+              "reproducibility"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "registry-snapshot": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/registry-snapshot.schema.json",
+    "title": "RegistrySnapshot",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "createdAt",
+      "resources"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "createdAt": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32,
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?Z$",
+        "format": "date-time"
+      },
+      "resources": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/SnapshotResource"
+        },
+        "minItems": 0,
+        "maxItems": 10000
+      }
+    },
+    "$defs": {
+      "SnapshotResource": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "resourceId",
+          "version",
+          "contentHash"
+        ],
+        "properties": {
+          "resourceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)*$"
+          },
+          "contentHash": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    }
+  },
+  "render-manifest": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/render-manifest.schema.json",
+    "title": "RenderManifest",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "compilerVersion",
+      "createdAt",
+      "registrySnapshotId",
+      "sourceHash"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "compilerVersion": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)*$"
+      },
+      "createdAt": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32,
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?Z$",
+        "format": "date-time"
+      },
+      "registrySnapshotId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "sourceHash": {
+        "type": "string",
+        "minLength": 64,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "rendererVersion": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "codec": {
+        "type": "string",
+        "enum": [
+          "h264"
+        ]
+      },
+      "audioCodec": {
+        "type": "string",
+        "enum": [
+          "aac"
+        ]
+      },
+      "artifact": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+      },
+      "environment": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+      }
+    }
+  },
+  "resource-manifest": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/resource-manifest.schema.json",
+    "title": "ResourceManifest",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "version",
+      "kind",
+      "status",
+      "description",
+      "tags",
+      "capabilities",
+      "supportedActions",
+      "supportedThemes",
+      "propsSchema",
+      "dependencies",
+      "licenseRef",
+      "sourceAttribution",
+      "contentHash",
+      "renderCostClass",
+      "validationStatus",
+      "compatibility"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "version": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)*$"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "COMPONENT",
+          "ASSET",
+          "MOTION",
+          "TEMPLATE",
+          "THEME"
+        ]
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "DRAFT",
+          "VALIDATING",
+          "APPROVED",
+          "DEPRECATED",
+          "REJECTED"
+        ]
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "minItems": 0,
+        "maxItems": 200,
+        "uniqueItems": true
+      },
+      "capabilities": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "minItems": 0,
+        "maxItems": 500,
+        "uniqueItems": true
+      },
+      "supportedActions": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "minItems": 0,
+        "maxItems": 500,
+        "uniqueItems": true
+      },
+      "supportedThemes": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "minItems": 0,
+        "maxItems": 500,
+        "uniqueItems": true
+      },
+      "propsSchema": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+      },
+      "templateProfile": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/TemplateProfile"
+      },
+      "dependencies": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"
+        },
+        "minItems": 0,
+        "maxItems": 100
+      },
+      "licenseRef": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "sourceAttribution": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/SourceAttribution"
+      },
+      "contentHash": {
+        "type": "string",
+        "minLength": 64,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "renderCostClass": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/RenderCostClass"
+      },
+      "validationStatus": {
+        "type": "string",
+        "enum": [
+          "PENDING",
+          "PASSED",
+          "FAILED"
+        ]
+      },
+      "compatibility": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "minEngineVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)*$"
+          },
+          "maxEngineVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)*$"
+          },
+          "mediaKinds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            },
+            "minItems": 0,
+            "maxItems": 200,
+            "uniqueItems": true
+          }
+        }
+      },
+      "preview": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+      }
+    }
+  },
+  "scene-requirement": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/scene-requirement.schema.json",
+    "title": "SceneRequirement",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "narrativePurpose",
+      "concepts",
+      "targetDurationSeconds"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "narrativePurpose": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "concepts": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "minItems": 0,
+        "maxItems": 200,
+        "uniqueItems": true
+      },
+      "targetDurationSeconds": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 3600
+      },
+      "narration": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 16384
+      },
+      "requiredActions": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "minItems": 0,
+        "maxItems": 500,
+        "uniqueItems": true
+      },
+      "theme": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "datasetIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "minItems": 0,
+        "maxItems": 500,
+        "uniqueItems": true
+      },
+      "renderCostLimit": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/RenderCostClass"
+      },
+      "storyBeatIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "maxItems": 4000,
+        "uniqueItems": true
+      },
+      "segmentIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "maxItems": 4000,
+        "uniqueItems": true
+      },
+      "intent": {
+        "$ref": "https://schemas.apve.invalid/v1/narrative-layout.schema.json#/$defs/NarrativeIntent"
+      },
+      "anchorIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "maxItems": 100,
+        "uniqueItems": true
+      },
+      "constraints": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192
+        },
+        "minItems": 0,
+        "maxItems": 200,
+        "uniqueItems": true
+      }
+    }
+  },
+  "semantic-anchor": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/semantic-anchor.schema.json",
+    "title": "SemanticAnchor",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "segmentId",
+      "startWordId",
+      "edge",
+      "offsetUs",
+      "target",
+      "event"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "segmentId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "startWordId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "edge": {
+        "type": "string",
+        "enum": [
+          "start",
+          "end"
+        ]
+      },
+      "offsetUs": {
+        "type": "integer",
+        "minimum": -3600000000,
+        "maximum": 3600000000
+      },
+      "target": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "event": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "endWordId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "fallback": {
+        "type": "string",
+        "enum": [
+          "none",
+          "segment"
+        ]
+      },
+      "parameters": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+      }
+    }
+  },
+  "usage-report": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/usage-report.schema.json",
+    "title": "UsageReport",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "productionId",
+      "mode",
+      "creativeCalls",
+      "repairs",
+      "contextTokensEstimated",
+      "inputTokens",
+      "cachedInputTokens",
+      "outputTokens",
+      "llmApiCostUsd",
+      "audioApiCostUsd"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "productionId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "MANUAL",
+          "TEMPLATE",
+          "ASSISTED",
+          "AUTOMATIC"
+        ]
+      },
+      "creativeCalls": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "repairs": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "contextTokensEstimated": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "inputTokens": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "cachedInputTokens": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "outputTokens": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "llmApiCostUsd": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000000
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "audioApiCostUsd": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000000000000
+      },
+      "reusedComponents": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "totalComponents": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "renderSeconds": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000000000000
+      }
+    }
+  },
+  "voice-profile": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/voice-profile.schema.json",
+    "title": "VoiceProfile",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "label",
+      "language",
+      "provider",
+      "model",
+      "licenseRef",
+      "speed"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "label": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "language": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 40,
+        "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"
+      },
+      "provider": {
+        "type": "string",
+        "enum": [
+          "kokoro",
+          "piper"
+        ]
+      },
+      "model": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ModelReference"
+      },
+      "licenseRef": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "speed": {
+        "type": "number",
+        "minimum": 0.25,
+        "maximum": 4
+      },
+      "parameters": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+      },
+      "available": {
+        "type": "boolean"
+      }
+    }
+  },
+  "word-alignment": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.apve.invalid/v1/word-alignment.schema.json",
+    "title": "WordAlignment",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schemaVersion",
+      "id",
+      "language",
+      "audioHash",
+      "durationUs",
+      "segments",
+      "words",
+      "diagnostics"
+    ],
+    "properties": {
+      "schemaVersion": {
+        "const": "1.0.0"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "language": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 40,
+        "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"
+      },
+      "audioHash": {
+        "type": "string",
+        "minLength": 64,
+        "maxLength": 64,
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "durationUs": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      },
+      "segments": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/alignment-segment.schema.json"
+        },
+        "minItems": 1,
+        "maxItems": 5000
+      },
+      "words": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/AlignedWord"
+        },
+        "minItems": 1,
+        "maxItems": 50000
+      },
+      "diagnostics": {
+        "type": "array",
+        "items": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Diagnostic"
+        },
+        "minItems": 0,
+        "maxItems": 1000
+      },
+      "revision": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+      }
+    },
+    "$defs": {
+      "AlignedPhoneme": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "startUs",
+          "endUs"
+        ],
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "startUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "endUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "AlignedWord": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "wordId",
+          "segmentId",
+          "position",
+          "original",
+          "normalized",
+          "startUs",
+          "endUs",
+          "status",
+          "provenance"
+        ],
+        "properties": {
+          "wordId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "segmentId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50000
+          },
+          "original": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "normalized": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "startUs": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "endUs": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "aligned",
+              "unaligned",
+              "estimated"
+            ]
+          },
+          "provenance": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "phonemes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/AlignedPhoneme"
+            },
+            "minItems": 0,
+            "maxItems": 200
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "unaligned"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "startUs": {
+                  "type": "null"
+                },
+                "endUs": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "startUs": {
+                  "type": "integer"
+                },
+                "endUs": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "P-8D6B6EDB": {
+    "video": "P-8D6B6EDB.mp4",
+    "sha256": "4f1d04b78c28dc1151b6b55ebd717f4947650b138c19f4274c4e04672210e007",
+    "contactSheet": "P-8D6B6EDB.png",
+    "frames": [
+      120,
+      360,
+      600
+    ],
+    "timestampsSeconds": [
+      4.0,
+      12.0,
+      20.0
+    ],
+    "renderMsLocal": 111067.25429999642,
+    "qualityMsLocal": 2626.168599992525,
+    "observedProductionSubtotalMs": 113895.18479998894,
+    "quality": {
+      "schemaVersion": "1.0.0",
+      "id": "ff07ec11-ba26-4f7e-9eea-21594c1a8639",
+      "status": "passed",
+      "findings": [],
+      "artifactId": "P-8D6B6EDB",
+      "durationInFrames": 720,
+      "measurements": {
+        "width": 540,
+        "height": 960,
+        "fps": 30.0,
+        "codec": "h264",
+        "durationSeconds": 24.0,
+        "decodedAudioAndVideo": true,
+        "sampledFrames": 3
+      }
+    },
+    "score": null,
+    "rubric": {
+      "fidelidad-narrativa-y-factual": {
+        "weight": 20,
+        "score": null,
+        "observations": []
+      },
+      "escenificacion-audiovisual": {
+        "weight": 20,
+        "score": null,
+        "observations": []
+      },
+      "sincronizacion-y-duracion": {
+        "weight": 15,
+        "score": null,
+        "observations": []
+      },
+      "composicion-cinematografica": {
+        "weight": 15,
+        "score": null,
+        "observations": []
+      },
+      "naturalidad-de-voz": {
+        "weight": 10,
+        "score": null,
+        "observations": []
+      },
+      "ritmo-y-enganche": {
+        "weight": 10,
+        "score": null,
+        "observations": []
+      },
+      "consistencia-estilistica": {
+        "weight": 5,
+        "score": null,
+        "observations": []
+      },
+      "legibilidad-y-calidad-tecnica": {
+        "weight": 5,
+        "score": null,
+        "observations": []
+      }
+    }
+  },
+  "P-037FFEDE": {
+    "video": "P-037FFEDE.mp4",
+    "sha256": "efa51b50f54790fd91bdff163506f74b266a816322953d670851034fbfac40a9",
+    "contactSheet": "P-037FFEDE.png",
+    "frames": [
+      120,
+      360,
+      600
+    ],
+    "timestampsSeconds": [
+      4.0,
+      12.0,
+      20.0
+    ],
+    "renderMsLocal": 100471.98099998059,
+    "qualityMsLocal": 1121.140800009016,
+    "observedProductionSubtotalMs": 102544.1946999896,
+    "quality": {
+      "schemaVersion": "1.0.0",
+      "id": "b8cd6c22-6ec3-4658-847e-7508598d1efe",
+      "status": "passed",
+      "findings": [],
+      "artifactId": "P-037FFEDE",
+      "durationInFrames": 720,
+      "measurements": {
+        "width": 540,
+        "height": 960,
+        "fps": 30.0,
+        "codec": "h264",
+        "durationSeconds": 24.0,
+        "decodedAudioAndVideo": true,
+        "sampledFrames": 4
+      }
+    },
+    "score": null,
+    "rubric": {
+      "fidelidad-narrativa-y-factual": {
+        "weight": 20,
+        "score": null,
+        "observations": []
+      },
+      "escenificacion-audiovisual": {
+        "weight": 20,
+        "score": null,
+        "observations": []
+      },
+      "sincronizacion-y-duracion": {
+        "weight": 15,
+        "score": null,
+        "observations": []
+      },
+      "composicion-cinematografica": {
+        "weight": 15,
+        "score": null,
+        "observations": []
+      },
+      "naturalidad-de-voz": {
+        "weight": 10,
+        "score": null,
+        "observations": []
+      },
+      "ritmo-y-enganche": {
+        "weight": 10,
+        "score": null,
+        "observations": []
+      },
+      "consistencia-estilistica": {
+        "weight": 5,
+        "score": null,
+        "observations": []
+      },
+      "legibilidad-y-calidad-tecnica": {
+        "weight": 5,
+        "score": null,
+        "observations": []
+      }
+    }
+  },
+  "P-C1EAF32E": {
+    "video": "P-C1EAF32E.mp4",
+    "sha256": "adec559a6aeac9073dcce0df650188d465e45e38d95dcbbcfdfa4b2fb2e679dc",
+    "contactSheet": "P-C1EAF32E.png",
+    "frames": [
+      120,
+      360,
+      600
+    ],
+    "timestampsSeconds": [
+      4.0,
+      12.0,
+      20.0
+    ],
+    "renderMsLocal": 95820.70460001705,
+    "qualityMsLocal": 1855.9984000166878,
+    "observedProductionSubtotalMs": 98224.84730003374,
+    "quality": {
+      "schemaVersion": "1.0.0",
+      "id": "377f99ab-39d7-4394-8d0f-7e01d7e14d9e",
+      "status": "passed",
+      "findings": [],
+      "artifactId": "P-C1EAF32E",
+      "durationInFrames": 720,
+      "measurements": {
+        "width": 540,
+        "height": 960,
+        "fps": 30.0,
+        "codec": "h264",
+        "durationSeconds": 24.0,
+        "decodedAudioAndVideo": true,
+        "sampledFrames": 2
+      }
+    },
+    "score": null,
+    "rubric": {
+      "fidelidad-narrativa-y-factual": {
+        "weight": 20,
+        "score": null,
+        "observations": []
+      },
+      "escenificacion-audiovisual": {
+        "weight": 20,
+        "score": null,
+        "observations": []
+      },
+      "sincronizacion-y-duracion": {
+        "weight": 15,
+        "score": null,
+        "observations": []
+      },
+      "composicion-cinematografica": {
+        "weight": 15,
+        "score": null,
+        "observations": []
+      },
+      "naturalidad-de-voz": {
+        "weight": 10,
+        "score": null,
+        "observations": []
+      },
+      "ritmo-y-enganche": {
+        "weight": 10,
+        "score": null,
+        "observations": []
+      },
+      "consistencia-estilistica": {
+        "weight": 5,
+        "score": null,
+        "observations": []
+      },
+      "legibilidad-y-calidad-tecnica": {
+        "weight": 5,
+        "score": null,
+        "observations": []
+      }
+    }
+  },
+  "P-A81E9653": {
+    "video": "P-A81E9653.mp4",
+    "sha256": "adec559a6aeac9073dcce0df650188d465e45e38d95dcbbcfdfa4b2fb2e679dc",
+    "contactSheet": "P-A81E9653.png",
+    "frames": [
+      120,
+      360,
+      600
+    ],
+    "timestampsSeconds": [
+      4.0,
+      12.0,
+      20.0
+    ],
+    "renderMsLocal": 110087.01049996307,
+    "qualityMsLocal": 738.6358000221662,
+    "observedProductionSubtotalMs": 114851.29599998525,
+    "quality": {
+      "schemaVersion": "1.0.0",
+      "id": "5c7c470e-8148-4f3e-be18-01582c3d7cea",
+      "status": "passed",
+      "findings": [],
+      "artifactId": "P-A81E9653",
+      "durationInFrames": 720,
+      "measurements": {
+        "width": 540,
+        "height": 960,
+        "fps": 30.0,
+        "codec": "h264",
+        "durationSeconds": 24.0,
+        "decodedAudioAndVideo": true,
+        "sampledFrames": 2
+      }
+    },
+    "score": null,
+    "rubric": {
+      "fidelidad-narrativa-y-factual": {
+        "weight": 20,
+        "score": null,
+        "observations": []
+      },
+      "escenificacion-audiovisual": {
+        "weight": 20,
+        "score": null,
+        "observations": []
+      },
+      "sincronizacion-y-duracion": {
+        "weight": 15,
+        "score": null,
+        "observations": []
+      },
+      "composicion-cinematografica": {
+        "weight": 15,
+        "score": null,
+        "observations": []
+      },
+      "naturalidad-de-voz": {
+        "weight": 10,
+        "score": null,
+        "observations": []
+      },
+      "ritmo-y-enganche": {
+        "weight": 10,
+        "score": null,
+        "observations": []
+      },
+      "consistencia-estilistica": {
+        "weight": 5,
+        "score": null,
+        "observations": []
+      },
+      "legibilidad-y-calidad-tecnica": {
+        "weight": 5,
+        "score": null,
+        "observations": []
+      }
+    }
+  }
+}

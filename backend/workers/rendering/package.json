@@ -1,0 +1,21 @@
+{
+  "name": "@apve/render-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/render.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "render": "node --import tsx src/cli.ts",
+    "dev": "node --env-file-if-exists=../../../.env --import tsx src/worker.ts"
+  },
+  "dependencies": {
+    "@apve/contracts": "workspace:*",
+    "@apve/scene-compiler": "workspace:*",
+    "@apve/video-compositions": "workspace:*",
+    "@remotion/bundler": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "tsx": "4.21.0",
+    "@apve/messaging": "workspace:*"
+  }
+}

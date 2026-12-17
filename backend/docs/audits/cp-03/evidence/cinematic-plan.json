@@ -1,0 +1,1106 @@
+{
+  "schemaVersion": "1.0.0",
+  "direction": {
+    "id": "direction-demo",
+    "style": "Documental tecnológico",
+    "rhythm": "Demostración gradual con cortes por acción",
+    "format": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "safeInset": 0.12
+    },
+    "constraints": [
+      "Identificar los valores como datos sintéticos."
+    ],
+    "beats": [
+      {
+        "beatId": "beat-1-1",
+        "visualEvent": "Compartir un prototipo en la oficina",
+        "claimIds": []
+      },
+      {
+        "beatId": "beat-2-1",
+        "visualEvent": "Explicar una comprobación del terminal",
+        "claimIds": []
+      },
+      {
+        "beatId": "beat-3-1",
+        "visualEvent": "Mostrar las dependencias del flujo",
+        "claimIds": []
+      },
+      {
+        "beatId": "beat-4-1",
+        "visualEvent": "Comparar la adopción ficticia por periodo",
+        "claimIds": [
+          "claim-adoption"
+        ]
+      }
+    ],
+    "entities": [
+      {
+        "id": "founder",
+        "kind": "character",
+        "label": "Ada"
+      },
+      {
+        "id": "guest",
+        "kind": "character",
+        "label": "Noé"
+      }
+    ],
+    "scenes": [
+      {
+        "sceneId": "exchange",
+        "directionId": "direction-demo",
+        "beatIds": [
+          "beat-1-1"
+        ],
+        "requirementIds": [
+          "requirement-1"
+        ],
+        "typologies": [
+          "hibrido"
+        ],
+        "continuity": "continuity-exchange",
+        "nextSceneId": "code",
+        "constraints": [
+          "Identificar los valores como datos sintéticos."
+        ],
+        "shots": [
+          {
+            "id": "exchange-1",
+            "beatIds": [
+              "beat-1-1"
+            ],
+            "weight": 1,
+            "framing": "Plano de foco y contexto",
+            "lighting": "day",
+            "slots": [
+              {
+                "id": "office",
+                "capabilities": [
+                  "world",
+                  "office"
+                ],
+                "actions": [],
+                "purpose": "Representar office"
+              },
+              {
+                "id": "ada",
+                "entityId": "founder",
+                "capabilities": [
+                  "character",
+                  "vector"
+                ],
+                "actions": [
+                  "Point"
+                ],
+                "purpose": "Representar ada"
+              },
+              {
+                "id": "noe",
+                "entityId": "guest",
+                "capabilities": [
+                  "character",
+                  "vector"
+                ],
+                "actions": [],
+                "purpose": "Representar noe"
+              }
+            ]
+          },
+          {
+            "id": "exchange-2",
+            "beatIds": [
+              "beat-1-1"
+            ],
+            "weight": 1,
+            "framing": "Plano de reacción",
+            "lighting": "day",
+            "slots": [
+              {
+                "id": "office",
+                "capabilities": [
+                  "world",
+                  "office"
+                ],
+                "actions": [],
+                "purpose": "Representar office"
+              },
+              {
+                "id": "ada",
+                "entityId": "founder",
+                "capabilities": [
+                  "character",
+                  "vector"
+                ],
+                "actions": [
+                  "Point"
+                ],
+                "purpose": "Representar ada"
+              },
+              {
+                "id": "noe",
+                "entityId": "guest",
+                "capabilities": [
+                  "character",
+                  "vector"
+                ],
+                "actions": [],
+                "purpose": "Representar noe"
+              }
+            ]
+          },
+          {
+            "id": "exchange-3",
+            "beatIds": [
+              "beat-1-1"
+            ],
+            "weight": 1,
+            "framing": "Plano de foco y contexto",
+            "lighting": "day",
+            "slots": [
+              {
+                "id": "office",
+                "capabilities": [
+                  "world",
+                  "office"
+                ],
+                "actions": [],
+                "purpose": "Representar office"
+              },
+              {
+                "id": "ada",
+                "entityId": "founder",
+                "capabilities": [
+                  "character",
+                  "vector"
+                ],
+                "actions": [
+                  "Point"
+                ],
+                "purpose": "Representar ada"
+              },
+              {
+                "id": "noe",
+                "entityId": "guest",
+                "capabilities": [
+                  "character",
+                  "vector"
+                ],
+                "actions": [],
+                "purpose": "Representar noe"
+              }
+            ]
+          },
+          {
+            "id": "exchange-4",
+            "beatIds": [
+              "beat-1-1"
+            ],
+            "weight": 1,
+            "framing": "Plano de reacción",
+            "lighting": "day",
+            "slots": [
+              {
+                "id": "office",
+                "capabilities": [
+                  "world",
+                  "office"
+                ],
+                "actions": [],
+                "purpose": "Representar office"
+              },
+              {
+                "id": "ada",
+                "entityId": "founder",
+                "capabilities": [
+                  "character",
+                  "vector"
+                ],
+                "actions": [
+                  "Point"
+                ],
+                "purpose": "Representar ada"
+              },
+              {
+                "id": "noe",
+                "entityId": "guest",
+                "capabilities": [
+                  "character",
+                  "vector"
+                ],
+                "actions": [],
+                "purpose": "Representar noe"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sceneId": "code",
+        "directionId": "direction-demo",
+        "beatIds": [
+          "beat-2-1"
+        ],
+        "requirementIds": [
+          "requirement-2"
+        ],
+        "typologies": [
+          "programacion"
+        ],
+        "continuity": "continuity-code",
+        "previousSceneId": "exchange",
+        "nextSceneId": "diagram",
+        "constraints": [
+          "Identificar los valores como datos sintéticos."
+        ],
+        "shots": [
+          {
+            "id": "code-1",
+            "beatIds": [
+              "beat-2-1"
+            ],
+            "weight": 1,
+            "framing": "Plano de foco y contexto",
+            "slots": [
+              {
+                "id": "heading",
+                "capabilities": [
+                  "title"
+                ],
+                "actions": [],
+                "purpose": "Representar heading",
+                "textRationale": "Identifica el hito y deja visible la demostración"
+              },
+              {
+                "id": "terminal",
+                "capabilities": [
+                  "terminal"
+                ],
+                "actions": [],
+                "purpose": "Representar terminal"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sceneId": "diagram",
+        "directionId": "direction-demo",
+        "beatIds": [
+          "beat-3-1"
+        ],
+        "requirementIds": [
+          "requirement-3"
+        ],
+        "typologies": [
+          "inteligencia-artificial"
+        ],
+        "continuity": "continuity-diagram",
+        "previousSceneId": "code",
+        "nextSceneId": "results",
+        "constraints": [
+          "Identificar los valores como datos sintéticos."
+        ],
+        "shots": [
+          {
+            "id": "diagram-1",
+            "beatIds": [
+              "beat-3-1"
+            ],
+            "weight": 1,
+            "framing": "Plano de foco y contexto",
+            "slots": [
+              {
+                "id": "flow",
+                "capabilities": [
+                  "flow-diagram"
+                ],
+                "actions": [],
+                "purpose": "Representar flow"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sceneId": "results",
+        "directionId": "direction-demo",
+        "beatIds": [
+          "beat-4-1"
+        ],
+        "requirementIds": [
+          "requirement-4"
+        ],
+        "typologies": [
+          "finanzas"
+        ],
+        "continuity": "continuity-results",
+        "previousSceneId": "diagram",
+        "constraints": [
+          "Identificar los valores como datos sintéticos."
+        ],
+        "shots": [
+          {
+            "id": "results-1",
+            "beatIds": [
+              "beat-4-1"
+            ],
+            "weight": 1,
+            "framing": "Plano de foco y contexto",
+            "slots": [
+              {
+                "id": "adoption",
+                "capabilities": [
+                  "chart",
+                  "bar-chart"
+                ],
+                "actions": [],
+                "purpose": "Representar adoption"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "assignments": [
+    {
+      "sceneId": "exchange",
+      "strategy": "B",
+      "slots": [
+        {
+          "shotId": "exchange-1",
+          "slotId": "office",
+          "resource": {
+            "componentId": "environment.office",
+            "version": "1.0.0"
+          },
+          "contentHash": "00fc302758a8548cfb98949fdeb2b9aedb047c04edaba51cdc695206ee715dd2",
+          "dependencyRefs": []
+        },
+        {
+          "shotId": "exchange-1",
+          "slotId": "ada",
+          "resource": {
+            "componentId": "character.vector",
+            "version": "1.0.0"
+          },
+          "contentHash": "2f2b5c148d5bd2185d2a341ea235ff0841c49f437a8bb8c73db275017d2763dd",
+          "dependencyRefs": []
+        },
+        {
+          "shotId": "exchange-1",
+          "slotId": "noe",
+          "resource": {
+            "componentId": "character.vector",
+            "version": "1.0.0"
+          },
+          "contentHash": "2f2b5c148d5bd2185d2a341ea235ff0841c49f437a8bb8c73db275017d2763dd",
+          "dependencyRefs": []
+        },
+        {
+          "shotId": "exchange-2",
+          "slotId": "office",
+          "resource": {
+            "componentId": "environment.office",
+            "version": "1.0.0"
+          },
+          "contentHash": "00fc302758a8548cfb98949fdeb2b9aedb047c04edaba51cdc695206ee715dd2",
+          "dependencyRefs": []
+        },
+        {
+          "shotId": "exchange-2",
+          "slotId": "ada",
+          "resource": {
+            "componentId": "character.vector",
+            "version": "1.0.0"
+          },
+          "contentHash": "2f2b5c148d5bd2185d2a341ea235ff0841c49f437a8bb8c73db275017d2763dd",
+          "dependencyRefs": []
+        },
+        {
+          "shotId": "exchange-2",
+          "slotId": "noe",
+          "resource": {
+            "componentId": "character.vector",
+            "version": "1.0.0"
+          },
+          "contentHash": "2f2b5c148d5bd2185d2a341ea235ff0841c49f437a8bb8c73db275017d2763dd",
+          "dependencyRefs": []
+        },
+        {
+          "shotId": "exchange-3",
+          "slotId": "office",
+          "resource": {
+            "componentId": "environment.office",
+            "version": "1.0.0"
+          },
+          "contentHash": "00fc302758a8548cfb98949fdeb2b9aedb047c04edaba51cdc695206ee715dd2",
+          "dependencyRefs": []
+        },
+        {
+          "shotId": "exchange-3",
+          "slotId": "ada",
+          "resource": {
+            "componentId": "character.vector",
+            "version": "1.0.0"
+          },
+          "contentHash": "2f2b5c148d5bd2185d2a341ea235ff0841c49f437a8bb8c73db275017d2763dd",
+          "dependencyRefs": []
+        },
+        {
+          "shotId": "exchange-3",
+          "slotId": "noe",
+          "resource": {
+            "componentId": "character.vector",
+            "version": "1.0.0"
+          },
+          "contentHash": "2f2b5c148d5bd2185d2a341ea235ff0841c49f437a8bb8c73db275017d2763dd",
+          "dependencyRefs": []
+        },
+        {
+          "shotId": "exchange-4",
+          "slotId": "office",
+          "resource": {
+            "componentId": "environment.office",
+            "version": "1.0.0"
+          },
+          "contentHash": "00fc302758a8548cfb98949fdeb2b9aedb047c04edaba51cdc695206ee715dd2",
+          "dependencyRefs": []
+        },
+        {
+          "shotId": "exchange-4",
+          "slotId": "ada",
+          "resource": {
+            "componentId": "character.vector",
+            "version": "1.0.0"
+          },
+          "contentHash": "2f2b5c148d5bd2185d2a341ea235ff0841c49f437a8bb8c73db275017d2763dd",
+          "dependencyRefs": []
+        },
+        {
+          "shotId": "exchange-4",
+          "slotId": "noe",
+          "resource": {
+            "componentId": "character.vector",
+            "version": "1.0.0"
+          },
+          "contentHash": "2f2b5c148d5bd2185d2a341ea235ff0841c49f437a8bb8c73db275017d2763dd",
+          "dependencyRefs": []
+        }
+      ],
+      "missing": []
+    },
+    {
+      "sceneId": "code",
+      "strategy": "A",
+      "slots": [
+        {
+          "shotId": "code-1",
+          "slotId": "heading",
+          "resource": {
+            "componentId": "typography.animated-title",
+            "version": "1.0.0"
+          },
+          "contentHash": "08324e7cc4fb133430af35bd0306c6ef9883ef79067c329cc8ff5f4c1860bb0e",
+          "dependencyRefs": []
+        },
+        {
+          "shotId": "code-1",
+          "slotId": "terminal",
+          "resource": {
+            "componentId": "interface.terminal",
+            "version": "1.0.0"
+          },
+          "contentHash": "a47c87cb34a3ab243a8c5a6a1344a561e60b0d8822505da97435f07575a49bf9",
+          "dependencyRefs": []
+        }
+      ],
+      "missing": [],
+      "recipe": {
+        "componentId": "template.technology",
+        "version": "2.0.0"
+      }
+    },
+    {
+      "sceneId": "diagram",
+      "strategy": "B",
+      "slots": [
+        {
+          "shotId": "diagram-1",
+          "slotId": "flow",
+          "resource": {
+            "componentId": "interface.flow-diagram",
+            "version": "1.0.0"
+          },
+          "contentHash": "f975a56f492cd8e862673631e00d7a30520d92a4d851eb8101282765a7f8fae9",
+          "dependencyRefs": []
+        }
+      ],
+      "missing": []
+    },
+    {
+      "sceneId": "results",
+      "strategy": "B",
+      "slots": [
+        {
+          "shotId": "results-1",
+          "slotId": "adoption",
+          "resource": {
+            "componentId": "data.bar-chart",
+            "version": "1.0.0"
+          },
+          "contentHash": "6a0062c8ec652a6e4bfa2deaf349552b8f906b210c247e486e0a5a8b187600b6",
+          "dependencyRefs": []
+        }
+      ],
+      "missing": []
+    }
+  ],
+  "shots": [
+    {
+      "id": "exchange-1",
+      "sceneId": "exchange",
+      "directionId": "direction-demo",
+      "beatIds": [
+        "beat-1-1"
+      ],
+      "camera": {
+        "preset": "camera.dolly-forward"
+      },
+      "layers": [
+        {
+          "slotId": "office",
+          "resource": {
+            "componentId": "environment.office",
+            "version": "1.0.0"
+          },
+          "props": {
+            "lighting": "day",
+            "seed": 107
+          },
+          "initial": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 0.88,
+            "opacity": 1
+          },
+          "final": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 0.88,
+            "opacity": 1
+          }
+        },
+        {
+          "slotId": "ada",
+          "resource": {
+            "componentId": "character.vector",
+            "version": "1.0.0"
+          },
+          "props": {
+            "name": "Ada",
+            "action": "Idle"
+          },
+          "initial": {
+            "x": 0.34,
+            "y": 0.46,
+            "scale": 0.64,
+            "opacity": 1
+          },
+          "final": {
+            "x": 0.34,
+            "y": 0.46,
+            "scale": 0.64,
+            "opacity": 1
+          }
+        },
+        {
+          "slotId": "noe",
+          "resource": {
+            "componentId": "character.vector",
+            "version": "1.0.0"
+          },
+          "props": {
+            "name": "Noé",
+            "action": "Idle"
+          },
+          "initial": {
+            "x": 0.68,
+            "y": 0.46,
+            "scale": 0.64,
+            "opacity": 1
+          },
+          "final": {
+            "x": 0.68,
+            "y": 0.46,
+            "scale": 0.64,
+            "opacity": 1
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "exchange-1:point",
+          "slotId": "ada",
+          "withSlotId": "noe",
+          "beatId": "beat-1-1",
+          "event": "action",
+          "action": "Point",
+          "at": {
+            "kind": "relative",
+            "relation": "ON_START",
+            "progress": 0.45
+          }
+        }
+      ]
+    },
+    {
+      "id": "exchange-2",
+      "sceneId": "exchange",
+      "directionId": "direction-demo",
+      "beatIds": [
+        "beat-1-1"
+      ],
+      "camera": {
+        "preset": "camera.orbit"
+      },
+      "layers": [
+        {
+          "slotId": "office",
+          "resource": {
+            "componentId": "environment.office",
+            "version": "1.0.0"
+          },
+          "props": {
+            "lighting": "day",
+            "seed": 107
+          },
+          "initial": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 0.88,
+            "opacity": 1
+          },
+          "final": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 0.88,
+            "opacity": 1
+          }
+        },
+        {
+          "slotId": "ada",
+          "resource": {
+            "componentId": "character.vector",
+            "version": "1.0.0"
+          },
+          "props": {
+            "name": "Ada",
+            "action": "Idle"
+          },
+          "initial": {
+            "x": 0.34,
+            "y": 0.46,
+            "scale": 0.64,
+            "opacity": 1
+          },
+          "final": {
+            "x": 0.34,
+            "y": 0.46,
+            "scale": 0.64,
+            "opacity": 1
+          }
+        },
+        {
+          "slotId": "noe",
+          "resource": {
+            "componentId": "character.vector",
+            "version": "1.0.0"
+          },
+          "props": {
+            "name": "Noé",
+            "action": "Idle"
+          },
+          "initial": {
+            "x": 0.68,
+            "y": 0.46,
+            "scale": 0.64,
+            "opacity": 1
+          },
+          "final": {
+            "x": 0.68,
+            "y": 0.46,
+            "scale": 0.64,
+            "opacity": 1
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "exchange-2:point",
+          "slotId": "ada",
+          "withSlotId": "noe",
+          "beatId": "beat-1-1",
+          "event": "action",
+          "action": "Point",
+          "at": {
+            "kind": "relative",
+            "relation": "ON_START",
+            "progress": 0.45
+          }
+        }
+      ]
+    },
+    {
+      "id": "exchange-3",
+      "sceneId": "exchange",
+      "directionId": "direction-demo",
+      "beatIds": [
+        "beat-1-1"
+      ],
+      "camera": {
+        "preset": "camera.dolly-forward"
+      },
+      "layers": [
+        {
+          "slotId": "office",
+          "resource": {
+            "componentId": "environment.office",
+            "version": "1.0.0"
+          },
+          "props": {
+            "lighting": "day",
+            "seed": 107
+          },
+          "initial": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 0.88,
+            "opacity": 1
+          },
+          "final": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 0.88,
+            "opacity": 1
+          }
+        },
+        {
+          "slotId": "ada",
+          "resource": {
+            "componentId": "character.vector",
+            "version": "1.0.0"
+          },
+          "props": {
+            "name": "Ada",
+            "action": "Idle"
+          },
+          "initial": {
+            "x": 0.34,
+            "y": 0.46,
+            "scale": 0.64,
+            "opacity": 1
+          },
+          "final": {
+            "x": 0.34,
+            "y": 0.46,
+            "scale": 0.64,
+            "opacity": 1
+          }
+        },
+        {
+          "slotId": "noe",
+          "resource": {
+            "componentId": "character.vector",
+            "version": "1.0.0"
+          },
+          "props": {
+            "name": "Noé",
+            "action": "Idle"
+          },
+          "initial": {
+            "x": 0.68,
+            "y": 0.46,
+            "scale": 0.64,
+            "opacity": 1
+          },
+          "final": {
+            "x": 0.68,
+            "y": 0.46,
+            "scale": 0.64,
+            "opacity": 1
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "exchange-3:point",
+          "slotId": "ada",
+          "withSlotId": "noe",
+          "beatId": "beat-1-1",
+          "event": "action",
+          "action": "Point",
+          "at": {
+            "kind": "relative",
+            "relation": "ON_START",
+            "progress": 0.45
+          }
+        }
+      ]
+    },
+    {
+      "id": "exchange-4",
+      "sceneId": "exchange",
+      "directionId": "direction-demo",
+      "beatIds": [
+        "beat-1-1"
+      ],
+      "camera": {
+        "preset": "camera.orbit"
+      },
+      "layers": [
+        {
+          "slotId": "office",
+          "resource": {
+            "componentId": "environment.office",
+            "version": "1.0.0"
+          },
+          "props": {
+            "lighting": "day",
+            "seed": 107
+          },
+          "initial": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 0.88,
+            "opacity": 1
+          },
+          "final": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 0.88,
+            "opacity": 1
+          }
+        },
+        {
+          "slotId": "ada",
+          "resource": {
+            "componentId": "character.vector",
+            "version": "1.0.0"
+          },
+          "props": {
+            "name": "Ada",
+            "action": "Idle"
+          },
+          "initial": {
+            "x": 0.34,
+            "y": 0.46,
+            "scale": 0.64,
+            "opacity": 1
+          },
+          "final": {
+            "x": 0.34,
+            "y": 0.46,
+            "scale": 0.64,
+            "opacity": 1
+          }
+        },
+        {
+          "slotId": "noe",
+          "resource": {
+            "componentId": "character.vector",
+            "version": "1.0.0"
+          },
+          "props": {
+            "name": "Noé",
+            "action": "Idle"
+          },
+          "initial": {
+            "x": 0.68,
+            "y": 0.46,
+            "scale": 0.64,
+            "opacity": 1
+          },
+          "final": {
+            "x": 0.68,
+            "y": 0.46,
+            "scale": 0.64,
+            "opacity": 1
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "exchange-4:point",
+          "slotId": "ada",
+          "withSlotId": "noe",
+          "beatId": "beat-1-1",
+          "event": "action",
+          "action": "Point",
+          "at": {
+            "kind": "relative",
+            "relation": "ON_START",
+            "progress": 0.45
+          }
+        }
+      ]
+    },
+    {
+      "id": "code-1",
+      "sceneId": "code",
+      "directionId": "direction-demo",
+      "beatIds": [
+        "beat-2-1"
+      ],
+      "layers": [
+        {
+          "slotId": "heading",
+          "resource": {
+            "componentId": "typography.animated-title",
+            "version": "1.0.0"
+          },
+          "props": {
+            "text": "Del comando\nal fotograma",
+            "kicker": "INGENIERÍA AUDIOVISUAL",
+            "subtitle": "Un plan JSON puede dirigir una producción completa."
+          },
+          "initial": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 0.88,
+            "opacity": 1
+          },
+          "final": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 0.88,
+            "opacity": 1
+          }
+        },
+        {
+          "slotId": "terminal",
+          "resource": {
+            "componentId": "interface.terminal",
+            "version": "1.0.0"
+          },
+          "props": {
+            "title": "apve · terminal",
+            "lines": [
+              "$ apve compile demo.json",
+              "✓ recursos verificados",
+              "✓ timeline: 2 400 fotogramas",
+              "$ apve render timeline.json"
+            ]
+          },
+          "initial": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 0.88,
+            "opacity": 1
+          },
+          "final": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 0.88,
+            "opacity": 1
+          }
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "diagram-1",
+      "sceneId": "diagram",
+      "directionId": "direction-demo",
+      "beatIds": [
+        "beat-3-1"
+      ],
+      "transition": {
+        "kind": "fade",
+        "fraction": 0.2
+      },
+      "layers": [
+        {
+          "slotId": "flow",
+          "resource": {
+            "componentId": "interface.flow-diagram",
+            "version": "1.0.0"
+          },
+          "props": {
+            "title": "Dependencias",
+            "items": [
+              {
+                "label": "Brief",
+                "detail": "Define la intención"
+              },
+              {
+                "label": "Router",
+                "detail": "Reúne recursos aprobados"
+              },
+              {
+                "label": "Render",
+                "detail": "Evalúa cada fotograma"
+              }
+            ]
+          },
+          "initial": {
+            "x": 0.39,
+            "y": 0.5,
+            "scale": 0.88,
+            "opacity": 1
+          },
+          "final": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 0.88,
+            "opacity": 1
+          },
+          "easing": "ease-out"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "results-1",
+      "sceneId": "results",
+      "directionId": "direction-demo",
+      "beatIds": [
+        "beat-4-1"
+      ],
+      "layers": [
+        {
+          "slotId": "adoption",
+          "resource": {
+            "componentId": "data.bar-chart",
+            "version": "1.0.0"
+          },
+          "props": {
+            "title": "Adopción sintética",
+            "dataset": {
+              "id": "serie",
+              "labelKey": "tool",
+              "valueKey": "total"
+            }
+          },
+          "initial": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 0.88,
+            "opacity": 1
+          },
+          "final": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 0.88,
+            "opacity": 1
+          }
+        }
+      ],
+      "actions": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "eff1e3c0-f421-42f2-a70f-d61ed8b5efda",
+  "status": "passed",
+  "findings": [],
+  "artifactId": "cp04-measured-preview",
+  "durationInFrames": 254,
+  "measurements": {
+    "width": 540,
+    "height": 960,
+    "fps": 30.0,
+    "codec": "h264",
+    "durationSeconds": 8.469,
+    "decodedAudioAndVideo": true,
+    "sampledFrames": 3,
+    "audibilitySamples": 3,
+    "maximumSampleRmsDbfs": -20.68
+  }
+}

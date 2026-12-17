@@ -1,0 +1,20 @@
+{
+  "name": "@apve/visual-2d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "exports": {
+    ".": "./src/index.tsx",
+    "./notification": "./src/notification.tsx"
+  },
+  "dependencies": {
+    "@apve/motion": "workspace:*",
+    "react": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14"
+  }
+}

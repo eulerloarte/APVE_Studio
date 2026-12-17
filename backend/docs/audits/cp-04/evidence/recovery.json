@@ -1,0 +1,1466 @@
+{
+  "failure": {
+    "status": "BLOCKED",
+    "checks": [
+      "checkpoint-lineage",
+      "literal-fidelity",
+      "factual-verification",
+      "audio-and-duration",
+      "requirements",
+      "continuity",
+      "registry",
+      "semantic-anchors",
+      "synchronization",
+      "visual-coverage",
+      "compiler-contract"
+    ],
+    "diagnostics": [
+      {
+        "code": "VISUAL_GAP_OR_OVERLAP",
+        "severity": "error",
+        "artifactId": "f6024606-7b01-5a0e-b8db-0092e0e2bfd3",
+        "field": "/tracks/visual/scene-1-main",
+        "stage": "T07",
+        "workUnitId": "6ed465f5-681d-51d1-a823-23503a81d4aa",
+        "revision": 1,
+        "affectedStages": [
+          "T07",
+          "T08"
+        ],
+        "action": "RESYNCHRONIZE"
+      },
+      {
+        "code": "VISUAL_DURATION",
+        "severity": "error",
+        "artifactId": "f6024606-7b01-5a0e-b8db-0092e0e2bfd3",
+        "field": "/durationInFrames",
+        "stage": "T07",
+        "workUnitId": "6ed465f5-681d-51d1-a823-23503a81d4aa",
+        "revision": 1,
+        "affectedStages": [
+          "T07",
+          "T08"
+        ],
+        "action": "RESYNCHRONIZE"
+      }
+    ],
+    "semantic": "REVIEW_REQUIRED",
+    "perceptual": "REVIEW_REQUIRED"
+  },
+  "before": [
+    {
+      "schemaVersion": "1.0.0",
+      "id": "9859c64d-a53d-5566-b3d9-3630a9a05423",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 1,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T00",
+      "key": "production",
+      "state": "VALIDATED",
+      "attempt": 1,
+      "dependencyHash": "162f37c3d7afacf14fbf2883632207601e25041a6aae18a5dad3130b618d125e",
+      "inputs": [
+        {
+          "id": "c9785b92-091e-5c2c-9583-f02fb384d24f",
+          "revision": 1,
+          "contract": "production-brief",
+          "contractVersion": "1.0.0",
+          "contentHash": "573d34900f343c32279908e06ec3ba266db65dd3fc71fe4e2c84ff4768448444"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "0a83d11d-354b-5c36-beea-4ea56fcb83e0",
+          "revision": 1,
+          "contract": "normalized-production-brief",
+          "contractVersion": "1.0.0",
+          "contentHash": "573d34900f343c32279908e06ec3ba266db65dd3fc71fe4e2c84ff4768448444"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 0,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [
+        "brief-schema"
+      ],
+      "errors": [],
+      "durationMs": 9,
+      "provenance": "DETERMINISTIC"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "c0d19142-44ff-5f95-8b51-d8ce1758b0f3",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 1,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T01",
+      "key": "production",
+      "state": "VALIDATED",
+      "attempt": 1,
+      "dependencyHash": "8973450f35081e3dc1e963af3c7f164ce60a0e76ef374d1773e614aa60913c63",
+      "inputs": [
+        {
+          "id": "0a83d11d-354b-5c36-beea-4ea56fcb83e0",
+          "revision": 1,
+          "contract": "normalized-production-brief",
+          "contractVersion": "1.0.0",
+          "contentHash": "573d34900f343c32279908e06ec3ba266db65dd3fc71fe4e2c84ff4768448444"
+        },
+        {
+          "id": "1ba7fcd6-42a2-531e-ab26-957c3809980e",
+          "revision": 1,
+          "contract": "production-brief",
+          "contractVersion": "1.0.0",
+          "contentHash": "f3774fdfe11d9e8ffc5671db8cb19b93ba4c774bd59596ddb4893c2c436e72a5"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "4e1e146a-aedd-5c3d-9097-4815e6ce72d0",
+          "revision": 1,
+          "contract": "narrative-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "ce5f3ad6c9c4817bc39b3515bbf58266d90c046c76a8077edb1906408adca0ad"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 0,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [
+        "narrative-handoff"
+      ],
+      "errors": [],
+      "durationMs": 17,
+      "provenance": "DETERMINISTIC"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "cb326323-7c53-5e0e-90b2-28b1b6a6028b",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 1,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T02",
+      "key": "production",
+      "state": "VALIDATED",
+      "attempt": 1,
+      "dependencyHash": "5465e2837ff65e7525ef7abc22838b4354bc6a3f4c751aad6f95a6b09fa24e1a",
+      "inputs": [
+        {
+          "id": "4e1e146a-aedd-5c3d-9097-4815e6ce72d0",
+          "revision": 1,
+          "contract": "narrative-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "ce5f3ad6c9c4817bc39b3515bbf58266d90c046c76a8077edb1906408adca0ad"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "21733b62-79a3-5757-b6aa-fc60fba33a19",
+          "revision": 1,
+          "contract": "narration-preparation",
+          "contractVersion": "1.0.0",
+          "contentHash": "0ada1dd4bbce3dbcb1fbf16edbc5b0938f685c83f3a46d6011f12002632d720d"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 0,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [
+        "speech-and-duration-budget"
+      ],
+      "errors": [],
+      "durationMs": 8,
+      "provenance": "DETERMINISTIC"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "da7efafa-c103-526c-8ebe-02eda7144e84",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 1,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T03",
+      "key": "production",
+      "state": "VALIDATED",
+      "attempt": 1,
+      "dependencyHash": "2202708d9e88550e9d947e763de2d7c9fd25debb5ffe96b41387d542e7dedd65",
+      "inputs": [
+        {
+          "id": "21733b62-79a3-5757-b6aa-fc60fba33a19",
+          "revision": 1,
+          "contract": "narration-preparation",
+          "contractVersion": "1.0.0",
+          "contentHash": "0ada1dd4bbce3dbcb1fbf16edbc5b0938f685c83f3a46d6011f12002632d720d"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "84f09f3e-509a-5f62-b996-0b1e4e655d46",
+          "revision": 1,
+          "contract": "narration-timeline",
+          "contractVersion": "1.0.0",
+          "contentHash": "dde0faecdc4fad5d80396e233f5fc5a99d48533493947ad9becdc9909ce0d6de"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 0,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [
+        "audio-timeline"
+      ],
+      "errors": [],
+      "durationMs": 5,
+      "provenance": "DETERMINISTIC"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "3c90ab69-ccbd-58af-bc3d-8a9d34ba4b32",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 2,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T04",
+      "key": "production",
+      "state": "VALIDATED",
+      "attempt": 1,
+      "dependencyHash": "0372b8aaa7e0e5f5b7866f5f47e8c1512475c4a6857dcd045ba9b25c4cdde271",
+      "inputs": [
+        {
+          "id": "4e1e146a-aedd-5c3d-9097-4815e6ce72d0",
+          "revision": 1,
+          "contract": "narrative-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "ce5f3ad6c9c4817bc39b3515bbf58266d90c046c76a8077edb1906408adca0ad"
+        },
+        {
+          "id": "065e656f-e148-5734-bc5e-ebe1a7bc59bf",
+          "revision": 1,
+          "contract": "creative-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "55bd590181ee0c90f06fc5183da0514cf3596bf7b415abd121f38b5d5204e9a3"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "f1cb5be4-34fd-5a64-9483-59782492d0d2",
+          "revision": 1,
+          "contract": "direction-reference",
+          "contractVersion": "1.0.0",
+          "contentHash": "55bd590181ee0c90f06fc5183da0514cf3596bf7b415abd121f38b5d5204e9a3"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 0,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [
+        "direction-constraints"
+      ],
+      "errors": [],
+      "durationMs": 5,
+      "provenance": "DETERMINISTIC"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "56fd7281-abb9-50c7-8789-f98bf45e6b50",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 2,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T05",
+      "key": "production",
+      "state": "VALIDATED",
+      "attempt": 1,
+      "dependencyHash": "292dfc69da33b8567a35b2fa978804c3f6065d6a0b08153427716712537b88d5",
+      "inputs": [
+        {
+          "id": "f1cb5be4-34fd-5a64-9483-59782492d0d2",
+          "revision": 1,
+          "contract": "direction-reference",
+          "contractVersion": "1.0.0",
+          "contentHash": "55bd590181ee0c90f06fc5183da0514cf3596bf7b415abd121f38b5d5204e9a3"
+        },
+        {
+          "id": "523646a4-b14f-5343-8c1e-431503bbd418",
+          "revision": 1,
+          "contract": "scene-requirement",
+          "contractVersion": "1.0.0",
+          "contentHash": "01e37b2ee90c25d33cb6233f4b33bd5a22526c8c012c1d8dac5d7f3ef04333d7"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "c9ce1404-af7b-599a-9d2d-a8e4947cf284",
+          "revision": 1,
+          "contract": "resource-manifests",
+          "contractVersion": "1.0.0",
+          "contentHash": "01e37b2ee90c25d33cb6233f4b33bd5a22526c8c012c1d8dac5d7f3ef04333d7"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 12,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [
+        "approved-candidates"
+      ],
+      "errors": [],
+      "durationMs": 213,
+      "provenance": "DETERMINISTIC"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "ae908886-2a8a-512d-a73f-2b9d9681a32d",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 2,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T06",
+      "key": "production",
+      "state": "VALIDATED",
+      "attempt": 1,
+      "dependencyHash": "e6b35c7aad80c83dce5933a080a3475e15f72ff885b92c8453eb40650fe3567d",
+      "inputs": [
+        {
+          "id": "4e1e146a-aedd-5c3d-9097-4815e6ce72d0",
+          "revision": 1,
+          "contract": "narrative-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "ce5f3ad6c9c4817bc39b3515bbf58266d90c046c76a8077edb1906408adca0ad"
+        },
+        {
+          "id": "84f09f3e-509a-5f62-b996-0b1e4e655d46",
+          "revision": 1,
+          "contract": "narration-timeline",
+          "contractVersion": "1.0.0",
+          "contentHash": "dde0faecdc4fad5d80396e233f5fc5a99d48533493947ad9becdc9909ce0d6de"
+        },
+        {
+          "id": "f1cb5be4-34fd-5a64-9483-59782492d0d2",
+          "revision": 1,
+          "contract": "direction-reference",
+          "contractVersion": "1.0.0",
+          "contentHash": "55bd590181ee0c90f06fc5183da0514cf3596bf7b415abd121f38b5d5204e9a3"
+        },
+        {
+          "id": "c9ce1404-af7b-599a-9d2d-a8e4947cf284",
+          "revision": 1,
+          "contract": "resource-manifests",
+          "contractVersion": "1.0.0",
+          "contentHash": "01e37b2ee90c25d33cb6233f4b33bd5a22526c8c012c1d8dac5d7f3ef04333d7"
+        },
+        {
+          "id": "92e17dd0-dc2b-5e87-9d53-e2ac06ee570d",
+          "revision": 1,
+          "contract": "creative-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "efea9a84639e76d60025c15ed28f26102685711d3a79c5c348915622b1f36762"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "0bcfd9e8-2d46-5f7a-bbd4-437571640edf",
+          "revision": 1,
+          "contract": "cinematic-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "bc8d90844a6d64227d9504e60842c8a85f08eb3d6a6bdd628dc19fc3712cadd3"
+        }
+      ],
+      "provider": "CODEX_SDK",
+      "model": "cp-04-simulated",
+      "skills": [
+        {
+          "id": "creative-director",
+          "version": "1.0.0",
+          "contentHash": "efa6e348b58e299946ec4a65db5e89abfd743a6a53c1732d5446a27f614a5074"
+        },
+        {
+          "id": "data-storytelling",
+          "version": "1.0.0",
+          "contentHash": "a8bad394c76127ab0f0ae61fa30f825a31154500c7e0cbd6fc87e1d829ff6e98"
+        },
+        {
+          "id": "procedural-3d",
+          "version": "1.0.0",
+          "contentHash": "f5d52a123d49d917330e090e4929e9c33575408c0db7b0758353e34af41702b2"
+        },
+        {
+          "id": "video-dsl",
+          "version": "1.0.0",
+          "contentHash": "d41a6de11f6ac94bdd16ed5d7e66ff7804e4d10c9567774b27fb8361b63cd0d2"
+        },
+        {
+          "id": "scene-planner",
+          "version": "1.0.0",
+          "contentHash": "b7fcabbcec3e3077f79542fb8d16b6b1e3e1d3876accb8277fec3c2801e4f5ee"
+        }
+      ],
+      "batches": [
+        {
+          "id": "ae908886-2a8a-512d-a73f-2b9d9681a32d:batch-1",
+          "shotIds": [],
+          "reason": "production-scope",
+          "estimatedTokens": 2263,
+          "skillIds": [
+            "creative-director",
+            "data-storytelling",
+            "procedural-3d",
+            "video-dsl"
+          ]
+        },
+        {
+          "id": "ae908886-2a8a-512d-a73f-2b9d9681a32d:batch-2",
+          "shotIds": [
+            "scene-1-main"
+          ],
+          "reason": "compatible-shots",
+          "estimatedTokens": 2398,
+          "skillIds": [
+            "scene-planner",
+            "creative-director",
+            "procedural-3d",
+            "video-dsl"
+          ]
+        }
+      ],
+      "budget": {
+        "maxCalls": 2,
+        "maxRepairs": 1,
+        "targetTokens": 24000,
+        "maxCandidates": 12,
+        "maxContextTokens": 8000,
+        "maxSeconds": 120,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "usage": {
+        "schemaVersion": "1.0.0",
+        "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+        "mode": "ASSISTED",
+        "creativeCalls": 2,
+        "repairs": 0,
+        "contextTokensEstimated": 4661,
+        "inputTokens": null,
+        "cachedInputTokens": null,
+        "outputTokens": null,
+        "llmApiCostUsd": null,
+        "audioApiCostUsd": 0
+      },
+      "validations": [
+        "visual-handoff"
+      ],
+      "errors": [],
+      "durationMs": 6030,
+      "provenance": "SIMULATED"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "6ed465f5-681d-51d1-a823-23503a81d4aa",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 2,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T07",
+      "key": "production",
+      "state": "FAILED",
+      "attempt": 1,
+      "dependencyHash": "e531b01d517f2cc50468bec1fea5ea1a43346b6b0fb76222b3d79752f246e006",
+      "inputs": [
+        {
+          "id": "84f09f3e-509a-5f62-b996-0b1e4e655d46",
+          "revision": 1,
+          "contract": "narration-timeline",
+          "contractVersion": "1.0.0",
+          "contentHash": "dde0faecdc4fad5d80396e233f5fc5a99d48533493947ad9becdc9909ce0d6de"
+        },
+        {
+          "id": "0bcfd9e8-2d46-5f7a-bbd4-437571640edf",
+          "revision": 1,
+          "contract": "cinematic-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "bc8d90844a6d64227d9504e60842c8a85f08eb3d6a6bdd628dc19fc3712cadd3"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "f6024606-7b01-5a0e-b8db-0092e0e2bfd3",
+          "revision": 1,
+          "contract": "compiled-video-dsl",
+          "contractVersion": "1.0.0",
+          "contentHash": "2743cbffe51a2b9680ddd26fd276feaad56c8f2b0006f6dd6369f75bdaa632c2"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 0,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [],
+      "errors": [
+        "VISUAL_GAP_OR_OVERLAP",
+        "VISUAL_DURATION"
+      ],
+      "durationMs": 0,
+      "provenance": "DETERMINISTIC"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "05d38d90-fb93-528c-8b83-321e8dc3e637",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 2,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T08",
+      "key": "production",
+      "state": "FAILED",
+      "attempt": 1,
+      "dependencyHash": "ca6c2562a15498545d0cd551a803166d4700af5d7401362f5f434c960a3d428c",
+      "inputs": [
+        {
+          "id": "0a83d11d-354b-5c36-beea-4ea56fcb83e0",
+          "revision": 1,
+          "contract": "normalized-production-brief",
+          "contractVersion": "1.0.0",
+          "contentHash": "573d34900f343c32279908e06ec3ba266db65dd3fc71fe4e2c84ff4768448444"
+        },
+        {
+          "id": "4e1e146a-aedd-5c3d-9097-4815e6ce72d0",
+          "revision": 1,
+          "contract": "narrative-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "ce5f3ad6c9c4817bc39b3515bbf58266d90c046c76a8077edb1906408adca0ad"
+        },
+        {
+          "id": "21733b62-79a3-5757-b6aa-fc60fba33a19",
+          "revision": 1,
+          "contract": "narration-preparation",
+          "contractVersion": "1.0.0",
+          "contentHash": "0ada1dd4bbce3dbcb1fbf16edbc5b0938f685c83f3a46d6011f12002632d720d"
+        },
+        {
+          "id": "84f09f3e-509a-5f62-b996-0b1e4e655d46",
+          "revision": 1,
+          "contract": "narration-timeline",
+          "contractVersion": "1.0.0",
+          "contentHash": "dde0faecdc4fad5d80396e233f5fc5a99d48533493947ad9becdc9909ce0d6de"
+        },
+        {
+          "id": "f1cb5be4-34fd-5a64-9483-59782492d0d2",
+          "revision": 1,
+          "contract": "direction-reference",
+          "contractVersion": "1.0.0",
+          "contentHash": "55bd590181ee0c90f06fc5183da0514cf3596bf7b415abd121f38b5d5204e9a3"
+        },
+        {
+          "id": "c9ce1404-af7b-599a-9d2d-a8e4947cf284",
+          "revision": 1,
+          "contract": "resource-manifests",
+          "contractVersion": "1.0.0",
+          "contentHash": "01e37b2ee90c25d33cb6233f4b33bd5a22526c8c012c1d8dac5d7f3ef04333d7"
+        },
+        {
+          "id": "0bcfd9e8-2d46-5f7a-bbd4-437571640edf",
+          "revision": 1,
+          "contract": "cinematic-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "bc8d90844a6d64227d9504e60842c8a85f08eb3d6a6bdd628dc19fc3712cadd3"
+        },
+        {
+          "id": "f6024606-7b01-5a0e-b8db-0092e0e2bfd3",
+          "revision": 1,
+          "contract": "compiled-video-dsl",
+          "contractVersion": "1.0.0",
+          "contentHash": "2743cbffe51a2b9680ddd26fd276feaad56c8f2b0006f6dd6369f75bdaa632c2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "f2625fe6-d2c3-537d-bf71-4e2e833f7c6f",
+          "revision": 1,
+          "contract": "creative-assembly",
+          "contractVersion": "1.0.0",
+          "contentHash": "60256b35054330e200149e75b260f2de689ad36ffaa85823527c073a47c2c2c5"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 0,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [],
+      "errors": [
+        "BLOCKED_REVIEW"
+      ],
+      "durationMs": 46,
+      "provenance": "DETERMINISTIC"
+    }
+  ],
+  "after": [
+    {
+      "schemaVersion": "1.0.0",
+      "id": "9859c64d-a53d-5566-b3d9-3630a9a05423",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 1,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T00",
+      "key": "production",
+      "state": "VALIDATED",
+      "attempt": 1,
+      "dependencyHash": "162f37c3d7afacf14fbf2883632207601e25041a6aae18a5dad3130b618d125e",
+      "inputs": [
+        {
+          "id": "c9785b92-091e-5c2c-9583-f02fb384d24f",
+          "revision": 1,
+          "contract": "production-brief",
+          "contractVersion": "1.0.0",
+          "contentHash": "573d34900f343c32279908e06ec3ba266db65dd3fc71fe4e2c84ff4768448444"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "0a83d11d-354b-5c36-beea-4ea56fcb83e0",
+          "revision": 1,
+          "contract": "normalized-production-brief",
+          "contractVersion": "1.0.0",
+          "contentHash": "573d34900f343c32279908e06ec3ba266db65dd3fc71fe4e2c84ff4768448444"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 0,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [
+        "brief-schema"
+      ],
+      "errors": [],
+      "durationMs": 9,
+      "provenance": "DETERMINISTIC"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "c0d19142-44ff-5f95-8b51-d8ce1758b0f3",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 1,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T01",
+      "key": "production",
+      "state": "VALIDATED",
+      "attempt": 1,
+      "dependencyHash": "8973450f35081e3dc1e963af3c7f164ce60a0e76ef374d1773e614aa60913c63",
+      "inputs": [
+        {
+          "id": "0a83d11d-354b-5c36-beea-4ea56fcb83e0",
+          "revision": 1,
+          "contract": "normalized-production-brief",
+          "contractVersion": "1.0.0",
+          "contentHash": "573d34900f343c32279908e06ec3ba266db65dd3fc71fe4e2c84ff4768448444"
+        },
+        {
+          "id": "1ba7fcd6-42a2-531e-ab26-957c3809980e",
+          "revision": 1,
+          "contract": "production-brief",
+          "contractVersion": "1.0.0",
+          "contentHash": "f3774fdfe11d9e8ffc5671db8cb19b93ba4c774bd59596ddb4893c2c436e72a5"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "4e1e146a-aedd-5c3d-9097-4815e6ce72d0",
+          "revision": 1,
+          "contract": "narrative-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "ce5f3ad6c9c4817bc39b3515bbf58266d90c046c76a8077edb1906408adca0ad"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 0,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [
+        "narrative-handoff"
+      ],
+      "errors": [],
+      "durationMs": 17,
+      "provenance": "DETERMINISTIC"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "cb326323-7c53-5e0e-90b2-28b1b6a6028b",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 1,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T02",
+      "key": "production",
+      "state": "VALIDATED",
+      "attempt": 1,
+      "dependencyHash": "5465e2837ff65e7525ef7abc22838b4354bc6a3f4c751aad6f95a6b09fa24e1a",
+      "inputs": [
+        {
+          "id": "4e1e146a-aedd-5c3d-9097-4815e6ce72d0",
+          "revision": 1,
+          "contract": "narrative-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "ce5f3ad6c9c4817bc39b3515bbf58266d90c046c76a8077edb1906408adca0ad"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "21733b62-79a3-5757-b6aa-fc60fba33a19",
+          "revision": 1,
+          "contract": "narration-preparation",
+          "contractVersion": "1.0.0",
+          "contentHash": "0ada1dd4bbce3dbcb1fbf16edbc5b0938f685c83f3a46d6011f12002632d720d"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 0,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [
+        "speech-and-duration-budget"
+      ],
+      "errors": [],
+      "durationMs": 8,
+      "provenance": "DETERMINISTIC"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "da7efafa-c103-526c-8ebe-02eda7144e84",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 1,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T03",
+      "key": "production",
+      "state": "VALIDATED",
+      "attempt": 1,
+      "dependencyHash": "2202708d9e88550e9d947e763de2d7c9fd25debb5ffe96b41387d542e7dedd65",
+      "inputs": [
+        {
+          "id": "21733b62-79a3-5757-b6aa-fc60fba33a19",
+          "revision": 1,
+          "contract": "narration-preparation",
+          "contractVersion": "1.0.0",
+          "contentHash": "0ada1dd4bbce3dbcb1fbf16edbc5b0938f685c83f3a46d6011f12002632d720d"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "84f09f3e-509a-5f62-b996-0b1e4e655d46",
+          "revision": 1,
+          "contract": "narration-timeline",
+          "contractVersion": "1.0.0",
+          "contentHash": "dde0faecdc4fad5d80396e233f5fc5a99d48533493947ad9becdc9909ce0d6de"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 0,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [
+        "audio-timeline"
+      ],
+      "errors": [],
+      "durationMs": 5,
+      "provenance": "DETERMINISTIC"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "3c90ab69-ccbd-58af-bc3d-8a9d34ba4b32",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 2,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T04",
+      "key": "production",
+      "state": "VALIDATED",
+      "attempt": 1,
+      "dependencyHash": "0372b8aaa7e0e5f5b7866f5f47e8c1512475c4a6857dcd045ba9b25c4cdde271",
+      "inputs": [
+        {
+          "id": "4e1e146a-aedd-5c3d-9097-4815e6ce72d0",
+          "revision": 1,
+          "contract": "narrative-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "ce5f3ad6c9c4817bc39b3515bbf58266d90c046c76a8077edb1906408adca0ad"
+        },
+        {
+          "id": "065e656f-e148-5734-bc5e-ebe1a7bc59bf",
+          "revision": 1,
+          "contract": "creative-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "55bd590181ee0c90f06fc5183da0514cf3596bf7b415abd121f38b5d5204e9a3"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "f1cb5be4-34fd-5a64-9483-59782492d0d2",
+          "revision": 1,
+          "contract": "direction-reference",
+          "contractVersion": "1.0.0",
+          "contentHash": "55bd590181ee0c90f06fc5183da0514cf3596bf7b415abd121f38b5d5204e9a3"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 0,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [
+        "direction-constraints"
+      ],
+      "errors": [],
+      "durationMs": 5,
+      "provenance": "DETERMINISTIC"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "56fd7281-abb9-50c7-8789-f98bf45e6b50",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 2,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T05",
+      "key": "production",
+      "state": "VALIDATED",
+      "attempt": 1,
+      "dependencyHash": "292dfc69da33b8567a35b2fa978804c3f6065d6a0b08153427716712537b88d5",
+      "inputs": [
+        {
+          "id": "f1cb5be4-34fd-5a64-9483-59782492d0d2",
+          "revision": 1,
+          "contract": "direction-reference",
+          "contractVersion": "1.0.0",
+          "contentHash": "55bd590181ee0c90f06fc5183da0514cf3596bf7b415abd121f38b5d5204e9a3"
+        },
+        {
+          "id": "523646a4-b14f-5343-8c1e-431503bbd418",
+          "revision": 1,
+          "contract": "scene-requirement",
+          "contractVersion": "1.0.0",
+          "contentHash": "01e37b2ee90c25d33cb6233f4b33bd5a22526c8c012c1d8dac5d7f3ef04333d7"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "c9ce1404-af7b-599a-9d2d-a8e4947cf284",
+          "revision": 1,
+          "contract": "resource-manifests",
+          "contractVersion": "1.0.0",
+          "contentHash": "01e37b2ee90c25d33cb6233f4b33bd5a22526c8c012c1d8dac5d7f3ef04333d7"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 12,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [
+        "approved-candidates"
+      ],
+      "errors": [],
+      "durationMs": 213,
+      "provenance": "DETERMINISTIC"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "ae908886-2a8a-512d-a73f-2b9d9681a32d",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 2,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T06",
+      "key": "production",
+      "state": "VALIDATED",
+      "attempt": 1,
+      "dependencyHash": "e6b35c7aad80c83dce5933a080a3475e15f72ff885b92c8453eb40650fe3567d",
+      "inputs": [
+        {
+          "id": "4e1e146a-aedd-5c3d-9097-4815e6ce72d0",
+          "revision": 1,
+          "contract": "narrative-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "ce5f3ad6c9c4817bc39b3515bbf58266d90c046c76a8077edb1906408adca0ad"
+        },
+        {
+          "id": "84f09f3e-509a-5f62-b996-0b1e4e655d46",
+          "revision": 1,
+          "contract": "narration-timeline",
+          "contractVersion": "1.0.0",
+          "contentHash": "dde0faecdc4fad5d80396e233f5fc5a99d48533493947ad9becdc9909ce0d6de"
+        },
+        {
+          "id": "f1cb5be4-34fd-5a64-9483-59782492d0d2",
+          "revision": 1,
+          "contract": "direction-reference",
+          "contractVersion": "1.0.0",
+          "contentHash": "55bd590181ee0c90f06fc5183da0514cf3596bf7b415abd121f38b5d5204e9a3"
+        },
+        {
+          "id": "c9ce1404-af7b-599a-9d2d-a8e4947cf284",
+          "revision": 1,
+          "contract": "resource-manifests",
+          "contractVersion": "1.0.0",
+          "contentHash": "01e37b2ee90c25d33cb6233f4b33bd5a22526c8c012c1d8dac5d7f3ef04333d7"
+        },
+        {
+          "id": "92e17dd0-dc2b-5e87-9d53-e2ac06ee570d",
+          "revision": 1,
+          "contract": "creative-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "efea9a84639e76d60025c15ed28f26102685711d3a79c5c348915622b1f36762"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "0bcfd9e8-2d46-5f7a-bbd4-437571640edf",
+          "revision": 1,
+          "contract": "cinematic-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "bc8d90844a6d64227d9504e60842c8a85f08eb3d6a6bdd628dc19fc3712cadd3"
+        }
+      ],
+      "provider": "CODEX_SDK",
+      "model": "cp-04-simulated",
+      "skills": [
+        {
+          "id": "creative-director",
+          "version": "1.0.0",
+          "contentHash": "efa6e348b58e299946ec4a65db5e89abfd743a6a53c1732d5446a27f614a5074"
+        },
+        {
+          "id": "data-storytelling",
+          "version": "1.0.0",
+          "contentHash": "a8bad394c76127ab0f0ae61fa30f825a31154500c7e0cbd6fc87e1d829ff6e98"
+        },
+        {
+          "id": "procedural-3d",
+          "version": "1.0.0",
+          "contentHash": "f5d52a123d49d917330e090e4929e9c33575408c0db7b0758353e34af41702b2"
+        },
+        {
+          "id": "video-dsl",
+          "version": "1.0.0",
+          "contentHash": "d41a6de11f6ac94bdd16ed5d7e66ff7804e4d10c9567774b27fb8361b63cd0d2"
+        },
+        {
+          "id": "scene-planner",
+          "version": "1.0.0",
+          "contentHash": "b7fcabbcec3e3077f79542fb8d16b6b1e3e1d3876accb8277fec3c2801e4f5ee"
+        }
+      ],
+      "batches": [
+        {
+          "id": "ae908886-2a8a-512d-a73f-2b9d9681a32d:batch-1",
+          "shotIds": [],
+          "reason": "production-scope",
+          "estimatedTokens": 2263,
+          "skillIds": [
+            "creative-director",
+            "data-storytelling",
+            "procedural-3d",
+            "video-dsl"
+          ]
+        },
+        {
+          "id": "ae908886-2a8a-512d-a73f-2b9d9681a32d:batch-2",
+          "shotIds": [
+            "scene-1-main"
+          ],
+          "reason": "compatible-shots",
+          "estimatedTokens": 2398,
+          "skillIds": [
+            "scene-planner",
+            "creative-director",
+            "procedural-3d",
+            "video-dsl"
+          ]
+        }
+      ],
+      "budget": {
+        "maxCalls": 2,
+        "maxRepairs": 1,
+        "targetTokens": 24000,
+        "maxCandidates": 12,
+        "maxContextTokens": 8000,
+        "maxSeconds": 120,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "usage": {
+        "schemaVersion": "1.0.0",
+        "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+        "mode": "ASSISTED",
+        "creativeCalls": 2,
+        "repairs": 0,
+        "contextTokensEstimated": 4661,
+        "inputTokens": null,
+        "cachedInputTokens": null,
+        "outputTokens": null,
+        "llmApiCostUsd": null,
+        "audioApiCostUsd": 0
+      },
+      "validations": [
+        "visual-handoff"
+      ],
+      "errors": [],
+      "durationMs": 6030,
+      "provenance": "SIMULATED"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "6ed465f5-681d-51d1-a823-23503a81d4aa",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 2,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T07",
+      "key": "production",
+      "state": "FAILED",
+      "attempt": 1,
+      "dependencyHash": "e531b01d517f2cc50468bec1fea5ea1a43346b6b0fb76222b3d79752f246e006",
+      "inputs": [
+        {
+          "id": "84f09f3e-509a-5f62-b996-0b1e4e655d46",
+          "revision": 1,
+          "contract": "narration-timeline",
+          "contractVersion": "1.0.0",
+          "contentHash": "dde0faecdc4fad5d80396e233f5fc5a99d48533493947ad9becdc9909ce0d6de"
+        },
+        {
+          "id": "0bcfd9e8-2d46-5f7a-bbd4-437571640edf",
+          "revision": 1,
+          "contract": "cinematic-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "bc8d90844a6d64227d9504e60842c8a85f08eb3d6a6bdd628dc19fc3712cadd3"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "f6024606-7b01-5a0e-b8db-0092e0e2bfd3",
+          "revision": 1,
+          "contract": "compiled-video-dsl",
+          "contractVersion": "1.0.0",
+          "contentHash": "2743cbffe51a2b9680ddd26fd276feaad56c8f2b0006f6dd6369f75bdaa632c2"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 0,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [],
+      "errors": [
+        "VISUAL_GAP_OR_OVERLAP",
+        "VISUAL_DURATION"
+      ],
+      "durationMs": 0,
+      "provenance": "DETERMINISTIC"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "6ed465f5-681d-51d1-a823-23503a81d4aa",
+      "revision": 2,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 4,
+      "executionVersion": 2,
+      "targetPlanVersion": 1,
+      "stage": "T07",
+      "key": "production",
+      "state": "VALIDATED",
+      "attempt": 1,
+      "dependencyHash": "ea8b51910385c07dfb9ba382dcabff3df50adde06e6d6ac9d87d4dadf8103c91",
+      "inputs": [
+        {
+          "id": "84f09f3e-509a-5f62-b996-0b1e4e655d46",
+          "revision": 1,
+          "contract": "narration-timeline",
+          "contractVersion": "1.0.0",
+          "contentHash": "dde0faecdc4fad5d80396e233f5fc5a99d48533493947ad9becdc9909ce0d6de"
+        },
+        {
+          "id": "0bcfd9e8-2d46-5f7a-bbd4-437571640edf",
+          "revision": 1,
+          "contract": "cinematic-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "bc8d90844a6d64227d9504e60842c8a85f08eb3d6a6bdd628dc19fc3712cadd3"
+        },
+        {
+          "id": "b8dea264-624d-571a-82d6-40d20d63d127",
+          "revision": 2,
+          "contract": "creative-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "4aad4051a5a1f82853cf3c898b539f66c5d156c88e4fbaa54dbfd5bfe19668e2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "f6024606-7b01-5a0e-b8db-0092e0e2bfd3",
+          "revision": 2,
+          "contract": "compiled-video-dsl",
+          "contractVersion": "1.0.0",
+          "contentHash": "a7ee15f890d2495d74d77cd31e1c1bd2feeea6d08fd94ddd322bef14a1c2048e"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 0,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [
+        "declarative-scenes"
+      ],
+      "errors": [],
+      "durationMs": 1962,
+      "provenance": "DETERMINISTIC"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "05d38d90-fb93-528c-8b83-321e8dc3e637",
+      "revision": 1,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 2,
+      "executionVersion": 1,
+      "targetPlanVersion": 1,
+      "stage": "T08",
+      "key": "production",
+      "state": "FAILED",
+      "attempt": 1,
+      "dependencyHash": "ca6c2562a15498545d0cd551a803166d4700af5d7401362f5f434c960a3d428c",
+      "inputs": [
+        {
+          "id": "0a83d11d-354b-5c36-beea-4ea56fcb83e0",
+          "revision": 1,
+          "contract": "normalized-production-brief",
+          "contractVersion": "1.0.0",
+          "contentHash": "573d34900f343c32279908e06ec3ba266db65dd3fc71fe4e2c84ff4768448444"
+        },
+        {
+          "id": "4e1e146a-aedd-5c3d-9097-4815e6ce72d0",
+          "revision": 1,
+          "contract": "narrative-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "ce5f3ad6c9c4817bc39b3515bbf58266d90c046c76a8077edb1906408adca0ad"
+        },
+        {
+          "id": "21733b62-79a3-5757-b6aa-fc60fba33a19",
+          "revision": 1,
+          "contract": "narration-preparation",
+          "contractVersion": "1.0.0",
+          "contentHash": "0ada1dd4bbce3dbcb1fbf16edbc5b0938f685c83f3a46d6011f12002632d720d"
+        },
+        {
+          "id": "84f09f3e-509a-5f62-b996-0b1e4e655d46",
+          "revision": 1,
+          "contract": "narration-timeline",
+          "contractVersion": "1.0.0",
+          "contentHash": "dde0faecdc4fad5d80396e233f5fc5a99d48533493947ad9becdc9909ce0d6de"
+        },
+        {
+          "id": "f1cb5be4-34fd-5a64-9483-59782492d0d2",
+          "revision": 1,
+          "contract": "direction-reference",
+          "contractVersion": "1.0.0",
+          "contentHash": "55bd590181ee0c90f06fc5183da0514cf3596bf7b415abd121f38b5d5204e9a3"
+        },
+        {
+          "id": "c9ce1404-af7b-599a-9d2d-a8e4947cf284",
+          "revision": 1,
+          "contract": "resource-manifests",
+          "contractVersion": "1.0.0",
+          "contentHash": "01e37b2ee90c25d33cb6233f4b33bd5a22526c8c012c1d8dac5d7f3ef04333d7"
+        },
+        {
+          "id": "0bcfd9e8-2d46-5f7a-bbd4-437571640edf",
+          "revision": 1,
+          "contract": "cinematic-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "bc8d90844a6d64227d9504e60842c8a85f08eb3d6a6bdd628dc19fc3712cadd3"
+        },
+        {
+          "id": "f6024606-7b01-5a0e-b8db-0092e0e2bfd3",
+          "revision": 1,
+          "contract": "compiled-video-dsl",
+          "contractVersion": "1.0.0",
+          "contentHash": "2743cbffe51a2b9680ddd26fd276feaad56c8f2b0006f6dd6369f75bdaa632c2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "f2625fe6-d2c3-537d-bf71-4e2e833f7c6f",
+          "revision": 1,
+          "contract": "creative-assembly",
+          "contractVersion": "1.0.0",
+          "contentHash": "60256b35054330e200149e75b260f2de689ad36ffaa85823527c073a47c2c2c5"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 0,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [],
+      "errors": [
+        "BLOCKED_REVIEW"
+      ],
+      "durationMs": 46,
+      "provenance": "DETERMINISTIC"
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "05d38d90-fb93-528c-8b83-321e8dc3e637",
+      "revision": 2,
+      "productionId": "ed01bd85-de65-4deb-a05f-96aae2cfeea8",
+      "productionVersion": 4,
+      "executionVersion": 2,
+      "targetPlanVersion": 1,
+      "stage": "T08",
+      "key": "production",
+      "state": "VALIDATED",
+      "attempt": 1,
+      "dependencyHash": "f1796d1b05ae4f5f07a306475a8a55a9f460b02e447289dcf5c4efc9147d77ed",
+      "inputs": [
+        {
+          "id": "0a83d11d-354b-5c36-beea-4ea56fcb83e0",
+          "revision": 1,
+          "contract": "normalized-production-brief",
+          "contractVersion": "1.0.0",
+          "contentHash": "573d34900f343c32279908e06ec3ba266db65dd3fc71fe4e2c84ff4768448444"
+        },
+        {
+          "id": "4e1e146a-aedd-5c3d-9097-4815e6ce72d0",
+          "revision": 1,
+          "contract": "narrative-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "ce5f3ad6c9c4817bc39b3515bbf58266d90c046c76a8077edb1906408adca0ad"
+        },
+        {
+          "id": "21733b62-79a3-5757-b6aa-fc60fba33a19",
+          "revision": 1,
+          "contract": "narration-preparation",
+          "contractVersion": "1.0.0",
+          "contentHash": "0ada1dd4bbce3dbcb1fbf16edbc5b0938f685c83f3a46d6011f12002632d720d"
+        },
+        {
+          "id": "84f09f3e-509a-5f62-b996-0b1e4e655d46",
+          "revision": 1,
+          "contract": "narration-timeline",
+          "contractVersion": "1.0.0",
+          "contentHash": "dde0faecdc4fad5d80396e233f5fc5a99d48533493947ad9becdc9909ce0d6de"
+        },
+        {
+          "id": "f1cb5be4-34fd-5a64-9483-59782492d0d2",
+          "revision": 1,
+          "contract": "direction-reference",
+          "contractVersion": "1.0.0",
+          "contentHash": "55bd590181ee0c90f06fc5183da0514cf3596bf7b415abd121f38b5d5204e9a3"
+        },
+        {
+          "id": "c9ce1404-af7b-599a-9d2d-a8e4947cf284",
+          "revision": 1,
+          "contract": "resource-manifests",
+          "contractVersion": "1.0.0",
+          "contentHash": "01e37b2ee90c25d33cb6233f4b33bd5a22526c8c012c1d8dac5d7f3ef04333d7"
+        },
+        {
+          "id": "0bcfd9e8-2d46-5f7a-bbd4-437571640edf",
+          "revision": 1,
+          "contract": "cinematic-plan",
+          "contractVersion": "1.0.0",
+          "contentHash": "bc8d90844a6d64227d9504e60842c8a85f08eb3d6a6bdd628dc19fc3712cadd3"
+        },
+        {
+          "id": "f6024606-7b01-5a0e-b8db-0092e0e2bfd3",
+          "revision": 2,
+          "contract": "compiled-video-dsl",
+          "contractVersion": "1.0.0",
+          "contentHash": "a7ee15f890d2495d74d77cd31e1c1bd2feeea6d08fd94ddd322bef14a1c2048e"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "f2625fe6-d2c3-537d-bf71-4e2e833f7c6f",
+          "revision": 2,
+          "contract": "creative-assembly",
+          "contractVersion": "1.0.0",
+          "contentHash": "aa860987dc126773bed872a430cce8ada3d46941a62f6ed7af2cebb3e58fc887"
+        }
+      ],
+      "provider": "LOCAL",
+      "skills": [],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 0,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "validations": [
+        "assembled-plan"
+      ],
+      "errors": [],
+      "durationMs": 79,
+      "provenance": "DETERMINISTIC"
+    }
+  ],
+  "reservedProviderCalls": 0
+}

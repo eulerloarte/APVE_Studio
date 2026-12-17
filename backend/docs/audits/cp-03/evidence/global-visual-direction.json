@@ -1,0 +1,366 @@
+{
+  "id": "direction-demo",
+  "style": "Documental tecnológico",
+  "rhythm": "Demostración gradual con cortes por acción",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "safeInset": 0.12
+  },
+  "constraints": [
+    "Identificar los valores como datos sintéticos."
+  ],
+  "beats": [
+    {
+      "beatId": "beat-1-1",
+      "visualEvent": "Compartir un prototipo en la oficina",
+      "claimIds": []
+    },
+    {
+      "beatId": "beat-2-1",
+      "visualEvent": "Explicar una comprobación del terminal",
+      "claimIds": []
+    },
+    {
+      "beatId": "beat-3-1",
+      "visualEvent": "Mostrar las dependencias del flujo",
+      "claimIds": []
+    },
+    {
+      "beatId": "beat-4-1",
+      "visualEvent": "Comparar la adopción ficticia por periodo",
+      "claimIds": [
+        "claim-adoption"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "founder",
+      "kind": "character",
+      "label": "Ada"
+    },
+    {
+      "id": "guest",
+      "kind": "character",
+      "label": "Noé"
+    }
+  ],
+  "scenes": [
+    {
+      "sceneId": "exchange",
+      "directionId": "direction-demo",
+      "beatIds": [
+        "beat-1-1"
+      ],
+      "requirementIds": [
+        "requirement-1"
+      ],
+      "typologies": [
+        "hibrido"
+      ],
+      "continuity": "continuity-exchange",
+      "nextSceneId": "code",
+      "constraints": [
+        "Identificar los valores como datos sintéticos."
+      ],
+      "shots": [
+        {
+          "id": "exchange-1",
+          "beatIds": [
+            "beat-1-1"
+          ],
+          "weight": 1,
+          "framing": "Plano de foco y contexto",
+          "lighting": "day",
+          "slots": [
+            {
+              "id": "office",
+              "capabilities": [
+                "world",
+                "office"
+              ],
+              "actions": [],
+              "purpose": "Representar office"
+            },
+            {
+              "id": "ada",
+              "entityId": "founder",
+              "capabilities": [
+                "character",
+                "vector"
+              ],
+              "actions": [
+                "Point"
+              ],
+              "purpose": "Representar ada"
+            },
+            {
+              "id": "noe",
+              "entityId": "guest",
+              "capabilities": [
+                "character",
+                "vector"
+              ],
+              "actions": [],
+              "purpose": "Representar noe"
+            }
+          ]
+        },
+        {
+          "id": "exchange-2",
+          "beatIds": [
+            "beat-1-1"
+          ],
+          "weight": 1,
+          "framing": "Plano de reacción",
+          "lighting": "day",
+          "slots": [
+            {
+              "id": "office",
+              "capabilities": [
+                "world",
+                "office"
+              ],
+              "actions": [],
+              "purpose": "Representar office"
+            },
+            {
+              "id": "ada",
+              "entityId": "founder",
+              "capabilities": [
+                "character",
+                "vector"
+              ],
+              "actions": [
+                "Point"
+              ],
+              "purpose": "Representar ada"
+            },
+            {
+              "id": "noe",
+              "entityId": "guest",
+              "capabilities": [
+                "character",
+                "vector"
+              ],
+              "actions": [],
+              "purpose": "Representar noe"
+            }
+          ]
+        },
+        {
+          "id": "exchange-3",
+          "beatIds": [
+            "beat-1-1"
+          ],
+          "weight": 1,
+          "framing": "Plano de foco y contexto",
+          "lighting": "day",
+          "slots": [
+            {
+              "id": "office",
+              "capabilities": [
+                "world",
+                "office"
+              ],
+              "actions": [],
+              "purpose": "Representar office"
+            },
+            {
+              "id": "ada",
+              "entityId": "founder",
+              "capabilities": [
+                "character",
+                "vector"
+              ],
+              "actions": [
+                "Point"
+              ],
+              "purpose": "Representar ada"
+            },
+            {
+              "id": "noe",
+              "entityId": "guest",
+              "capabilities": [
+                "character",
+                "vector"
+              ],
+              "actions": [],
+              "purpose": "Representar noe"
+            }
+          ]
+        },
+        {
+          "id": "exchange-4",
+          "beatIds": [
+            "beat-1-1"
+          ],
+          "weight": 1,
+          "framing": "Plano de reacción",
+          "lighting": "day",
+          "slots": [
+            {
+              "id": "office",
+              "capabilities": [
+                "world",
+                "office"
+              ],
+              "actions": [],
+              "purpose": "Representar office"
+            },
+            {
+              "id": "ada",
+              "entityId": "founder",
+              "capabilities": [
+                "character",
+                "vector"
+              ],
+              "actions": [
+                "Point"
+              ],
+              "purpose": "Representar ada"
+            },
+            {
+              "id": "noe",
+              "entityId": "guest",
+              "capabilities": [
+                "character",
+                "vector"
+              ],
+              "actions": [],
+              "purpose": "Representar noe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "code",
+      "directionId": "direction-demo",
+      "beatIds": [
+        "beat-2-1"
+      ],
+      "requirementIds": [
+        "requirement-2"
+      ],
+      "typologies": [
+        "programacion"
+      ],
+      "continuity": "continuity-code",
+      "previousSceneId": "exchange",
+      "nextSceneId": "diagram",
+      "constraints": [
+        "Identificar los valores como datos sintéticos."
+      ],
+      "shots": [
+        {
+          "id": "code-1",
+          "beatIds": [
+            "beat-2-1"
+          ],
+          "weight": 1,
+          "framing": "Plano de foco y contexto",
+          "slots": [
+            {
+              "id": "heading",
+              "capabilities": [
+                "title"
+              ],
+              "actions": [],
+              "purpose": "Representar heading",
+              "textRationale": "Identifica el hito y deja visible la demostración"
+            },
+            {
+              "id": "terminal",
+              "capabilities": [
+                "terminal"
+              ],
+              "actions": [],
+              "purpose": "Representar terminal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "diagram",
+      "directionId": "direction-demo",
+      "beatIds": [
+        "beat-3-1"
+      ],
+      "requirementIds": [
+        "requirement-3"
+      ],
+      "typologies": [
+        "inteligencia-artificial"
+      ],
+      "continuity": "continuity-diagram",
+      "previousSceneId": "code",
+      "nextSceneId": "results",
+      "constraints": [
+        "Identificar los valores como datos sintéticos."
+      ],
+      "shots": [
+        {
+          "id": "diagram-1",
+          "beatIds": [
+            "beat-3-1"
+          ],
+          "weight": 1,
+          "framing": "Plano de foco y contexto",
+          "slots": [
+            {
+              "id": "flow",
+              "capabilities": [
+                "flow-diagram"
+              ],
+              "actions": [],
+              "purpose": "Representar flow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sceneId": "results",
+      "directionId": "direction-demo",
+      "beatIds": [
+        "beat-4-1"
+      ],
+      "requirementIds": [
+        "requirement-4"
+      ],
+      "typologies": [
+        "finanzas"
+      ],
+      "continuity": "continuity-results",
+      "previousSceneId": "diagram",
+      "constraints": [
+        "Identificar los valores como datos sintéticos."
+      ],
+      "shots": [
+        {
+          "id": "results-1",
+          "beatIds": [
+            "beat-4-1"
+          ],
+          "weight": 1,
+          "framing": "Plano de foco y contexto",
+          "slots": [
+            {
+              "id": "adoption",
+              "capabilities": [
+                "chart",
+                "bar-chart"
+              ],
+              "actions": [],
+              "purpose": "Representar adoption"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

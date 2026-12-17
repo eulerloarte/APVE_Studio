@@ -1,0 +1,227 @@
+x-worker-common: &worker-common
+  depends_on:
+    api:
+      condition: service_healthy
+    rabbitmq:
+      condition: service_healthy
+  init: true
+  restart: unless-stopped
+  stop_grace_period: 60s
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs:
+    - /run/apve:rw,noexec,nosuid,nodev,size=1m,uid=10001,gid=10001,mode=0755
+
+x-worker-env: &worker-env
+  RABBITMQ_URL: ${APVE_CONTAINER_RABBITMQ_URL:?set APVE_CONTAINER_RABBITMQ_URL}
+  APVE_API_URL: http://api:8000
+  APVE_INTERNAL_TOKEN: ${APVE_INTERNAL_TOKEN:?set APVE_INTERNAL_TOKEN}
+  APVE_STORAGE_DIR: /var/lib/apve/media
+  APVE_WORKER_HEARTBEAT: /run/apve/heartbeat
+
+x-worker-media: &worker-media
+  type: bind
+  source: ./var/media
+  target: /var/lib/apve/media
+  bind:
+    create_host_path: false
+
+x-worker-node-health: &worker-node-health
+  test: ["CMD", "node", "-e", "const age=Date.now()-require('node:fs').statSync(process.env.APVE_WORKER_HEARTBEAT).mtimeMs;process.exit(age<50000?0:1)"]
+  interval: 15s
+  timeout: 4s
+  retries: 3
+  start_period: 35s
+
+x-worker-python-health: &worker-python-health
+  test: ["CMD", "python", "-c", "import os,time; raise SystemExit(time.time()-os.stat(os.environ['APVE_WORKER_HEARTBEAT']).st_mtime>=50)"]
+  interval: 15s
+  timeout: 4s
+  retries: 3
+  start_period: 35s
+
+services:
+  rabbitmq:
+    networks:
+      - default
+      - media-workers
+
+  api:
+    image: &backend-image apve-backend:local
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: backend/infrastructure/docker/api.Dockerfile
+    environment:
+      DATABASE_URL: ${APVE_CONTAINER_DATABASE_URL:?set APVE_CONTAINER_DATABASE_URL}
+      RABBITMQ_URL: ${APVE_CONTAINER_RABBITMQ_URL:?set APVE_CONTAINER_RABBITMQ_URL}
+      APVE_RABBITMQ_MANAGEMENT_URL: http://rabbitmq:15672
+      APVE_STORAGE_DIR: /var/lib/apve/media
+      APVE_AUDIO_MODELS_DIR: /var/lib/apve/models
+      APVE_NARRATIVE_PROVIDER: ${APVE_NARRATIVE_PROVIDER:-CODEX_SDK}
+      APVE_CODEX_MODEL: ${APVE_CODEX_MODEL:-}
+      APVE_CODEX_REASONING_EFFORT: ${APVE_CODEX_REASONING_EFFORT:-}
+      APVE_CODEX_TIMEOUT_SECONDS: ${APVE_CODEX_TIMEOUT_SECONDS:-120}
+      APVE_CODEX_CONCURRENCY: ${APVE_CODEX_CONCURRENCY:-1}
+      APVE_CHATGPT_CREDENTIAL_DIR: /var/lib/apve/chatgpt
+      APVE_CHATGPT_CALLBACK_ORIGIN: http://127.0.0.1:${APVE_API_PORT:-8000}
+      APVE_INTERNAL_TOKEN: ${APVE_INTERNAL_TOKEN:?set APVE_INTERNAL_TOKEN}
+    user: "${APVE_API_RUNTIME_UID:-10001}:${APVE_API_RUNTIME_GID:-10001}"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${APVE_API_PORT:-8000}:8000"
+    volumes:
+      - chatgpt-credentials:/var/lib/apve/chatgpt
+      - type: bind
+        source: ./var/media
+        target: /var/lib/apve/media
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${APVE_AUDIO_MODELS_DIR:-./var/models}
+        target: /var/lib/apve/models
+        read_only: true
+    networks:
+      - default
+      - postgres-central
+      - media-workers
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3).close()"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 15s
+    init: true
+
+  studio:
+    image: apve-studio:local
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: frontend/infrastructure/docker/studio.Dockerfile
+      args:
+        NEXT_PUBLIC_APVE_API_URL: ${NEXT_PUBLIC_APVE_API_URL:-http://127.0.0.1:${APVE_API_PORT:-8000}}
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3001:3001"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/',{signal:AbortSignal.timeout(4000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 4
+      start_period: 10s
+    init: true
+
+  creative:
+    <<: *worker-common
+    image: apve-creative:local
+    security_opt:
+      - no-new-privileges:true
+      - seccomp:backend/infrastructure/docker/creative-seccomp.json
+    build:
+      context: .
+      dockerfile: backend/infrastructure/docker/workers.Dockerfile
+      target: creative
+    environment:
+      <<: *worker-env
+      APVE_CODEX_HOME: /var/lib/apve/codex
+      APVE_CODEX_CONCURRENCY: "${APVE_CODEX_CONCURRENCY:-1}"
+    volumes:
+      - *worker-media
+      - type: bind
+        source: ${APVE_CODEX_CONTAINER_HOME:-${USERPROFILE:-${HOME}}/.codex-apve-container}
+        target: /var/lib/apve/codex
+        bind:
+          create_host_path: false
+    healthcheck: *worker-node-health
+    cpus: 1.5
+    mem_limit: 1g
+
+  audio:
+    <<: *worker-common
+    image: apve-audio:local
+    build:
+      context: .
+      dockerfile: backend/infrastructure/docker/media-workers.Dockerfile
+      target: audio
+    environment:
+      <<: *worker-env
+      APVE_INTERNAL_API_URL: http://api:8000
+    volumes:
+      - *worker-media
+      - type: bind
+        source: ${APVE_AUDIO_MODELS_DIR:-./var/models}
+        target: /var/lib/apve/model-source
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [media-workers]
+    healthcheck: *worker-python-health
+    cpus: 3
+    mem_limit: 4g
+
+  rendering:
+    <<: *worker-common
+    image: apve-rendering:local
+    build:
+      context: .
+      dockerfile: backend/infrastructure/docker/workers.Dockerfile
+      target: rendering
+    environment:
+      <<: *worker-env
+      APVE_RENDER_CONCURRENCY: "${APVE_RENDER_CONCURRENCY:-2}"
+    volumes:
+      - *worker-media
+    networks: [media-workers]
+    healthcheck: *worker-node-health
+    cpus: 4
+    mem_limit: 5g
+    shm_size: 512m
+
+  quality:
+    <<: *worker-common
+    image: apve-quality:local
+    build:
+      context: .
+      dockerfile: backend/infrastructure/docker/media-workers.Dockerfile
+      target: quality
+    environment:
+      <<: *worker-env
+    volumes:
+      - *worker-media
+    networks: [media-workers]
+    healthcheck: *worker-python-health
+    cpus: 1
+    mem_limit: 1g
+
+  migrate:
+    image: *backend-image
+    pull_policy: never
+    profiles: [migrations]
+    restart: "no"
+    environment:
+      MIGRATION_DATABASE_URL: ${APVE_CONTAINER_MIGRATION_DATABASE_URL:-}
+      APVE_POSTGRES_SYSTEM_ID: ${APVE_POSTGRES_SYSTEM_ID:-}
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        : "$${MIGRATION_DATABASE_URL:?set APVE_CONTAINER_MIGRATION_DATABASE_URL to the apve_migrator URL}"
+        : "$${APVE_POSTGRES_SYSTEM_ID:?set APVE_POSTGRES_SYSTEM_ID to the verified server identity}"
+        exec alembic -c /app/backend/alembic.ini upgrade head
+    networks:
+      - postgres-central
+
+volumes:
+  chatgpt-credentials:
+
+networks:
+  media-workers:
+    internal: true
+  postgres-central:
+    name: ${APVE_POSTGRES_NETWORK:?set APVE_POSTGRES_NETWORK to the verified existing Docker network}
+    external: true

@@ -1,0 +1,1244 @@
+[
+  {
+    "contract": "cinematic-plan",
+    "label": "the creative document cannot provide absolute timeline coordinates",
+    "valid": false,
+    "value": {"schemaVersion": "1.0.0", "absoluteFrame": 24, "direction": {}, "assignments": [], "shots": []}
+  },
+  {
+    "contract": "creative-stage-artifact",
+    "label": "duration checkpoint rejects a nonpositive interval",
+    "valid": false,
+    "value": {"stage": "T02", "value": {"scene-1": 0}}
+  },
+  {
+    "contract": "creative-work-unit",
+    "label": "a work unit requires a full dependency fingerprint",
+    "valid": false,
+    "value": {
+      "schemaVersion": "1.0.0", "id": "work-06", "revision": 2, "productionId": "production-1",
+      "productionVersion": 4, "executionVersion": 2, "targetPlanVersion": 1, "stage": "T06",
+      "key": "production", "state": "RUNNING", "attempt": 2, "dependencyHash": "revision-2",
+      "inputs": [], "outputs": [], "provider": "CODEX_SDK", "skills": [],
+      "budget": {"maxCalls": 2, "maxRepairs": 1, "targetTokens": 24000, "maxCandidates": 12, "maxContextTokens": 8000, "maxSeconds": 120, "maxConcurrency": 1, "allowAssetExtension": false},
+      "validations": [], "errors": [], "provenance": "SIMULATED"
+    }
+  },
+  {
+    "contract": "codex-model-selection",
+    "label": "delegation is outside the creative worker profile",
+    "valid": false,
+    "value": {"model": "gpt-6.2-sol", "reasoningEffort": "ultra"}
+  },
+  {
+    "contract": "chatgpt-narrative-settings",
+    "label": "effort outside standard Responses",
+    "valid": false,
+    "value": {"model": "example-narrative-model", "reasoningEffort": "ultra"}
+  },
+  {
+    "contract": "creative-narrative",
+    "label": "narrative provider cannot publish audiovisual components",
+    "valid": false,
+    "value": {
+      "schemaVersion": "1.0.0",
+      "narrative": "Apertura",
+      "units": [
+        {
+          "id": "inicio",
+          "narrativePurpose": "Apertura",
+          "estimatedDurationSeconds": 6,
+          "intent": {},
+          "datasetIds": [],
+          "layers": []
+        }
+      ]
+    }
+  },
+  {
+    "contract": "creative-provider-settings",
+    "label": "effective settings cannot contain credentials",
+    "valid": false,
+    "value": {
+      "schemaVersion": "1.0.0",
+      "narrativeProvider": "CHATGPT",
+      "audiovisualProvider": "CODEX_SDK",
+      "timeoutSeconds": 120,
+      "concurrency": 1,
+      "accessToken": "credential-placeholder"
+    }
+  },
+  {
+    "contract": "narrative-layout",
+    "label": "unsupported normalization",
+    "valid": false,
+    "value": {
+      "schemaVersion": "1.0.0",
+      "normalization": "fold-case",
+      "sources": [],
+      "segments": [],
+      "storyBeats": [],
+      "sceneRequirements": [],
+      "dataFacts": []
+    }
+  },
+  {
+    "contract": "alignment-segment",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "id": "s1",
+      "text": "Ahora, ahora usamos TTS: 30%.",
+      "startUs": 250000,
+      "endUs": 2400000,
+      "wordIds": [
+        "w1",
+        "w2",
+        "w3",
+        "w4",
+        "w5"
+      ]
+    }
+  },
+  {
+    "contract": "asset-request",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "id": "request-1",
+      "productionId": "production-1",
+      "sceneId": "s1",
+      "narrativeNeed": "Mapa industrial",
+      "justification": "Sin alternativa aprobada",
+      "alternatives": [
+        "Mapa continuo"
+      ],
+      "propsSchema": {
+        "type": "object"
+      },
+      "capabilities": [
+        "map"
+      ],
+      "actions": [
+        "zoom"
+      ],
+      "technicalConstraints": [
+        "layout vertical"
+      ],
+      "budget": {
+        "maxCalls": 3,
+        "maxRepairs": 1,
+        "targetTokens": 4000,
+        "maxCandidates": 8,
+        "maxContextTokens": 16000,
+        "maxSeconds": 180,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "acceptanceCriteria": [
+        "Comparar con proceso registrado"
+      ],
+      "status": "REQUESTED"
+    }
+  },
+  {
+    "contract": "audio-manifest",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "id": "audio-manifest-1",
+      "source": {
+        "id": "source-wav",
+        "uri": "artifacts/source-wav",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "voice": {
+        "id": "voice-wav",
+        "uri": "artifacts/voice-wav",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "durationUs": 2600000,
+      "sampleRate": 16000,
+      "channels": 1,
+      "language": "es-PE",
+      "method": "forced",
+      "originalScript": "Ahora, ahora usamos TTS: 30%.",
+      "normalizedScript": "Ahora, ahora usamos tea tea es, treinta por ciento.",
+      "alignment": {
+        "id": "alignment-1",
+        "uri": "artifacts/alignment-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "captions": {
+        "id": "captions-1",
+        "uri": "artifacts/captions-1",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "diagnostics": [],
+      "timeMap": [
+        {
+          "sourceStartUs": 0,
+          "sourceEndUs": 2600000,
+          "voiceStartUs": 0,
+          "voiceEndUs": 2600000
+        }
+      ]
+    }
+  },
+  {
+    "contract": "caption-track",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "id": "captions-1",
+      "language": "es-PE",
+      "alignmentId": "alignment-1",
+      "cues": [
+        {
+          "id": "cue-1",
+          "wordIds": [
+            "w1",
+            "w2",
+            "w3",
+            "w4",
+            "w5"
+          ],
+          "text": "Ahora, ahora usamos TTS: 30%.",
+          "startUs": 250000,
+          "endUs": 2400000
+        }
+      ]
+    }
+  },
+  {
+    "contract": "compiled-video-dsl",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 1800,
+      "registrySnapshot": {
+        "schemaVersion": "1.0.0",
+        "id": "snapshot-01",
+        "createdAt": "2026-01-01T12:00:00Z",
+        "resources": [
+          {
+            "resourceId": "typography.animated-title",
+            "version": "1.0.0",
+            "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      },
+      "seed": 42,
+      "renderManifest": {
+        "schemaVersion": "1.0.0",
+        "id": "render-1",
+        "compilerVersion": "1.0.0",
+        "createdAt": "2026-01-01T12:00:00Z",
+        "registrySnapshotId": "snapshot-01",
+        "sourceHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "codec": "h264",
+        "audioCodec": "aac"
+      },
+      "tracks": [
+        {
+          "id": "visual",
+          "kind": "visual",
+          "clips": [
+            {
+              "id": "title",
+              "startFrame": 0,
+              "durationInFrames": 1800,
+              "component": {
+                "componentId": "typography.animated-title",
+                "version": "1.0.0"
+              },
+              "props": {
+                "text": "Automatización"
+              },
+              "events": [
+                {
+                  "frame": 46,
+                  "target": "title",
+                  "event": "appear",
+                  "anchorId": "anchor-01",
+                  "source": "word"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "captions",
+          "kind": "captions",
+          "clips": [
+            {
+              "id": "subtitles",
+              "startFrame": 0,
+              "durationInFrames": 78,
+              "captions": {
+                "schemaVersion": "1.0.0",
+                "id": "captions-1",
+                "language": "es-PE",
+                "alignmentId": "alignment-1",
+                "cues": [
+                  {
+                    "id": "cue-1",
+                    "wordIds": [
+                      "w1",
+                      "w2",
+                      "w3",
+                      "w4",
+                      "w5"
+                    ],
+                    "text": "Ahora, ahora usamos TTS: 30%.",
+                    "startUs": 250000,
+                    "endUs": 2400000
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "contract": "creative-plan",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "title": "Automatización",
+      "narrative": "Cómo la automatización transforma la industria.",
+      "scenes": [
+        {
+          "id": "s1",
+          "narrativePurpose": "hook",
+          "strategy": "composition",
+          "targetDurationSeconds": 60,
+          "narration": "Ahora, ahora usamos TTS: 30%.",
+          "layers": [
+            {
+              "componentId": "typography.animated-title",
+              "version": "1.0.0",
+              "id": "title",
+              "props": {
+                "text": "Automatización"
+              }
+            }
+          ],
+          "anchors": [
+            {
+              "schemaVersion": "1.0.0",
+              "id": "anchor-01",
+              "segmentId": "s1",
+              "startWordId": "w5",
+              "edge": "start",
+              "offsetUs": -20000,
+              "target": "title",
+              "event": "appear"
+            }
+          ]
+        }
+      ],
+      "datasets": [
+        {
+          "schemaVersion": "1.0.0",
+          "id": "d1",
+          "title": "Demanda",
+          "columns": [
+            {
+              "key": "value",
+              "label": "Demanda",
+              "kind": "number",
+              "unit": "%"
+            }
+          ],
+          "rows": [
+            {
+              "value": 30
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "contract": "dataset",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "id": "d1",
+      "title": "Demanda",
+      "columns": [
+        {
+          "key": "value",
+          "label": "Demanda",
+          "kind": "number",
+          "unit": "%"
+        }
+      ],
+      "rows": [
+        {
+          "value": 30
+        }
+      ]
+    }
+  },
+  {
+    "contract": "job-result",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "jobId": "job-1",
+      "productionId": "production-1",
+      "planVersion": 1,
+      "executionVersion": 1,
+      "status": "SUCCEEDED",
+      "artifacts": [
+        {
+          "id": "final-video",
+          "uri": "artifacts/final-video",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "fencingToken": 2
+    }
+  },
+  {
+    "contract": "message-envelope",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "message_id": "message-1",
+      "message_type": "production.job",
+      "schema_version": "99.0.0",
+      "correlation_id": "correlation-1",
+      "causation_id": null,
+      "production_id": "production-1",
+      "job_id": "job-1",
+      "plan_version": 1,
+      "execution_version": 1,
+      "idempotency_key": "production-1:job-1",
+      "attempt": 1,
+      "created_at": "2026-01-01T12:00:00Z",
+      "payload": {
+        "schemaVersion": "1.0.0",
+        "id": "job-1",
+        "productionId": "production-1",
+        "type": "render.final",
+        "planVersion": 1,
+        "executionVersion": 1,
+        "productionVersion": 2,
+        "snapshotId": "snapshot-01",
+        "inputs": [
+          {
+            "id": "compiled",
+            "uri": "artifacts/compiled",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "contract": "production-brief",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "topic": "Automatización",
+      "objective": "Educar sobre datos industriales",
+      "audience": "Operadores",
+      "language": "es-PE",
+      "targetDurationSeconds": 60,
+      "mode": "MANUAL",
+      "datasets": [
+        {
+          "schemaVersion": "1.0.0",
+          "id": "d1",
+          "title": "Demanda",
+          "columns": [
+            {
+              "key": "value",
+              "label": "Demanda",
+              "kind": "number",
+              "unit": "%"
+            }
+          ],
+          "rows": [
+            {
+              "value": 30
+            }
+          ]
+        }
+      ],
+      "audioMode": "none"
+    }
+  },
+  {
+    "contract": "production-event",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "id": "event-1",
+      "productionId": "production-1",
+      "type": "production.completed",
+      "sequence": 1,
+      "createdAt": "2026-01-01T12:00:00Z",
+      "executionVersion": 1,
+      "workflowType": "GENERATOR",
+      "workflowVersion": "1.0.0",
+      "payload": {
+        "jobId": "job-1"
+      }
+    }
+  },
+  {
+    "contract": "production-job",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "id": "job-1",
+      "productionId": "production-1",
+      "type": "render.final",
+      "planVersion": 1,
+      "executionVersion": 1,
+      "productionVersion": 2,
+      "snapshotId": "snapshot-01",
+      "inputs": [
+        {
+          "id": "compiled",
+          "uri": "artifacts/compiled",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    }
+  },
+  {
+    "contract": "quality-report",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "id": "report-1",
+      "status": "failed",
+      "findings": [
+        {
+          "code": "CLIPPED_LABEL",
+          "message": "Texto fuera del marco",
+          "severity": "critical",
+          "sceneId": "s1",
+          "frame": 1,
+          "repairable": true
+        }
+      ]
+    }
+  },
+  {
+    "contract": "registry-snapshot",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "id": "snapshot-01",
+      "createdAt": "2026-01-01T12:00:00Z",
+      "resources": [
+        {
+          "resourceId": "typography.animated-title",
+          "version": "1.0.0",
+          "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    }
+  },
+  {
+    "contract": "render-manifest",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "id": "render-1",
+      "compilerVersion": "1.0.0",
+      "createdAt": "2026-01-01T12:00:00Z",
+      "registrySnapshotId": "snapshot-01",
+      "sourceHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "codec": "h264",
+      "audioCodec": "aac"
+    }
+  },
+  {
+    "contract": "resource-manifest",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "id": "typography.animated-title",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Título animado",
+      "tags": [
+        "titulo"
+      ],
+      "capabilities": [
+        "heading"
+      ],
+      "supportedActions": [
+        "appear"
+      ],
+      "supportedThemes": [
+        "dark"
+      ],
+      "propsSchema": {
+        "type": "object"
+      },
+      "dependencies": [],
+      "licenseRef": "MIT",
+      "sourceAttribution": {
+        "name": "APVE"
+      },
+      "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    }
+  },
+  {
+    "contract": "scene-requirement",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "id": "s1",
+      "narrativePurpose": "hook",
+      "concepts": [
+        "título"
+      ],
+      "targetDurationSeconds": 60,
+      "requiredActions": [
+        "appear"
+      ]
+    }
+  },
+  {
+    "contract": "semantic-anchor",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "id": "anchor-01",
+      "segmentId": "s1",
+      "startWordId": "w5",
+      "edge": "start",
+      "offsetUs": -20000,
+      "target": "title",
+      "event": "appear"
+    }
+  },
+  {
+    "contract": "usage-report",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "productionId": "production-1",
+      "mode": "MANUAL",
+      "creativeCalls": 0,
+      "repairs": 0,
+      "contextTokensEstimated": 0,
+      "inputTokens": null,
+      "cachedInputTokens": null,
+      "outputTokens": null,
+      "llmApiCostUsd": 0,
+      "audioApiCostUsd": 0
+    }
+  },
+  {
+    "contract": "voice-profile",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "id": "voice-1",
+      "label": "Voz de prueba",
+      "language": "es",
+      "provider": "piper",
+      "model": {
+        "id": "fixture-voice",
+        "version": "v1",
+        "license": "test-license"
+      },
+      "licenseRef": "test-license",
+      "speed": 1
+    }
+  },
+  {
+    "contract": "word-alignment",
+    "label": "unknown wire version",
+    "valid": false,
+    "value": {
+      "schemaVersion": "99.0.0",
+      "id": "alignment-1",
+      "language": "es-PE",
+      "audioHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "durationUs": 2600000,
+      "segments": [
+        {
+          "schemaVersion": "1.0.0",
+          "id": "s1",
+          "text": "Ahora, ahora usamos TTS: 30%.",
+          "startUs": 250000,
+          "endUs": 2400000,
+          "wordIds": [
+            "w1",
+            "w2",
+            "w3",
+            "w4",
+            "w5"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "wordId": "w1",
+          "original": "Ahora,",
+          "normalized": "ahora",
+          "startUs": 250000,
+          "endUs": 480000,
+          "status": "aligned",
+          "segmentId": "s1",
+          "position": 0,
+          "provenance": "manual-fixture"
+        },
+        {
+          "wordId": "w2",
+          "original": "ahora",
+          "normalized": "ahora",
+          "startUs": 600000,
+          "endUs": 840000,
+          "status": "aligned",
+          "segmentId": "s1",
+          "position": 1,
+          "provenance": "manual-fixture"
+        },
+        {
+          "wordId": "w3",
+          "original": "usamos",
+          "normalized": "usamos",
+          "startUs": 850000,
+          "endUs": 1100000,
+          "status": "aligned",
+          "segmentId": "s1",
+          "position": 2,
+          "provenance": "manual-fixture"
+        },
+        {
+          "wordId": "w4",
+          "original": "TTS:",
+          "normalized": "tea tea es",
+          "startUs": null,
+          "endUs": null,
+          "status": "unaligned",
+          "segmentId": "s1",
+          "position": 3,
+          "provenance": "manual-fixture"
+        },
+        {
+          "wordId": "w5",
+          "original": "30%.",
+          "normalized": "treinta por ciento",
+          "startUs": 1560000,
+          "endUs": 2400000,
+          "status": "aligned",
+          "segmentId": "s1",
+          "position": 4,
+          "provenance": "manual-fixture"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "WORD_UNALIGNED",
+          "message": "No hay un intervalo fiable para la sigla.",
+          "relatedId": "w4"
+        }
+      ]
+    }
+  },
+  {
+    "contract": "message-envelope",
+    "label": "unregistered message",
+    "valid": false,
+    "value": {
+      "message_id": "message-1",
+      "message_type": "production.unknown",
+      "schema_version": "1.0.0",
+      "correlation_id": "correlation-1",
+      "causation_id": null,
+      "production_id": "production-1",
+      "job_id": "job-1",
+      "plan_version": 1,
+      "execution_version": 1,
+      "idempotency_key": "production-1:job-1",
+      "attempt": 1,
+      "created_at": "2026-01-01T12:00:00Z",
+      "payload": {
+        "schemaVersion": "1.0.0",
+        "id": "job-1",
+        "productionId": "production-1",
+        "type": "render.final",
+        "planVersion": 1,
+        "executionVersion": 1,
+        "productionVersion": 2,
+        "snapshotId": "snapshot-01",
+        "inputs": [
+          {
+            "id": "compiled",
+            "uri": "artifacts/compiled",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "contract": "message-envelope",
+    "label": "payload matches a different message type",
+    "valid": false,
+    "value": {
+      "message_id": "message-1",
+      "message_type": "production.job",
+      "schema_version": "1.0.0",
+      "correlation_id": "correlation-1",
+      "causation_id": null,
+      "production_id": "production-1",
+      "job_id": "job-1",
+      "plan_version": 1,
+      "execution_version": 1,
+      "idempotency_key": "production-1:job-1",
+      "attempt": 1,
+      "created_at": "2026-01-01T12:00:00Z",
+      "payload": {
+        "schemaVersion": "1.0.0",
+        "jobId": "job-1",
+        "productionId": "production-1",
+        "planVersion": 1,
+        "executionVersion": 1,
+        "status": "SUCCEEDED",
+        "artifacts": [
+          {
+            "id": "final-video",
+            "uri": "artifacts/final-video",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "fencingToken": 2
+      }
+    }
+  },
+  {
+    "contract": "compiled-video-dsl",
+    "label": "unexpected executable field",
+    "valid": false,
+    "value": {
+      "schemaVersion": "1.0.0",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 1800,
+      "registrySnapshot": {
+        "schemaVersion": "1.0.0",
+        "id": "snapshot-01",
+        "createdAt": "2026-01-01T12:00:00Z",
+        "resources": [
+          {
+            "resourceId": "typography.animated-title",
+            "version": "1.0.0",
+            "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      },
+      "seed": 42,
+      "renderManifest": {
+        "schemaVersion": "1.0.0",
+        "id": "render-1",
+        "compilerVersion": "1.0.0",
+        "createdAt": "2026-01-01T12:00:00Z",
+        "registrySnapshotId": "snapshot-01",
+        "sourceHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "codec": "h264",
+        "audioCodec": "aac"
+      },
+      "tracks": [
+        {
+          "id": "visual",
+          "kind": "visual",
+          "clips": [
+            {
+              "id": "title",
+              "startFrame": 0,
+              "durationInFrames": 1800,
+              "component": {
+                "componentId": "typography.animated-title",
+                "version": "1.0.0"
+              },
+              "props": {
+                "text": "Automatización"
+              },
+              "events": [
+                {
+                  "frame": 46,
+                  "target": "title",
+                  "event": "appear",
+                  "anchorId": "anchor-01",
+                  "source": "word"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "captions",
+          "kind": "captions",
+          "clips": [
+            {
+              "id": "subtitles",
+              "startFrame": 0,
+              "durationInFrames": 78,
+              "captions": {
+                "schemaVersion": "1.0.0",
+                "id": "captions-1",
+                "language": "es-PE",
+                "alignmentId": "alignment-1",
+                "cues": [
+                  {
+                    "id": "cue-1",
+                    "wordIds": [
+                      "w1",
+                      "w2",
+                      "w3",
+                      "w4",
+                      "w5"
+                    ],
+                    "text": "Ahora, ahora usamos TTS: 30%.",
+                    "startUs": 250000,
+                    "endUs": 2400000
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "javascript": "function render() {}"
+    }
+  },
+  {
+    "contract": "compiled-video-dsl",
+    "label": "frame value is a string",
+    "valid": false,
+    "value": {
+      "schemaVersion": "1.0.0",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationInFrames": 1800,
+      "registrySnapshot": {
+        "schemaVersion": "1.0.0",
+        "id": "snapshot-01",
+        "createdAt": "2026-01-01T12:00:00Z",
+        "resources": [
+          {
+            "resourceId": "typography.animated-title",
+            "version": "1.0.0",
+            "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ]
+      },
+      "seed": 42,
+      "renderManifest": {
+        "schemaVersion": "1.0.0",
+        "id": "render-1",
+        "compilerVersion": "1.0.0",
+        "createdAt": "2026-01-01T12:00:00Z",
+        "registrySnapshotId": "snapshot-01",
+        "sourceHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "codec": "h264",
+        "audioCodec": "aac"
+      },
+      "tracks": [
+        {
+          "id": "visual",
+          "kind": "visual",
+          "clips": [
+            {
+              "id": "title",
+              "startFrame": "0",
+              "durationInFrames": 1800,
+              "component": {
+                "componentId": "typography.animated-title",
+                "version": "1.0.0"
+              },
+              "props": {
+                "text": "Automatización"
+              },
+              "events": [
+                {
+                  "frame": 46,
+                  "target": "title",
+                  "event": "appear",
+                  "anchorId": "anchor-01",
+                  "source": "word"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "captions",
+          "kind": "captions",
+          "clips": [
+            {
+              "id": "subtitles",
+              "startFrame": 0,
+              "durationInFrames": 78,
+              "captions": {
+                "schemaVersion": "1.0.0",
+                "id": "captions-1",
+                "language": "es-PE",
+                "alignmentId": "alignment-1",
+                "cues": [
+                  {
+                    "id": "cue-1",
+                    "wordIds": [
+                      "w1",
+                      "w2",
+                      "w3",
+                      "w4",
+                      "w5"
+                    ],
+                    "text": "Ahora, ahora usamos TTS: 30%.",
+                    "startUs": 250000,
+                    "endUs": 2400000
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "contract": "registry-snapshot",
+    "label": "malformed snapshot timestamp",
+    "valid": false,
+    "value": {
+      "schemaVersion": "1.0.0",
+      "id": "snapshot-01",
+      "createdAt": "2026-02-31T12:00:00Z",
+      "resources": [
+        {
+          "resourceId": "typography.animated-title",
+          "version": "1.0.0",
+          "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    }
+  },
+  {
+    "contract": "registry-snapshot",
+    "label": "upper-case digest",
+    "valid": false,
+    "value": {
+      "schemaVersion": "1.0.0",
+      "id": "snapshot-01",
+      "createdAt": "2026-01-01T12:00:00Z",
+      "resources": [
+        {
+          "resourceId": "typography.animated-title",
+          "version": "1.0.0",
+          "contentHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      ]
+    }
+  },
+  {
+    "contract": "word-alignment",
+    "label": "unaligned word claims a timestamp",
+    "valid": false,
+    "value": {
+      "schemaVersion": "1.0.0",
+      "id": "alignment-1",
+      "language": "es-PE",
+      "audioHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "durationUs": 2600000,
+      "segments": [
+        {
+          "schemaVersion": "1.0.0",
+          "id": "s1",
+          "text": "Ahora, ahora usamos TTS: 30%.",
+          "startUs": 250000,
+          "endUs": 2400000,
+          "wordIds": [
+            "w1",
+            "w2",
+            "w3",
+            "w4",
+            "w5"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "wordId": "w1",
+          "original": "Ahora,",
+          "normalized": "ahora",
+          "startUs": 250000,
+          "endUs": 480000,
+          "status": "aligned",
+          "segmentId": "s1",
+          "position": 0,
+          "provenance": "manual-fixture"
+        },
+        {
+          "wordId": "w2",
+          "original": "ahora",
+          "normalized": "ahora",
+          "startUs": 600000,
+          "endUs": 840000,
+          "status": "aligned",
+          "segmentId": "s1",
+          "position": 1,
+          "provenance": "manual-fixture"
+        },
+        {
+          "wordId": "w3",
+          "original": "usamos",
+          "normalized": "usamos",
+          "startUs": 850000,
+          "endUs": 1100000,
+          "status": "aligned",
+          "segmentId": "s1",
+          "position": 2,
+          "provenance": "manual-fixture"
+        },
+        {
+          "wordId": "w4",
+          "original": "TTS:",
+          "normalized": "tea tea es",
+          "startUs": 1400000,
+          "endUs": null,
+          "status": "unaligned",
+          "segmentId": "s1",
+          "position": 3,
+          "provenance": "manual-fixture"
+        },
+        {
+          "wordId": "w5",
+          "original": "30%.",
+          "normalized": "treinta por ciento",
+          "startUs": 1560000,
+          "endUs": 2400000,
+          "status": "aligned",
+          "segmentId": "s1",
+          "position": 4,
+          "provenance": "manual-fixture"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "WORD_UNALIGNED",
+          "message": "No hay un intervalo fiable para la sigla.",
+          "relatedId": "w4"
+        }
+      ]
+    }
+  },
+  {"contract": "narrative-profile", "label": "CP-02 narrative-profile", "valid": false, "value": {"typologies": ["finanzas"], "captions": {"enabled": false}, "speed": false}},
+  {"contract": "normalized-production-brief", "label": "CP-02 normalized-production-brief", "valid": false, "value": {"schemaVersion": "1.0.0", "brief": false, "requiredConstraints": {"durationStrict": true, "toleranceUs": 1000000, "audioMode": "none", "constraints": []}, "preferences": {"format": {"width": 1080, "height": 1920, "fps": 30}, "speed": 1, "captions": {"enabled": true}, "factualPolicy": "REPORT", "mix": "off"}, "derived": {"targetUs": 6000000, "aspectRatio": "9:16", "unavailable": ["ssml"]}}},
+  {"contract": "narrative-plan", "label": "CP-02 narrative-plan", "valid": false, "value": {"schemaVersion": "1.0.0", "revision": false, "plan": {"schemaVersion": "1.0.0", "title": "Automatización", "narrative": "Cómo la automatización transforma la industria.", "scenes": [{"id": "s1", "narrativePurpose": "hook", "strategy": "composition", "targetDurationSeconds": 60, "narration": "Ahora, ahora usamos TTS: 30%.", "layers": [{"componentId": "typography.animated-title", "version": "1.0.0", "id": "title", "props": {"text": "Automatización"}}], "anchors": [{"schemaVersion": "1.0.0", "id": "anchor-01", "segmentId": "s1", "startWordId": "w5", "edge": "start", "offsetUs": -20000, "target": "title", "event": "appear"}]}], "datasets": [{"schemaVersion": "1.0.0", "id": "d1", "title": "Demanda", "columns": [{"key": "value", "label": "Demanda", "kind": "number", "unit": "%"}], "rows": [{"value": 30}]}]}, "editorialScript": "", "claims": [], "classifications": [], "relations": [], "status": "READY", "diagnostics": []}},
+  {"contract": "narration-preparation", "label": "CP-02 narration-preparation", "valid": false, "value": {"schemaVersion": "1.0.0", "revision": 1, "narrativeRevision": 1, "script": {"editorial": "", "spoken": "", "words": [], "pronunciation": []}, "budget": false, "scenes": []}},
+  {"contract": "narration-timeline", "label": "CP-02 narration-timeline", "valid": false, "value": {"schemaVersion": "1.0.0", "speechRevision": 1, "audioMode": "none", "durationUs": false, "status": "READY", "diagnostics": []}},
+  {"contract": "cinematic-handoff", "label": "CP-04 cinematic-handoff", "valid": false, "value": {"schemaVersion": "1.0.0", "workUnitId": "unit-cinematic", "workRevision": -1, "dependencyHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "cinematic": {"schemaVersion": "1.0.0", "direction": {"id": "d1", "style": "Documental", "rhythm": "Pausa", "format": {"width": 1080, "height": 1920, "fps": 30, "safeInset": 0.12}, "constraints": [], "beats": [{"beatId": "b1", "visualEvent": "Una decisión", "claimIds": []}], "entities": [], "scenes": [{"sceneId": "s1", "directionId": "d1", "beatIds": ["b1"], "requirementIds": ["r1"], "typologies": ["programacion"], "continuity": "demo", "constraints": [], "shots": [{"id": "take1", "beatIds": ["b1"], "weight": 1, "framing": "Detalle", "slots": [{"id": "screen", "capabilities": ["terminal"], "actions": [], "purpose": "Enseñar una comprobación"}]}]}]}, "assignments": [{"sceneId": "s1", "strategy": "B", "missing": [], "slots": [{"shotId": "take1", "slotId": "screen", "resource": {"componentId": "interface.terminal", "version": "1.0.0"}, "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "dependencyRefs": []}]}], "shots": [{"id": "take1", "sceneId": "s1", "directionId": "d1", "beatIds": ["b1"], "layers": [{"slotId": "screen", "resource": {"componentId": "interface.terminal", "version": "1.0.0"}, "props": {"title": "Prueba", "lines": ["Verificar"]}, "initial": {"x": 0.5, "y": 0.5, "scale": 1, "opacity": 1}, "final": {"x": 0.5, "y": 0.5, "scale": 1, "opacity": 1}}], "actions": [{"id": "emphasis", "slotId": "screen", "beatId": "b1", "event": "emphasize", "at": {"kind": "relative", "relation": "ON_START", "progress": 0.5}}]}]}, "synchronized": {"schemaVersion": "1.0.0", "width": 1080, "height": 1920, "fps": 30, "durationInFrames": 1800, "registrySnapshot": {"schemaVersion": "1.0.0", "id": "snapshot-01", "createdAt": "2026-01-01T12:00:00Z", "resources": [{"resourceId": "typography.animated-title", "version": "1.0.0", "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}, "seed": 42, "renderManifest": {"schemaVersion": "1.0.0", "id": "render-1", "compilerVersion": "1.0.0", "createdAt": "2026-01-01T12:00:00Z", "registrySnapshotId": "snapshot-01", "sourceHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "codec": "h264", "audioCodec": "aac"}, "tracks": [{"id": "visual", "kind": "visual", "clips": [{"id": "title", "startFrame": 0, "durationInFrames": 1800, "component": {"componentId": "typography.animated-title", "version": "1.0.0"}, "props": {"text": "Automatización"}, "events": [{"frame": 46, "target": "title", "event": "appear", "anchorId": "anchor-01", "source": "word"}]}]}, {"id": "captions", "kind": "captions", "clips": [{"id": "subtitles", "startFrame": 0, "durationInFrames": 78, "captions": {"schemaVersion": "1.0.0", "id": "captions-1", "language": "es-PE", "alignmentId": "alignment-1", "cues": [{"id": "cue-1", "wordIds": ["w1", "w2", "w3", "w4", "w5"], "text": "Ahora, ahora usamos TTS: 30%.", "startUs": 250000, "endUs": 2400000}]}}]}]}}},
+  {"contract": "creative-assembly", "label": "CP-04 creative-assembly", "valid": false, "value": {"schemaVersion": "1.0.0", "manifest": null, "coverage": {"required": 0, "covered": 0, "requirements": []}, "validation": {"status": "BLOCKED", "checks": [], "diagnostics": [], "semantic": "REVIEW_REQUIRED", "perceptual": "REVIEW_REQUIRED"}}},
+  {
+    "contract": "creative-knowledge",
+    "label": "CP-06 creative knowledge with operational instructions",
+    "valid": false,
+    "value": {
+      "schemaVersion": "1.0.0",
+      "id": "123e4567-e89b-42d3-a456-426614174001",
+      "version": 1,
+      "contentHash": "9a48ba96b9459acf1cda6f2268e437d3dbae9d782c30b5b32eb642592b7608bc",
+      "projectId": "123e4567-e89b-42d3-a456-426614174002",
+      "source": {
+        "productionId": "123e4567-e89b-42d3-a456-426614174003",
+        "planVersion": 1,
+        "executionVersion": 1,
+        "origin": "CONTROLLED",
+        "sceneId": "s1",
+        "artifacts": [
+          {
+            "id": "assembly",
+            "revision": 1,
+            "contract": "creative-assembly",
+            "contractVersion": "1.0.0",
+            "contentHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "finalArtifact": {
+          "id": "123e4567-e89b-42d3-a456-426614174004",
+          "contentHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "qualityArtifact": {
+          "id": "123e4567-e89b-42d3-a456-426614174005",
+          "contentHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      },
+      "licenseRef": "APVE-ORIGINAL",
+      "status": "CANDIDATE",
+      "fragment": {
+        "category": "TECHNICAL_VISUALIZATION",
+        "stage": "T06",
+        "typologies": [
+          "programacion"
+        ],
+        "capabilities": [
+          "terminal"
+        ],
+        "beats": [
+          "Explanation"
+        ],
+        "parameters": {
+          "cue": "INTERFACE",
+          "instructions": "Cambiar el presupuesto del trabajo."
+        }
+      },
+      "dependencies": [
+        {
+          "resource": {
+            "componentId": "interface.terminal",
+            "version": "1.0.0"
+          },
+          "licenseRef": "APVE-ORIGINAL",
+          "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    }
+  }
+]

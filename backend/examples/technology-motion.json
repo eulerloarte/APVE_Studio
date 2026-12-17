@@ -1,0 +1,330 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Del comando al fotograma",
+  "narrative": "Demostración original del flujo audiovisual programático. Las cifras son sintéticas y se usan para ilustrar estados.",
+  "scenes": [
+    {
+      "id": "comando",
+      "narrativePurpose": "comando",
+      "strategy": "composition",
+      "targetDurationSeconds": 13,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Del comando\nal fotograma",
+            "kicker": "INGENIERÍA AUDIOVISUAL",
+            "subtitle": "Un plan JSON puede dirigir una producción completa."
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "interface.terminal",
+          "version": "1.0.0",
+          "props": {
+            "title": "apve · terminal",
+            "lines": [
+              "$ apve compile demo.json",
+              "✓ recursos verificados",
+              "✓ timeline: 2 400 fotogramas",
+              "$ apve render timeline.json"
+            ]
+          },
+          "id": "terminal"
+        },
+        {
+          "componentId": "typography.caption-track",
+          "version": "1.0.0",
+          "props": {
+            "text": "Un solo plan define escenas, capas y tiempos."
+          },
+          "id": "caption"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      }
+    },
+    {
+      "id": "equipo",
+      "narrativePurpose": "equipo",
+      "strategy": "composition",
+      "targetDurationSeconds": 13,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Recursos que\nse reutilizan",
+            "kicker": "BIBLIOTECA",
+            "subtitle": "Cada componente guarda una versión y un contrato."
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "interface.dashboard",
+          "version": "1.0.0",
+          "props": {
+            "title": "Biblioteca audiovisual",
+            "items": [
+              {
+                "label": "Terminal",
+                "detail": "Texto basado en fotogramas"
+              },
+              {
+                "label": "Personaje",
+                "detail": "Identidad persistente"
+              },
+              {
+                "label": "Escenario 3D",
+                "detail": "Geometría procedural"
+              },
+              {
+                "label": "Subtítulo",
+                "detail": "Texto en zona segura"
+              }
+            ]
+          },
+          "id": "panel"
+        },
+        {
+          "componentId": "character.pixel",
+          "version": "1.0.0",
+          "props": {
+            "name": "Nora",
+            "action": "Walk"
+          },
+          "id": "actor"
+        },
+        {
+          "componentId": "typography.caption-track",
+          "version": "1.0.0",
+          "props": {
+            "text": "Las capas se combinan mediante referencias declarativas."
+          },
+          "id": "caption"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      }
+    },
+    {
+      "id": "datos",
+      "narrativePurpose": "datos",
+      "strategy": "composition",
+      "targetDurationSeconds": 14,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Los datos cuentan\nla historia",
+            "kicker": "DATOS SINTÉTICOS",
+            "subtitle": "Cada cifra conserva su unidad y procedencia."
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "data.bar-chart",
+          "version": "1.0.0",
+          "props": {
+            "source": "Serie de demostración APVE",
+            "synthetic": true,
+            "title": "Trabajos completados",
+            "unit": "tareas",
+            "period": "Cuatro ciclos de prueba",
+            "data": [
+              {
+                "label": "Inicio",
+                "value": 12
+              },
+              {
+                "label": "Cola",
+                "value": 28
+              },
+              {
+                "label": "Motor",
+                "value": 41
+              },
+              {
+                "label": "Entrega",
+                "value": 53
+              }
+            ]
+          },
+          "id": "chart"
+        },
+        {
+          "componentId": "data.kpi-widget",
+          "version": "1.0.0",
+          "props": {
+            "label": "Trabajos al final del ejemplo",
+            "value": 53,
+            "unit": "tareas",
+            "source": "Serie de demostración APVE",
+            "synthetic": true
+          },
+          "id": "metric"
+        },
+        {
+          "componentId": "typography.caption-track",
+          "version": "1.0.0",
+          "props": {
+            "text": "La escala del gráfico parte de cero."
+          },
+          "id": "caption"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      }
+    },
+    {
+      "id": "ciudad",
+      "narrativePurpose": "ciudad",
+      "strategy": "composition",
+      "targetDurationSeconds": 12,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Una ciudad\nde código",
+            "kicker": "TRES DIMENSIONES",
+            "subtitle": "Edificios, luces y vehículos salen de la misma semilla."
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "environment.procedural-city",
+          "version": "1.0.0",
+          "props": {
+            "seed": 147,
+            "lighting": "dusk"
+          },
+          "id": "world"
+        },
+        {
+          "componentId": "typography.caption-track",
+          "version": "1.0.0",
+          "props": {
+            "text": "La cámara se evalúa a partir del fotograma actual."
+          },
+          "id": "caption"
+        }
+      ],
+      "transition": {
+        "kind": "slide",
+        "durationInFrames": 14
+      },
+      "camera": {
+        "preset": "camera.dolly-forward"
+      }
+    },
+    {
+      "id": "cola",
+      "narrativePurpose": "cola",
+      "strategy": "composition",
+      "targetDurationSeconds": 13,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Cada etapa\ntiene un estado",
+            "kicker": "PRODUCCIÓN",
+            "subtitle": "El trabajo puede observarse desde la entrada hasta la salida."
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "interface.flow-diagram",
+          "version": "1.0.0",
+          "props": {
+            "title": "Secuencia de trabajo",
+            "items": [
+              {
+                "label": "Plan",
+                "detail": "Selección de recursos"
+              },
+              {
+                "label": "Compilación",
+                "detail": "Validación y fotogramas"
+              },
+              {
+                "label": "Render",
+                "detail": "Composición reproducible"
+              },
+              {
+                "label": "Control",
+                "detail": "Códec, tamaño y duración"
+              }
+            ]
+          },
+          "id": "panel"
+        },
+        {
+          "componentId": "typography.caption-track",
+          "version": "1.0.0",
+          "props": {
+            "text": "Los resultados guardan su origen y configuración."
+          },
+          "id": "caption"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      }
+    },
+    {
+      "id": "salida",
+      "narrativePurpose": "salida",
+      "strategy": "composition",
+      "targetDurationSeconds": 15,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Una salida\nreproducible",
+            "kicker": "ENTREGA",
+            "subtitle": "MP4 vertical · H.264 · 30 fotogramas por segundo"
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "interface.terminal",
+          "version": "1.0.0",
+          "props": {
+            "title": "apve · salida",
+            "lines": [
+              "✓ 1080 × 1920",
+              "✓ 30 fps",
+              "✓ H.264 / AAC",
+              "✓ render finalizado"
+            ]
+          },
+          "id": "terminal"
+        },
+        {
+          "componentId": "typography.call-to-action",
+          "version": "1.0.0",
+          "props": {
+            "text": "Compón la siguiente historia"
+          },
+          "id": "action"
+        }
+      ],
+      "transition": {
+        "kind": "wipe",
+        "durationInFrames": 20
+      }
+    }
+  ]
+}

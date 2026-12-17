@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "2445314a-b74f-40dc-a07b-5361624ad332",
+  "status": "passed",
+  "findings": [],
+  "artifactId": "narrated-word-anchor",
+  "durationInFrames": 199,
+  "measurements": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "codec": "h264",
+    "durationSeconds": 6.635,
+    "decodedAudioAndVideo": true,
+    "sampledFrames": 1,
+    "audibilitySamples": 3,
+    "maximumSampleRmsDbfs": -18.31
+  }
+}

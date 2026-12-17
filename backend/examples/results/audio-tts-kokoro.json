@@ -1,0 +1,25 @@
+{
+  "engine": "kokoro",
+  "model": "kokoro-82m-ef-dora",
+  "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+  "initializationSeconds": 8.669718999997713,
+  "paidAudioApiCalls": 0,
+  "measurements": [
+    {
+      "sample": "automatizacion",
+      "speed": 1.0,
+      "durationSeconds": 6.35,
+      "synthesisSeconds": 5.23944500007201,
+      "realTimeFactor": 0.8251094488302378,
+      "sha256": "44c44581e1b53b2ebc49d13c53c1723e0a1a5a90f1ab216652b7c797ad763a5e"
+    },
+    {
+      "sample": "lima",
+      "speed": 0.9,
+      "durationSeconds": 8.825,
+      "synthesisSeconds": 10.7508582000155,
+      "realTimeFactor": 1.218227558075411,
+      "sha256": "f853118b2e442ebc7f1e62f59d44b11ae14fb44e1ad975d5f82f6462f04852a7"
+    }
+  ]
+}

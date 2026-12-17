@@ -1,0 +1,351 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Del prototipo a la adopción",
+  "narrative": "Ilustrar una evolución tecnológica ficticia",
+  "scenes": [
+    {
+      "id": "exchange",
+      "narrativePurpose": "Compartir un prototipo en la oficina",
+      "strategy": "composition",
+      "targetDurationSeconds": 2,
+      "layers": [],
+      "narrativeTrace": {
+        "delivery": "silent",
+        "segmentIds": [],
+        "storyBeatIds": [
+          "beat-1-1"
+        ],
+        "requirementIds": [
+          "requirement-1"
+        ],
+        "shots": [
+          {
+            "id": "shot-1"
+          }
+        ]
+      },
+      "datasetIds": []
+    },
+    {
+      "id": "code",
+      "narrativePurpose": "Explicar una comprobación del terminal",
+      "strategy": "composition",
+      "targetDurationSeconds": 2,
+      "layers": [],
+      "narrativeTrace": {
+        "delivery": "silent",
+        "segmentIds": [],
+        "storyBeatIds": [
+          "beat-2-1"
+        ],
+        "requirementIds": [
+          "requirement-2"
+        ],
+        "shots": [
+          {
+            "id": "shot-2"
+          }
+        ]
+      },
+      "datasetIds": []
+    },
+    {
+      "id": "diagram",
+      "narrativePurpose": "Mostrar las dependencias del flujo",
+      "strategy": "composition",
+      "targetDurationSeconds": 2,
+      "layers": [],
+      "narrativeTrace": {
+        "delivery": "silent",
+        "segmentIds": [],
+        "storyBeatIds": [
+          "beat-3-1"
+        ],
+        "requirementIds": [
+          "requirement-3"
+        ],
+        "shots": [
+          {
+            "id": "shot-3"
+          }
+        ]
+      },
+      "datasetIds": []
+    },
+    {
+      "id": "results",
+      "narrativePurpose": "Comparar la adopción ficticia por periodo",
+      "strategy": "composition",
+      "targetDurationSeconds": 2,
+      "layers": [],
+      "narrativeTrace": {
+        "delivery": "silent",
+        "segmentIds": [],
+        "storyBeatIds": [
+          "beat-4-1"
+        ],
+        "requirementIds": [
+          "requirement-4"
+        ],
+        "shots": [
+          {
+            "id": "shot-4"
+          }
+        ]
+      },
+      "datasetIds": [
+        "serie"
+      ]
+    }
+  ],
+  "narrativeLayout": {
+    "schemaVersion": "1.0.0",
+    "normalization": "whitespace-only",
+    "sources": [
+      {
+        "id": "objective",
+        "kind": "objective",
+        "text": "Ilustrar una evolución tecnológica ficticia",
+        "provenance": "provided"
+      },
+      {
+        "id": "description",
+        "kind": "description",
+        "text": "La fundadora muestra el prototipo y compara cifras sintéticas de adopción.",
+        "provenance": "provided"
+      },
+      {
+        "id": "dataset-ref-2",
+        "kind": "dataset",
+        "datasetId": "serie",
+        "provenance": "provided"
+      }
+    ],
+    "segments": [
+      {
+        "id": "objective-0-43",
+        "sourceId": "objective",
+        "start": 0,
+        "end": 43,
+        "text": "Ilustrar una evolución tecnológica ficticia"
+      },
+      {
+        "id": "description-0-74",
+        "sourceId": "description",
+        "start": 0,
+        "end": 74,
+        "text": "La fundadora muestra el prototipo y compara cifras sintéticas de adopción."
+      }
+    ],
+    "storyBeats": [
+      {
+        "id": "beat-1-1",
+        "narrativePurpose": "Compartir un prototipo en la oficina",
+        "segmentIds": [
+          "objective-0-43",
+          "description-0-74"
+        ],
+        "entities": [],
+        "concepts": [
+          "Del prototipo a la adopción"
+        ],
+        "datasetIds": [],
+        "constraints": [
+          "Identificar los valores como datos sintéticos."
+        ],
+        "estimatedDurationSeconds": 2
+      },
+      {
+        "id": "beat-2-1",
+        "narrativePurpose": "Explicar una comprobación del terminal",
+        "segmentIds": [
+          "objective-0-43",
+          "description-0-74"
+        ],
+        "entities": [],
+        "concepts": [
+          "Del prototipo a la adopción"
+        ],
+        "datasetIds": [],
+        "constraints": [
+          "Identificar los valores como datos sintéticos."
+        ],
+        "estimatedDurationSeconds": 2
+      },
+      {
+        "id": "beat-3-1",
+        "narrativePurpose": "Mostrar las dependencias del flujo",
+        "segmentIds": [
+          "objective-0-43",
+          "description-0-74"
+        ],
+        "entities": [],
+        "concepts": [
+          "Del prototipo a la adopción"
+        ],
+        "datasetIds": [],
+        "constraints": [
+          "Identificar los valores como datos sintéticos."
+        ],
+        "estimatedDurationSeconds": 2
+      },
+      {
+        "id": "beat-4-1",
+        "narrativePurpose": "Comparar la adopción ficticia por periodo",
+        "segmentIds": [
+          "objective-0-43",
+          "description-0-74"
+        ],
+        "entities": [],
+        "concepts": [
+          "Del prototipo a la adopción"
+        ],
+        "datasetIds": [
+          "serie"
+        ],
+        "constraints": [
+          "Identificar los valores como datos sintéticos."
+        ],
+        "estimatedDurationSeconds": 2
+      }
+    ],
+    "sceneRequirements": [
+      {
+        "schemaVersion": "1.0.0",
+        "id": "requirement-1",
+        "narrativePurpose": "Compartir un prototipo en la oficina",
+        "concepts": [
+          "Del prototipo a la adopción"
+        ],
+        "targetDurationSeconds": 2,
+        "datasetIds": [],
+        "storyBeatIds": [
+          "beat-1-1"
+        ],
+        "segmentIds": [
+          "objective-0-43",
+          "description-0-74"
+        ],
+        "anchorIds": [],
+        "constraints": [
+          "Identificar los valores como datos sintéticos."
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "id": "requirement-2",
+        "narrativePurpose": "Explicar una comprobación del terminal",
+        "concepts": [
+          "Del prototipo a la adopción"
+        ],
+        "targetDurationSeconds": 2,
+        "datasetIds": [],
+        "storyBeatIds": [
+          "beat-2-1"
+        ],
+        "segmentIds": [
+          "objective-0-43",
+          "description-0-74"
+        ],
+        "anchorIds": [],
+        "constraints": [
+          "Identificar los valores como datos sintéticos."
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "id": "requirement-3",
+        "narrativePurpose": "Mostrar las dependencias del flujo",
+        "concepts": [
+          "Del prototipo a la adopción"
+        ],
+        "targetDurationSeconds": 2,
+        "datasetIds": [],
+        "storyBeatIds": [
+          "beat-3-1"
+        ],
+        "segmentIds": [
+          "objective-0-43",
+          "description-0-74"
+        ],
+        "anchorIds": [],
+        "constraints": [
+          "Identificar los valores como datos sintéticos."
+        ]
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "id": "requirement-4",
+        "narrativePurpose": "Comparar la adopción ficticia por periodo",
+        "concepts": [
+          "Del prototipo a la adopción"
+        ],
+        "targetDurationSeconds": 2,
+        "datasetIds": [
+          "serie"
+        ],
+        "storyBeatIds": [
+          "beat-4-1"
+        ],
+        "segmentIds": [
+          "objective-0-43",
+          "description-0-74"
+        ],
+        "anchorIds": [],
+        "constraints": [
+          "Identificar los valores como datos sintéticos."
+        ]
+      }
+    ],
+    "dataFacts": [
+      {
+        "datasetId": "serie",
+        "variableKeys": [
+          "total"
+        ],
+        "periodKeys": [],
+        "comparisons": [
+          {
+            "valueKey": "total",
+            "firstRow": 0,
+            "lastRow": 1,
+            "direction": "increase"
+          }
+        ]
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "schemaVersion": "1.0.0",
+      "id": "serie",
+      "title": "Adopción de la herramienta",
+      "columns": [
+        {
+          "key": "tool",
+          "label": "Herramienta",
+          "kind": "category"
+        },
+        {
+          "key": "total",
+          "label": "Total",
+          "kind": "number",
+          "unit": "equipos"
+        }
+      ],
+      "rows": [
+        {
+          "tool": "Inicio",
+          "total": 6
+        },
+        {
+          "tool": "Actual",
+          "total": 12
+        }
+      ],
+      "source": {
+        "name": "CP-03 · fixture sintético"
+      }
+    }
+  ]
+}

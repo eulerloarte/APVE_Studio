@@ -1,0 +1,14 @@
+flowchart LR
+  Studio["APVE Studio"] --> Orchestrator["Production Orchestrator"]
+  Orchestrator --> SQL["PostgreSQL · selección, narrativa validada, revisiones, Outbox e Inbox"]
+  Orchestrator <--> Broker["RabbitMQ"]
+  Broker <--> Worker["Creative Worker"]
+  Worker --> Resolver["Resolución por capacidad"]
+  Resolver --> SDK["Codex SDK · narrativa y composición"]
+  Resolver -.-> ChatGPT["ChatGPT · narrativa cuando opere con autorización"]
+  Orchestrator --> F04["Narrative Pipeline · verificación de fuentes y segmentos"]
+  F04 --> SQL
+  SQL --> Router["Creative Router y Asset Registry · candidatos contextuales"]
+  Router --> Worker
+  Orchestrator --> Approval["Política de revisión o continuidad"]
+  Approval --> Compiler["Scene Compiler y ruta audiovisual existente"]

@@ -1,0 +1,421 @@
+{
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "id": "audio-manifest:53c0cd9a6c8b330ca3b694767e6014e8",
+    "source": {
+      "id": "voice",
+      "uri": "samples/audio-a/voice.wav",
+      "sha256": "15ebc0f8b9fb7a2889e7252c264c4b7ea71dd5ffdb7f0068e9f8d2ccc5580680",
+      "mediaType": "audio/wav",
+      "byteSize": 292396
+    },
+    "voice": {
+      "id": "voice-processed:97974c4992e2c44bd116704dd45c920a",
+      "uri": "samples/tts-known/narration.wav",
+      "sha256": "1ff105638703e1b0235418cc4d89d14bfe453e6885b5468e33b053090b1f9ce4",
+      "mediaType": "audio/wav",
+      "byteSize": 212216
+    },
+    "durationUs": 6629312,
+    "sampleRate": 16000,
+    "channels": 1,
+    "language": "es-MX",
+    "method": "forced",
+    "alignment": {
+      "id": "alignment:1e0c5aa213013fef49a2832ed9c5a76f",
+      "uri": "samples/tts-known/alignment.json",
+      "sha256": "18e940c24904dfdca4f09e0c5d02ddaddb96af4ad19c7dea6882164e9f57ffcb",
+      "mediaType": "application/json",
+      "byteSize": 3772
+    },
+    "captions": {
+      "id": "captions:e01b1ea422e38fc0ff77c69fa85df5f2",
+      "uri": "samples/tts-known/captions.json",
+      "sha256": "119df2a6793ed2494734eee42155d536c52ab4e090fc4004b018c6ab543a8a4e",
+      "mediaType": "application/json",
+      "byteSize": 692
+    },
+    "diagnostics": [],
+    "originalScript": "La automatización procesa el 30% de las alertas. La API publica datos. Datos confiables.",
+    "normalizedScript": "la automatización procesa el treinta por ciento de las alertas. la api publica datos. datos confiables.",
+    "normalizationMap": [
+      {
+        "originalStart": 0,
+        "originalEnd": 2,
+        "normalizedStart": 0,
+        "normalizedEnd": 2
+      },
+      {
+        "originalStart": 3,
+        "originalEnd": 17,
+        "normalizedStart": 3,
+        "normalizedEnd": 17
+      },
+      {
+        "originalStart": 18,
+        "originalEnd": 25,
+        "normalizedStart": 18,
+        "normalizedEnd": 25
+      },
+      {
+        "originalStart": 26,
+        "originalEnd": 28,
+        "normalizedStart": 26,
+        "normalizedEnd": 28
+      },
+      {
+        "originalStart": 29,
+        "originalEnd": 32,
+        "normalizedStart": 29,
+        "normalizedEnd": 47
+      },
+      {
+        "originalStart": 33,
+        "originalEnd": 35,
+        "normalizedStart": 48,
+        "normalizedEnd": 50
+      },
+      {
+        "originalStart": 36,
+        "originalEnd": 39,
+        "normalizedStart": 51,
+        "normalizedEnd": 54
+      },
+      {
+        "originalStart": 40,
+        "originalEnd": 47,
+        "normalizedStart": 55,
+        "normalizedEnd": 62
+      },
+      {
+        "originalStart": 49,
+        "originalEnd": 51,
+        "normalizedStart": 64,
+        "normalizedEnd": 66
+      },
+      {
+        "originalStart": 52,
+        "originalEnd": 55,
+        "normalizedStart": 67,
+        "normalizedEnd": 70
+      },
+      {
+        "originalStart": 56,
+        "originalEnd": 63,
+        "normalizedStart": 71,
+        "normalizedEnd": 78
+      },
+      {
+        "originalStart": 64,
+        "originalEnd": 69,
+        "normalizedStart": 79,
+        "normalizedEnd": 84
+      },
+      {
+        "originalStart": 71,
+        "originalEnd": 76,
+        "normalizedStart": 86,
+        "normalizedEnd": 91
+      },
+      {
+        "originalStart": 77,
+        "originalEnd": 87,
+        "normalizedStart": 92,
+        "normalizedEnd": 102
+      }
+    ],
+    "voiceProfile": {
+      "schemaVersion": "1.0.0",
+      "id": "es_MX-ald-medium",
+      "label": "Ald · Español de México",
+      "language": "es-MX",
+      "provider": "piper",
+      "model": {
+        "id": "es_MX-ald-medium",
+        "version": "7d1912925c997866f80a3948d2122926c87a6058",
+        "sha256": "6ca4b9bc22b3fa19792c212822186fa0f34cb73c1bdced6be83e4038aa946e10",
+        "license": "MIT"
+      },
+      "licenseRef": "piper-voices:MIT;ald-dataset:Unlicense",
+      "speed": 1.0,
+      "parameters": {
+        "noiseScale": 0,
+        "noiseWidthScale": 0
+      },
+      "available": true
+    },
+    "alignmentModel": {
+      "id": "wav2vec2-large-xlsr-53-spanish",
+      "version": "96d7e9b4e4a78af515a3c6d3cee7c0826045d276",
+      "sha256": "41c110e55d2eac8c79486ad87dbe8f9527ed034fe087a6adf03c891eeba914c1",
+      "license": "Apache-2.0"
+    },
+    "parameters": {
+      "coverage": 1.0,
+      "asrUsed": false,
+      "timeUnit": "microseconds",
+      "normalizationOffsets": "unicode-code-points",
+      "medianReportedConfidence": 0.9390000000000001
+    },
+    "timeMap": [
+      {
+        "sourceStartUs": 0,
+        "sourceEndUs": 6629297,
+        "voiceStartUs": 0,
+        "voiceEndUs": 6629312
+      }
+    ]
+  },
+  "alignment": {
+    "schemaVersion": "1.0.0",
+    "id": "alignment:1e0c5aa213013fef49a2832ed9c5a76f",
+    "language": "es-MX",
+    "audioHash": "1ff105638703e1b0235418cc4d89d14bfe453e6885b5468e33b053090b1f9ce4",
+    "durationUs": 6629312,
+    "segments": [
+      {
+        "schemaVersion": "1.0.0",
+        "id": "tecnologia",
+        "text": "La automatización procesa el 30% de las alertas. La API publica datos. Datos confiables",
+        "startUs": 60000,
+        "endUs": 6629000,
+        "wordIds": [
+          "tecnologia-w1",
+          "tecnologia-w2",
+          "tecnologia-w3",
+          "tecnologia-w4",
+          "tecnologia-w5",
+          "tecnologia-w6",
+          "tecnologia-w7",
+          "tecnologia-w8",
+          "tecnologia-w9",
+          "tecnologia-w10",
+          "tecnologia-w11",
+          "tecnologia-w12",
+          "tecnologia-w13",
+          "tecnologia-w14"
+        ],
+        "language": "es-MX"
+      }
+    ],
+    "words": [
+      {
+        "wordId": "tecnologia-w1",
+        "segmentId": "tecnologia",
+        "position": 0,
+        "original": "La",
+        "normalized": "la",
+        "startUs": 60000,
+        "endUs": 180000,
+        "status": "aligned",
+        "provenance": "whisperx:ctc:known-script",
+        "confidence": 0.998
+      },
+      {
+        "wordId": "tecnologia-w2",
+        "segmentId": "tecnologia",
+        "position": 1,
+        "original": "automatización",
+        "normalized": "automatización",
+        "startUs": 260000,
+        "endUs": 1262000,
+        "status": "aligned",
+        "provenance": "whisperx:ctc:known-script",
+        "confidence": 0.995
+      },
+      {
+        "wordId": "tecnologia-w3",
+        "segmentId": "tecnologia",
+        "position": 2,
+        "original": "procesa",
+        "normalized": "procesa",
+        "startUs": 1342000,
+        "endUs": 1803000,
+        "status": "aligned",
+        "provenance": "whisperx:ctc:known-script",
+        "confidence": 0.943
+      },
+      {
+        "wordId": "tecnologia-w4",
+        "segmentId": "tecnologia",
+        "position": 3,
+        "original": "el",
+        "normalized": "el",
+        "startUs": 1923000,
+        "endUs": 2023000,
+        "status": "aligned",
+        "provenance": "whisperx:ctc:known-script",
+        "confidence": 0.976
+      },
+      {
+        "wordId": "tecnologia-w5",
+        "segmentId": "tecnologia",
+        "position": 4,
+        "original": "30%",
+        "normalized": "treinta por ciento",
+        "startUs": 2083000,
+        "endUs": 3164000,
+        "status": "aligned",
+        "provenance": "whisperx:ctc:known-script",
+        "confidence": 0.9263333333333333
+      },
+      {
+        "wordId": "tecnologia-w6",
+        "segmentId": "tecnologia",
+        "position": 5,
+        "original": "de",
+        "normalized": "de",
+        "startUs": 3205000,
+        "endUs": 3305000,
+        "status": "aligned",
+        "provenance": "whisperx:ctc:known-script",
+        "confidence": 0.941
+      },
+      {
+        "wordId": "tecnologia-w7",
+        "segmentId": "tecnologia",
+        "position": 6,
+        "original": "las",
+        "normalized": "las",
+        "startUs": 3345000,
+        "endUs": 3505000,
+        "status": "aligned",
+        "provenance": "whisperx:ctc:known-script",
+        "confidence": 0.897
+      },
+      {
+        "wordId": "tecnologia-w8",
+        "segmentId": "tecnologia",
+        "position": 7,
+        "original": "alertas",
+        "normalized": "alertas",
+        "startUs": 3585000,
+        "endUs": 4046000,
+        "status": "aligned",
+        "provenance": "whisperx:ctc:known-script",
+        "confidence": 0.821
+      },
+      {
+        "wordId": "tecnologia-w9",
+        "segmentId": "tecnologia",
+        "position": 8,
+        "original": "La",
+        "normalized": "la",
+        "startUs": 4126000,
+        "endUs": 4226000,
+        "status": "aligned",
+        "provenance": "whisperx:ctc:known-script",
+        "confidence": 0.922
+      },
+      {
+        "wordId": "tecnologia-w10",
+        "segmentId": "tecnologia",
+        "position": 9,
+        "original": "API",
+        "normalized": "api",
+        "startUs": 4286000,
+        "endUs": 4546000,
+        "status": "aligned",
+        "provenance": "whisperx:ctc:known-script",
+        "confidence": 0.771
+      },
+      {
+        "wordId": "tecnologia-w11",
+        "segmentId": "tecnologia",
+        "position": 10,
+        "original": "publica",
+        "normalized": "publica",
+        "startUs": 4647000,
+        "endUs": 5087000,
+        "status": "aligned",
+        "provenance": "whisperx:ctc:known-script",
+        "confidence": 0.962
+      },
+      {
+        "wordId": "tecnologia-w12",
+        "segmentId": "tecnologia",
+        "position": 11,
+        "original": "datos",
+        "normalized": "datos",
+        "startUs": 5127000,
+        "endUs": 5488000,
+        "status": "aligned",
+        "provenance": "whisperx:ctc:known-script",
+        "confidence": 0.987
+      },
+      {
+        "wordId": "tecnologia-w13",
+        "segmentId": "tecnologia",
+        "position": 12,
+        "original": "Datos",
+        "normalized": "datos",
+        "startUs": 5508000,
+        "endUs": 5828000,
+        "status": "aligned",
+        "provenance": "whisperx:ctc:known-script",
+        "confidence": 0.911
+      },
+      {
+        "wordId": "tecnologia-w14",
+        "segmentId": "tecnologia",
+        "position": 13,
+        "original": "confiables",
+        "normalized": "confiables",
+        "startUs": 5908000,
+        "endUs": 6629000,
+        "status": "aligned",
+        "provenance": "whisperx:ctc:known-script",
+        "confidence": 0.937
+      }
+    ],
+    "diagnostics": [],
+    "revision": 1
+  },
+  "captions": {
+    "schemaVersion": "1.0.0",
+    "id": "captions:e01b1ea422e38fc0ff77c69fa85df5f2",
+    "language": "es-MX",
+    "cues": [
+      {
+        "id": "c1",
+        "wordIds": [
+          "tecnologia-w1",
+          "tecnologia-w2",
+          "tecnologia-w3",
+          "tecnologia-w4"
+        ],
+        "text": "La automatización procesa el",
+        "startUs": 60000,
+        "endUs": 2023000
+      },
+      {
+        "id": "c2",
+        "wordIds": [
+          "tecnologia-w5",
+          "tecnologia-w6",
+          "tecnologia-w7",
+          "tecnologia-w8",
+          "tecnologia-w9",
+          "tecnologia-w10"
+        ],
+        "text": "30% de las alertas. La API",
+        "startUs": 2083000,
+        "endUs": 4546000
+      },
+      {
+        "id": "c3",
+        "wordIds": [
+          "tecnologia-w11",
+          "tecnologia-w12",
+          "tecnologia-w13",
+          "tecnologia-w14"
+        ],
+        "text": "publica datos. Datos confiables.",
+        "startUs": 4647000,
+        "endUs": 6629000
+      }
+    ],
+    "revision": 1,
+    "alignmentId": "alignment:1e0c5aa213013fef49a2832ed9c5a76f"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/creative-assembly.schema.json",
+  "title": "CreativeAssembly",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "manifest", "coverage", "validation"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "plan": {"$ref": "https://schemas.apve.invalid/v1/creative-plan.schema.json"},
+    "manifest": {"$ref": "#/$defs/CreativeAssemblyManifest"},
+    "coverage": {"$ref": "#/$defs/CreativeCoverageReport"},
+    "validation": {"$ref": "#/$defs/CreativeValidationReport"}
+  },
+  "$defs": {
+    "CreativeAssemblyManifest": {
+      "type": "object", "additionalProperties": false,
+      "required": ["productionId", "planVersion", "contentHash", "inputs"],
+      "properties": {
+        "productionId": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"},
+        "planVersion": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitRevision"},
+        "contentHash": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeContentHash"},
+        "inputs": {"type": "array", "items": {"$ref": "#/$defs/AssemblyInput"}}
+      }
+    },
+    "AssemblyInput": {
+      "type": "object", "additionalProperties": false, "required": ["stage", "workUnitId", "artifact"],
+      "properties": {
+        "stage": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeStage"},
+        "workUnitId": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"},
+        "artifact": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeArtifactRevision"}
+      }
+    },
+    "CreativeCoverageReport": {
+      "type": "object", "additionalProperties": false, "required": ["required", "covered", "requirements"],
+      "properties": {
+        "required": {"type": "integer", "minimum": 0},
+        "covered": {"type": "integer", "minimum": 0},
+        "requirements": {"type": "array", "items": {"$ref": "#/$defs/CreativeRequirementCoverage"}}
+      }
+    },
+    "CreativeRequirementCoverage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["requirementId", "sceneId", "shotIds", "status"],
+      "properties": {
+        "requirementId": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"},
+        "sceneId": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"},
+        "shotIds": {"type": "array", "uniqueItems": true, "items": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"}},
+        "status": {"enum": ["COVERED", "MISSING"]}
+      }
+    },
+    "CreativeValidationReport": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "checks", "diagnostics", "semantic", "perceptual"],
+      "properties": {
+        "status": {"enum": ["VALIDATED", "BLOCKED"]},
+        "checks": {"type": "array", "items": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"}},
+        "diagnostics": {"type": "array", "items": {"$ref": "#/$defs/CreativeAssemblyDiagnostic"}},
+        "semantic": {"enum": ["REVIEW_REQUIRED"]},
+        "perceptual": {"enum": ["REVIEW_REQUIRED"]}
+      }
+    },
+    "CreativeAssemblyDiagnostic": {
+      "type": "object", "additionalProperties": false,
+      "required": ["code", "severity", "artifactId", "field", "stage", "workUnitId", "revision", "affectedStages", "action"],
+      "properties": {
+        "code": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"},
+        "severity": {"enum": ["error", "warning"]},
+        "artifactId": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"},
+        "field": {"type": "string", "minLength": 1, "maxLength": 300},
+        "stage": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeStage"},
+        "workUnitId": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"},
+        "revision": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitRevision"},
+        "affectedStages": {"type": "array", "items": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeStage"}},
+        "action": {"enum": ["REVIEW_BRIEF", "REVIEW_NARRATIVE", "PREPARE_SPEECH", "MEASURE_AUDIO", "REVISE_DIRECTION", "ROUTE_APPROVED", "REVISE_SHOTS", "RESYNCHRONIZE", "REASSEMBLE"]}
+      }
+    }
+  }
+}

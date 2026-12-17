@@ -1,0 +1,17 @@
+flowchart LR
+  t00["T00 · Brief normalizado"] --> t01["T01 · Plan narrativo y Claims Ledger"]
+  t01 --> t02["T02 · Speech Script"]
+  t02 --> t03["T03 · Reloj, voz y subtítulos"]
+  t01 --> t04["T04 · Dirección y requisitos"]
+  t04 --> t05["T05 · Asignaciones aprobadas"]
+  t05 --> t06["T06 · Escenas y shots"]
+  t03 --> t07["T07 · Sincronización compilada"]
+  t06 --> t07
+  t07 --> t08["T08 · Ensamblaje y validación"]
+  t08 -->|Validado| review["Revisión"]
+  t08 -->|Bloqueado| diagnostics["Diagnóstico con etapa propietaria"]
+  review --> compiler["Scene Compiler"]
+  compiler --> render["Remotion"]
+  render --> quality["Quality Gates"]
+  t08 --> brain["Creative Brain"]
+  quality --> brain

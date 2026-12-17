@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/cinematic-plan.schema.json",
+  "title": "CinematicPlan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "direction", "assignments", "shots"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "direction": {"$ref": "#/$defs/GlobalVisualDirection"},
+    "assignments": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/CinematicResourceAssignment"}},
+    "shots": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/CinematicShot"}}
+  },
+  "$defs": {
+    "CinematicId": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"},
+    "CinematicText": {"type": "string", "minLength": 1, "maxLength": 512},
+    "CinematicIds": {"type": "array", "uniqueItems": true, "maxItems": 200, "items": {"$ref": "#/$defs/CinematicId"}},
+    "CinematicRatio": {"type": "number", "minimum": 0, "maximum": 1},
+    "CinematicEasing": {"type": "string", "enum": ["linear", "ease-in", "ease-out", "ease-in-out"]},
+    "CinematicFormat": {
+      "type": "object", "additionalProperties": false, "required": ["width", "height", "fps", "safeInset"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 2, "maximum": 4096, "multipleOf": 2},
+        "height": {"type": "integer", "minimum": 2, "maximum": 4096, "multipleOf": 2},
+        "fps": {"type": "integer", "minimum": 1, "maximum": 120},
+        "safeInset": {"type": "number", "minimum": 0.05, "maximum": 0.4}
+      }
+    },
+    "GlobalVisualDirection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "style", "rhythm", "format", "constraints", "beats", "entities", "scenes"],
+      "properties": {
+        "id": {"$ref": "#/$defs/CinematicId"}, "style": {"$ref": "#/$defs/CinematicText"}, "rhythm": {"$ref": "#/$defs/CinematicText"},
+        "format": {"$ref": "#/$defs/CinematicFormat"},
+        "constraints": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 192}},
+        "beats": {"type": "array", "minItems": 1, "maxItems": 500, "items": {"$ref": "#/$defs/CinematicBeatIntent"}},
+        "entities": {"type": "array", "maxItems": 100, "items": {"$ref": "#/$defs/CinematicEntity"}},
+        "scenes": {"type": "array", "minItems": 1, "maxItems": 500, "items": {"$ref": "#/$defs/CinematicSceneRequirement"}}
+      }
+    },
+    "CinematicBeatIntent": {
+      "type": "object", "additionalProperties": false, "required": ["beatId", "visualEvent", "claimIds"],
+      "properties": {
+        "beatId": {"$ref": "#/$defs/CinematicId"}, "visualEvent": {"$ref": "#/$defs/CinematicText"}, "claimIds": {"$ref": "#/$defs/CinematicIds"}
+      }
+    },
+    "CinematicEntity": {
+      "type": "object", "additionalProperties": false, "required": ["id", "kind", "label"],
+      "properties": {"id": {"$ref": "#/$defs/CinematicId"}, "kind": {"type": "string", "enum": ["character", "object"]}, "label": {"type": "string", "minLength": 1, "maxLength": 28}}
+    },
+    "CinematicSceneRequirement": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sceneId", "directionId", "beatIds", "requirementIds", "typologies", "continuity", "constraints", "shots"],
+      "properties": {
+        "sceneId": {"$ref": "#/$defs/CinematicId"}, "directionId": {"$ref": "#/$defs/CinematicId"},
+        "beatIds": {"$ref": "#/$defs/CinematicIds"}, "requirementIds": {"$ref": "#/$defs/CinematicIds"},
+        "typologies": {"type": "array", "minItems": 1, "maxItems": 8, "uniqueItems": true, "items": {"$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/StoredTypology"}},
+        "continuity": {"$ref": "#/$defs/CinematicId"}, "previousSceneId": {"$ref": "#/$defs/CinematicId"}, "nextSceneId": {"$ref": "#/$defs/CinematicId"},
+        "constraints": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 192}},
+        "theme": {"$ref": "#/$defs/CinematicId"}, "maxRenderCost": {"$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/RenderCostClass"},
+        "shots": {"type": "array", "minItems": 1, "maxItems": 24, "items": {"$ref": "#/$defs/CinematicShotRequirement"}}
+      }
+    },
+    "CinematicShotRequirement": {
+      "type": "object", "additionalProperties": false, "required": ["id", "beatIds", "weight", "framing", "slots"],
+      "properties": {
+        "id": {"$ref": "#/$defs/CinematicId"}, "beatIds": {"$ref": "#/$defs/CinematicIds"},
+        "weight": {"type": "integer", "minimum": 1, "maximum": 32}, "framing": {"$ref": "#/$defs/CinematicText"},
+        "lighting": {"type": "string", "enum": ["day", "dusk", "night"]},
+        "slots": {"type": "array", "minItems": 1, "maxItems": 12, "items": {"$ref": "#/$defs/CinematicSlot"}}
+      }
+    },
+    "CinematicSlot": {
+      "type": "object", "additionalProperties": false, "required": ["id", "capabilities", "actions", "purpose"],
+      "properties": {
+        "id": {"$ref": "#/$defs/CinematicId"}, "entityId": {"$ref": "#/$defs/CinematicId"},
+        "capabilities": {"$ref": "#/$defs/CinematicIds"}, "actions": {"$ref": "#/$defs/CinematicIds"},
+        "purpose": {"$ref": "#/$defs/CinematicText"}, "textRationale": {"$ref": "#/$defs/CinematicText"}
+      }
+    },
+    "CinematicResourceAssignment": {
+      "type": "object", "additionalProperties": false, "required": ["sceneId", "strategy", "slots", "missing"],
+      "properties": {
+        "sceneId": {"$ref": "#/$defs/CinematicId"}, "strategy": {"type": "string", "enum": ["A", "B", "C"]},
+        "recipe": {"$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"},
+        "knowledgeRecipe": {"$ref": "https://schemas.apve.invalid/v1/creative-knowledge.schema.json#/$defs/KnowledgeUse"},
+        "slots": {"type": "array", "items": {"$ref": "#/$defs/CinematicResourceSlot"}},
+        "missing": {"type": "array", "items": {"$ref": "#/$defs/CinematicId"}},
+        "request": {"$ref": "https://schemas.apve.invalid/v1/asset-request.schema.json"}
+      }
+    },
+    "CinematicResourceSlot": {
+      "type": "object", "additionalProperties": false, "required": ["shotId", "slotId", "resource", "contentHash", "dependencyRefs"],
+      "properties": {
+        "shotId": {"$ref": "#/$defs/CinematicId"}, "slotId": {"$ref": "#/$defs/CinematicId"},
+        "resource": {"$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"},
+        "contentHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "dependencyRefs": {"type": "array", "items": {"$ref": "#/$defs/CinematicDependency"}}
+      }
+    },
+    "CinematicDependency": {
+      "type": "object", "additionalProperties": false, "required": ["resource", "contentHash"],
+      "properties": {
+        "resource": {"$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"},
+        "contentHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "CinematicShotBatch": {
+      "type": "object", "additionalProperties": false, "required": ["shots"],
+      "properties": {"shots": {"type": "array", "minItems": 1, "maxItems": 24, "items": {"$ref": "#/$defs/CinematicShot"}}}
+    },
+    "CinematicShot": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "sceneId", "directionId", "beatIds", "layers", "actions"],
+      "properties": {
+        "id": {"$ref": "#/$defs/CinematicId"}, "sceneId": {"$ref": "#/$defs/CinematicId"},
+        "directionId": {"$ref": "#/$defs/CinematicId"}, "beatIds": {"$ref": "#/$defs/CinematicIds"},
+        "camera": {"$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Camera"},
+        "transition": {"$ref": "#/$defs/CinematicTransition"},
+        "layers": {"type": "array", "minItems": 1, "maxItems": 12, "items": {"$ref": "#/$defs/CinematicLayer"}},
+        "actions": {"type": "array", "maxItems": 100, "items": {"$ref": "#/$defs/CinematicAction"}}
+      }
+    },
+    "CinematicLayer": {
+      "type": "object", "additionalProperties": false, "required": ["slotId", "resource", "props", "initial", "final"],
+      "properties": {
+        "slotId": {"$ref": "#/$defs/CinematicId"},
+        "resource": {"$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"},
+        "props": {"$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"},
+        "initial": {"$ref": "#/$defs/CinematicPose"}, "final": {"$ref": "#/$defs/CinematicPose"},
+        "easing": {"$ref": "#/$defs/CinematicEasing"}
+      }
+    },
+    "CinematicPose": {
+      "type": "object", "additionalProperties": false, "required": ["x", "y", "scale", "opacity"],
+      "properties": {
+        "x": {"$ref": "#/$defs/CinematicRatio"}, "y": {"$ref": "#/$defs/CinematicRatio"},
+        "scale": {"type": "number", "minimum": 0.1, "maximum": 1.5}, "opacity": {"$ref": "#/$defs/CinematicRatio"}
+      }
+    },
+    "CinematicTransition": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "fraction"],
+      "properties": {"kind": {"type": "string", "enum": ["fade", "slide", "wipe"]}, "fraction": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.4}}
+    },
+    "CinematicAction": {
+      "type": "object", "additionalProperties": false, "required": ["id", "slotId", "beatId", "event", "at"],
+      "properties": {
+        "id": {"$ref": "#/$defs/CinematicId"}, "slotId": {"$ref": "#/$defs/CinematicId"},
+        "withSlotId": {"$ref": "#/$defs/CinematicId"}, "beatId": {"$ref": "#/$defs/CinematicId"},
+        "event": {"type": "string", "enum": ["action", "show", "emphasize", "count", "camera"]},
+        "action": {"$ref": "#/$defs/CinematicId"}, "preset": {"$ref": "#/$defs/CinematicId"}, "at": {"$ref": "#/$defs/CinematicAnchorIntent"}
+      }
+    },
+    "CinematicAnchorIntent": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "relation"],
+      "properties": {
+        "kind": {"type": "string", "enum": ["word", "segment", "beat", "action", "relative"]},
+        "relation": {"type": "string", "enum": ["BEFORE", "AFTER", "ON_START", "ON_END"]},
+        "reference": {"$ref": "#/$defs/CinematicId"}, "progress": {"$ref": "#/$defs/CinematicRatio"}
+      }
+    }
+  }
+}

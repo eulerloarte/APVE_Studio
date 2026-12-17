@@ -1,0 +1,9 @@
+{
+  "vhosts": [{"name": "apve"}],
+  "exchanges": [
+    {"name": "apve.commands", "vhost": "apve", "type": "topic", "durable": true, "auto_delete": false, "internal": false, "arguments": {}},
+    {"name": "apve.events", "vhost": "apve", "type": "topic", "durable": true, "auto_delete": false, "internal": false, "arguments": {}},
+    {"name": "apve.retry", "vhost": "apve", "type": "topic", "durable": true, "auto_delete": false, "internal": false, "arguments": {}},
+    {"name": "apve.dead-letter", "vhost": "apve", "type": "topic", "durable": true, "auto_delete": false, "internal": false, "arguments": {}}
+  ]
+}

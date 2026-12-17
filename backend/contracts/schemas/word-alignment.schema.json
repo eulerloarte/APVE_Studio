@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/word-alignment.schema.json",
+  "title": "WordAlignment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "language",
+    "audioHash",
+    "durationUs",
+    "segments",
+    "words",
+    "diagnostics"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 40,
+      "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"
+    },
+    "audioHash": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "durationUs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.apve.invalid/v1/alignment-segment.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 5000
+    },
+    "words": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AlignedWord"
+      },
+      "minItems": 1,
+      "maxItems": 50000
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Diagnostic"
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    }
+  },
+  "$defs": {
+    "AlignedPhoneme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "startUs",
+        "endUs"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "startUs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "endUs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "AlignedWord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wordId",
+        "segmentId",
+        "position",
+        "original",
+        "normalized",
+        "startUs",
+        "endUs",
+        "status",
+        "provenance"
+      ],
+      "properties": {
+        "wordId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "segmentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50000
+        },
+        "original": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "normalized": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "startUs": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "endUs": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "aligned",
+            "unaligned",
+            "estimated"
+          ]
+        },
+        "provenance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "phonemes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AlignedPhoneme"
+          },
+          "minItems": 0,
+          "maxItems": 200
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unaligned"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "startUs": {
+                "type": "null"
+              },
+              "endUs": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "startUs": {
+                "type": "integer"
+              },
+              "endUs": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

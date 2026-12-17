@@ -1,0 +1,451 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/creative-knowledge.schema.json",
+  "title": "CreativeKnowledge",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "contentHash",
+    "projectId",
+    "source",
+    "licenseRef",
+    "status",
+    "fragment",
+    "dependencies"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "contentHash": {
+      "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeContentHash"
+    },
+    "projectId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "source": {
+      "$ref": "#/$defs/KnowledgeSource"
+    },
+    "licenseRef": {
+      "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+    },
+    "status": {
+      "$ref": "#/$defs/KnowledgeStatus"
+    },
+    "fragment": {
+      "$ref": "#/$defs/KnowledgeFragment"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/KnowledgeDependency"
+      },
+      "maxItems": 32,
+      "minItems": 0
+    }
+  },
+  "$defs": {
+    "KnowledgeCategory": {
+      "type": "string",
+      "enum": [
+        "NARRATIVE_RECIPE",
+        "STORYTELLING",
+        "HOOK",
+        "SCENE_RECIPE",
+        "SHOT",
+        "CAMERA",
+        "MOTION",
+        "CHARACTER_INTERACTION",
+        "STYLE",
+        "VISUAL_METAPHOR",
+        "TECHNICAL_VISUALIZATION",
+        "SEMANTIC_SYNC"
+      ]
+    },
+    "KnowledgeStatus": {
+      "type": "string",
+      "enum": [
+        "CANDIDATE",
+        "VALIDATED",
+        "APPROVED",
+        "DEPRECATED",
+        "REJECTED",
+        "REVOKED"
+      ]
+    },
+    "KnowledgeDependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource",
+        "contentHash",
+        "licenseRef"
+      ],
+      "properties": {
+        "resource": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"
+        },
+        "contentHash": {
+          "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeContentHash"
+        },
+        "licenseRef": {
+          "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+        }
+      }
+    },
+    "KnowledgeSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "productionId",
+        "planVersion",
+        "executionVersion",
+        "origin",
+        "artifacts",
+        "finalArtifact",
+        "qualityArtifact"
+      ],
+      "properties": {
+        "productionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "planVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "executionVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "origin": {
+          "const": "CONTROLLED"
+        },
+        "sceneId": {
+          "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeArtifactRevision"
+          },
+          "maxItems": 5,
+          "minItems": 1
+        },
+        "finalArtifact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "contentHash"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "contentHash": {
+              "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeContentHash"
+            }
+          }
+        },
+        "qualityArtifact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "contentHash"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "contentHash": {
+              "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeContentHash"
+            }
+          }
+        }
+      }
+    },
+    "KnowledgeParameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "beatCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4000
+        },
+        "beatSequence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Hook",
+              "Context",
+              "Explanation",
+              "Conflict",
+              "Comparison",
+              "TurningPoint",
+              "Resolution",
+              "Conclusion"
+            ]
+          },
+          "maxItems": 12,
+          "minItems": 1
+        },
+        "cue": {
+          "type": "string",
+          "enum": [
+            "OPENING",
+            "CHRONOLOGY",
+            "RECONSTRUCTION",
+            "INTERFACE",
+            "COMPARISON",
+            "INTERACTION",
+            "TITLE_FROM_BRIEF"
+          ]
+        },
+        "shotCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24
+        },
+        "layerCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "actionCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "transition": {
+          "$ref": "https://schemas.apve.invalid/v1/cinematic-plan.schema.json#/$defs/CinematicTransition"
+        },
+        "cameraPreset": {
+          "type": "string",
+          "enum": [
+            "camera.orbit",
+            "camera.dolly-forward",
+            "camera.pan",
+            "camera.zoom",
+            "camera.fixed"
+          ]
+        },
+        "theme": {
+          "type": "string",
+          "enum": [
+            "minimal",
+            "technical",
+            "cinematic",
+            "documentary",
+            "editorial",
+            "abstract"
+          ]
+        },
+        "anchors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "word",
+              "segment",
+              "beat",
+              "action",
+              "relative"
+            ]
+          },
+          "maxItems": 5,
+          "minItems": 1
+        }
+      }
+    },
+    "KnowledgeFragment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "stage",
+        "typologies",
+        "capabilities",
+        "beats",
+        "parameters"
+      ],
+      "properties": {
+        "category": {
+          "$ref": "#/$defs/KnowledgeCategory"
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "T01",
+            "T04",
+            "T05",
+            "T06",
+            "T07"
+          ]
+        },
+        "typologies": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/StoredTypology"
+          },
+          "maxItems": 8,
+          "minItems": 1
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+          },
+          "maxItems": 24,
+          "minItems": 0
+        },
+        "beats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Hook",
+              "Context",
+              "Explanation",
+              "Conflict",
+              "Comparison",
+              "TurningPoint",
+              "Resolution",
+              "Conclusion"
+            ]
+          },
+          "maxItems": 8,
+          "minItems": 0
+        },
+        "parameters": {
+          "$ref": "#/$defs/KnowledgeParameters"
+        }
+      }
+    },
+    "KnowledgeSuggestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "contentHash",
+        "sourceProductionId",
+        "sourcePlanVersion",
+        "fragment",
+        "dependencies"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "contentHash": {
+          "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeContentHash"
+        },
+        "sourceProductionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "sourcePlanVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "fragment": {
+          "$ref": "#/$defs/KnowledgeFragment"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KnowledgeDependency"
+          },
+          "maxItems": 32,
+          "minItems": 0
+        }
+      }
+    },
+    "KnowledgeUse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "contentHash",
+        "sourceProductionId",
+        "sourcePlanVersion",
+        "stage",
+        "reason"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "contentHash": {
+          "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeContentHash"
+        },
+        "sourceProductionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "sourcePlanVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "T01",
+            "T04",
+            "T05",
+            "T06",
+            "T07"
+          ]
+        },
+        "sceneId": {
+          "$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "CONTEXT_MATCH",
+            "LOCAL_RECIPE",
+            "TIMING_REFERENCE"
+          ]
+        }
+      }
+    }
+  }
+}

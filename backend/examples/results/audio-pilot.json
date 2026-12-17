@@ -1,0 +1,88 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "logicalProcessors": 12,
+  "python": "3.12.10",
+  "paidAudioApiCalls": 0,
+  "voiceSynthesisSeconds": 28.233085299958475,
+  "peakProcessRssBytes": 3238682624,
+  "cases": {
+    "tts-known": {
+      "method": "forced",
+      "durationUs": 6629312,
+      "observedScript": "la automatización procesa el treinta por ciento de las alertas. la api publica datos. datos confiables.",
+      "aligned": 14,
+      "words": 14,
+      "coverage": 1.0,
+      "parameters": {
+        "coverage": 1.0,
+        "asrUsed": false,
+        "timeUnit": "microseconds",
+        "normalizationOffsets": "unicode-code-points",
+        "medianReportedConfidence": 0.9390000000000001
+      },
+      "alignmentElapsedSeconds": 41.43764229991939,
+      "realTimeFactor": 6.2506700996904945,
+      "quantizationAt30Fps": {
+        "samples": 14,
+        "medianMs": 8.333333333333453,
+        "p95Ms": 16.3333333333334
+      },
+      "startError": null,
+      "endError": null,
+      "sourceSha256": "15ebc0f8b9fb7a2889e7252c264c4b7ea71dd5ffdb7f0068e9f8d2ccc5580680"
+    },
+    "human-known": {
+      "method": "forced",
+      "durationUs": 2741375,
+      "observedScript": "estados unidos mexicanos",
+      "aligned": 3,
+      "words": 3,
+      "coverage": 1.0,
+      "parameters": {
+        "coverage": 1.0,
+        "asrUsed": false,
+        "timeUnit": "microseconds",
+        "normalizationOffsets": "unicode-code-points",
+        "medianReportedConfidence": 0.985
+      },
+      "alignmentElapsedSeconds": 8.093470499967225,
+      "realTimeFactor": 2.95233979297514,
+      "quantizationAt30Fps": {
+        "samples": 3,
+        "medianMs": 2.0000000000000164,
+        "p95Ms": 15.666666666666629
+      },
+      "startError": null,
+      "endError": null,
+      "sourceSha256": "39a49dd0ee2a657d01806b17b783bcf0a261eb7933d1162e2d1cd90aa47cb591"
+    },
+    "human-unknown": {
+      "method": "asr-aligned",
+      "durationUs": 2741375,
+      "observedScript": "estados unidos mexicanos.",
+      "aligned": 3,
+      "words": 3,
+      "coverage": 1.0,
+      "parameters": {
+        "coverage": 1.0,
+        "asrUsed": true,
+        "timeUnit": "microseconds",
+        "normalizationOffsets": "unicode-code-points",
+        "medianReportedConfidence": 0.952
+      },
+      "alignmentElapsedSeconds": 23.808175200014375,
+      "realTimeFactor": 8.684756810000229,
+      "quantizationAt30Fps": {
+        "samples": 3,
+        "medianMs": 13.333333333333286,
+        "p95Ms": 13.999999999999998
+      },
+      "startError": null,
+      "endError": null,
+      "sourceSha256": "39a49dd0ee2a657d01806b17b783bcf0a261eb7933d1162e2d1cd90aa47cb591",
+      "wer": 0.0,
+      "cer": 0.0
+    }
+  }
+}

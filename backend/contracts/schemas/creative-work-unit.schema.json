@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json",
+  "title": "CreativeWorkUnit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "revision", "productionId", "productionVersion", "executionVersion", "targetPlanVersion", "stage", "key", "state", "attempt", "dependencyHash", "inputs", "outputs", "provider", "skills", "budget", "validations", "errors", "provenance"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "id": {"$ref": "#/$defs/CreativeUnitId"},
+    "revision": {"$ref": "#/$defs/CreativeUnitRevision"},
+    "productionId": {"$ref": "#/$defs/CreativeUnitId"},
+    "productionVersion": {"$ref": "#/$defs/CreativeUnitRevision"},
+    "executionVersion": {"$ref": "#/$defs/CreativeUnitRevision"},
+    "targetPlanVersion": {"$ref": "#/$defs/CreativeUnitRevision"},
+    "stage": {"$ref": "#/$defs/CreativeStage"},
+    "key": {"$ref": "#/$defs/CreativeUnitId"},
+    "state": {"type": "string", "enum": ["PENDING", "RUNNING", "VALIDATED", "FAILED", "CANCELLED"]},
+    "attempt": {"$ref": "#/$defs/CreativeUnitRevision"},
+    "dependencyHash": {"$ref": "#/$defs/CreativeContentHash"},
+    "inputs": {"type": "array", "items": {"$ref": "#/$defs/CreativeArtifactRevision"}},
+    "outputs": {"type": "array", "items": {"$ref": "#/$defs/CreativeArtifactRevision"}},
+    "provider": {"type": "string", "enum": ["LOCAL", "CODEX_SDK", "CHATGPT"]},
+    "model": {"$ref": "#/$defs/CreativeUnitId"},
+    "skills": {"type": "array", "items": {"$ref": "#/$defs/CreativeSkillReference"}, "maxItems": 30},
+    "batches": {"type": "array", "items": {"$ref": "#/$defs/CreativeContextBatch"}, "maxItems": 50},
+    "knowledge": {"type": "array", "items": {"$ref": "https://schemas.apve.invalid/v1/creative-knowledge.schema.json#/$defs/KnowledgeUse"}, "maxItems": 2048},
+    "budget": {"$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/TokenBudget"},
+    "usage": {"$ref": "https://schemas.apve.invalid/v1/usage-report.schema.json"},
+    "validations": {"type": "array", "items": {"$ref": "#/$defs/CreativeUnitId"}},
+    "errors": {"type": "array", "items": {"$ref": "#/$defs/CreativeUnitId"}},
+    "durationMs": {"type": "integer", "minimum": 0},
+    "provenance": {"type": "string", "enum": ["DETERMINISTIC", "SIMULATED"]}
+  },
+  "$defs": {
+    "CreativeStage": {"type": "string", "enum": ["T00", "T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08"]},
+    "CreativeUnitId": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"},
+    "CreativeUnitRevision": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "CreativeContentHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "CreativeArtifactRevision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "revision", "contract", "contractVersion", "contentHash"],
+      "properties": {
+        "id": {"$ref": "#/$defs/CreativeUnitId"},
+        "revision": {"$ref": "#/$defs/CreativeUnitRevision"},
+        "contract": {"$ref": "#/$defs/CreativeUnitId"},
+        "contractVersion": {"const": "1.0.0"},
+        "contentHash": {"$ref": "#/$defs/CreativeContentHash"}
+      }
+    },
+    "CreativeSkillReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "contentHash"],
+      "properties": {
+        "id": {"$ref": "#/$defs/CreativeUnitId"},
+        "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "contentHash": {"$ref": "#/$defs/CreativeContentHash"}
+      }
+    },
+    "CreativeContextBatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "shotIds", "reason", "estimatedTokens", "skillIds"],
+      "properties": {
+        "id": {"$ref": "#/$defs/CreativeUnitId"},
+        "shotIds": {"type": "array", "maxItems": 24, "uniqueItems": true, "items": {"$ref": "#/$defs/CreativeUnitId"}},
+        "reason": {"type": "string", "enum": ["production-scope", "compatible-shots", "shot-limit", "context-budget", "incompatible-capabilities-or-continuity"]},
+        "estimatedTokens": {"type": "integer", "minimum": 1, "maximum": 250000},
+        "skillIds": {"type": "array", "uniqueItems": true, "maxItems": 30, "items": {"$ref": "#/$defs/CreativeUnitId"}}
+      }
+    },
+    "CreativeUnitReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "revision", "dependencyHash", "skills", "batches", "model"],
+      "properties": {
+        "id": {"$ref": "#/$defs/CreativeUnitId"},
+        "revision": {"$ref": "#/$defs/CreativeUnitRevision"},
+        "dependencyHash": {"$ref": "#/$defs/CreativeContentHash"},
+        "skills": {"type": "array", "items": {"$ref": "#/$defs/CreativeSkillReference"}, "maxItems": 30},
+        "batches": {"type": "array", "items": {"$ref": "#/$defs/CreativeContextBatch"}, "minItems": 1, "maxItems": 50},
+        "knowledge": {"type": "array", "items": {"$ref": "https://schemas.apve.invalid/v1/creative-knowledge.schema.json#/$defs/KnowledgeUse"}, "maxItems": 2048},
+        "model": {"$ref": "#/$defs/CreativeUnitId"},
+        "usage": {"$ref": "https://schemas.apve.invalid/v1/usage-report.schema.json"}
+      }
+    }
+  }
+}

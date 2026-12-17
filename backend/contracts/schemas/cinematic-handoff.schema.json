@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/cinematic-handoff.schema.json",
+  "title": "CinematicHandoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "workUnitId", "workRevision", "dependencyHash", "cinematic", "synchronized"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "workUnitId": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitId"},
+    "workRevision": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeUnitRevision"},
+    "dependencyHash": {"$ref": "https://schemas.apve.invalid/v1/creative-work-unit.schema.json#/$defs/CreativeContentHash"},
+    "cinematic": {"$ref": "https://schemas.apve.invalid/v1/cinematic-plan.schema.json"},
+    "synchronized": {"$ref": "https://schemas.apve.invalid/v1/compiled-video-dsl.schema.json"}
+  }
+}

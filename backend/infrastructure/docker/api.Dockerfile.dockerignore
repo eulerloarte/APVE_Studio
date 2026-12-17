@@ -1,0 +1,16 @@
+**
+!backend/
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/alembic.ini
+!backend/examples/
+!backend/examples/narrated-templates/
+!backend/examples/narrated-templates/**
+!backend/migrations/
+!backend/migrations/**
+!backend/src/
+!backend/src/**
+!backend/skills/
+!backend/skills/**
+**/__pycache__
+**/*.pyc

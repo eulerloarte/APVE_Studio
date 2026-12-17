@@ -1,0 +1,153 @@
+name: APVE quality
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: pnpm/action-setup@f53f5227a9e83886ab598c617f3c170fab62f0d3 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: pnpm
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install locked dependencies
+        run: |
+          python -m pip install 'uv==0.13.10'
+          pnpm bootstrap
+      - name: Run quality gates
+        run: pnpm check
+
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install locked backend dependencies
+        run: |
+          python -m pip install 'uv==0.13.10'
+          python -m uv sync --project backend --locked
+      - name: Generate isolated service credentials
+        run: |
+          for name in APVE_TEST_POSTGRES_PASSWORD APVE_TEST_RABBITMQ_PASSWORD APVE_MIGRATOR_PASSWORD APVE_APP_PASSWORD APVE_INTERNAL_TOKEN; do
+            value=$(openssl rand -hex 24)
+            echo "::add-mask::$value"
+            echo "$name=$value" >> "$GITHUB_ENV"
+          done
+      - name: Bootstrap and migrate the disposable database
+        run: |
+          docker compose -f compose.test.yaml up --wait -d
+          export APVE_BOOTSTRAP_DATABASE_URL="postgresql://apve_test_admin:$APVE_TEST_POSTGRES_PASSWORD@127.0.0.1:15432/postgres"
+          system_id=$(python -m uv run --project backend --locked backend/scripts/bootstrap_postgres.py inspect | python -c 'import json, sys; print(json.load(sys.stdin)["system_identifier"])')
+          python -m uv run --project backend --locked backend/scripts/bootstrap_postgres.py apply --expected-system-id "$system_id"
+          migration_database_url="postgresql+psycopg://apve_migrator:$APVE_MIGRATOR_PASSWORD@127.0.0.1:15432/apve"
+          APVE_POSTGRES_SYSTEM_ID="$system_id" MIGRATION_DATABASE_URL="$migration_database_url" python -m uv run --project backend --locked alembic -c backend/alembic.ini upgrade head
+          {
+            runtime_database_url="postgresql+psycopg://apve_app:$APVE_APP_PASSWORD@127.0.0.1:15432/apve"
+            echo "DATABASE_URL=$runtime_database_url"
+            echo "APVE_TEST_DATABASE_URL=$runtime_database_url"
+            echo "MIGRATION_DATABASE_URL=$migration_database_url"
+            echo "RABBITMQ_URL=amqp://apve_test:$APVE_TEST_RABBITMQ_PASSWORD@127.0.0.1:15673/apve"
+            echo "APVE_POSTGRES_SYSTEM_ID=$system_id"
+            echo 'APVE_ISOLATED_TEST=1'
+          } >> "$GITHUB_ENV"
+      - name: Run PostgreSQL and RabbitMQ integration tests
+        run: python -m uv run --project backend --locked pytest backend -m integration
+      - name: Remove the disposable services
+        if: always()
+        run: docker compose -f compose.test.yaml down -v
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      PLAYWRIGHT_HTML_OPEN: never
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: pnpm/action-setup@f53f5227a9e83886ab598c617f3c170fab62f0d3 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: pnpm
+      - name: Install Studio dependencies and Chromium
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --filter @apve/studio exec playwright install --with-deps chromium
+      - name: Check the local editor and both viewport layouts
+        run: |
+          rm -f -- backend/examples/results/studio-desktop.png backend/examples/results/studio-mobile.png
+          pnpm --filter @apve/studio exec playwright test --project=flows --project=visual --reporter=line,html --global-timeout=240000
+          test -s backend/examples/results/studio-desktop.png
+          test -s backend/examples/results/studio-mobile.png
+      - name: Retain desktop and mobile captures
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: studio-captures
+          path: |
+            backend/examples/results/studio-desktop.png
+            backend/examples/results/studio-mobile.png
+          if-no-files-found: error
+      - name: Retain browser test reports and traces
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: studio-playwright
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+          if-no-files-found: warn
+
+  formal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Check APVE workflow invariants with TLC
+        run: python backend/verification/formal/verify.py --report formal-report.txt
+      - name: Retain the model-checking report
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: tlc-report
+          path: formal-report.txt
+          if-no-files-found: warn
+
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - name: Scan committed secrets
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --silent --show-error --output gitleaks.tar.gz \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.0/gitleaks_8.30.0_linux_x64.tar.gz
+          echo '79a3ab579b53f71efd634f3aaf7e04a0fa0cf206b7ed434638d1547a2470a66e  gitleaks.tar.gz' | sha256sum --check
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --redact "$GITHUB_WORKSPACE"

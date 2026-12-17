@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "cp05-simulation-v1",
+  "source": {
+    "baselineSha256": "77b207d497114dff84b223b54e703b55e80f547d1c338e4d4f19dd4703d2258c",
+    "corpusSha256": "f4091bd94ad3d1920dd817d7ad92dc64891c18564b3d3a510a78f1dc1e67c696",
+    "catalogSha256": "428a306e1bfa12cf56f5b42f847956997f771d3d7a740846d0d1df1e8221986c"
+  },
+  "cases": [
+    {"code":"BC01","fixture":"historia-tecnologica","typology":"historia-tecnologica"},
+    {"code":"BC02","fixture":"emprendimiento","typology":"emprendimiento","fault":"first-resource-proposal"},
+    {"code":"BC03","fixture":"programacion","typology":"programacion"},
+    {"code":"BC04","fixture":"inteligencia-artificial","typology":"inteligencia-artificial"},
+    {"code":"BC05","fixture":"visualizacion-de-datos","typology":"visualizacion-de-datos"},
+    {"code":"BC06","fixture":"hibrido","typology":"hibrido","twoShotsFor":"persona"}
+  ],
+  "pilot":["BC03","BC06"],
+  "repetitions":3,
+  "conditions": {
+    "durationSeconds":24,"width":1080,"height":1920,"fps":30,"seed":14,"audioMode":"none",
+    "previewScale":0.5,"provider":"CODEX_SDK","simulator":"fixed-fixture-v1",
+    "realModel":null,"realReasoningEffort":null,"concurrency":1,
+    "historicalBudgetCalls":3,"comparisonBudgetCalls":6,
+    "maxRepairs":1,"targetTokens":24000,"maxContextTokens":14000,"maxCandidates":12,"maxSeconds":30,
+    "simulatedReceipt":{"inputTokens":120,"outputTokens":45,"cachedInputTokens":0,"reasoningTokens":null},
+    "repairReceipt":"unknown"
+  },
+  "thresholds": {
+    "approval":"proposed-unapproved","missingResources":0,"invalidReferences":0,"literalChanges":0,
+    "manualAndTemplateCalls":0,"requiredCoveragePercent":100,"strictDurationToleranceSeconds":1,
+    "minimumCinemaScore":80,"qualityDeltaMinimum":0,"criticalRegressions":0,
+    "maximumReportedTokenIncreasePercent":15,"maximumPlanningLatencyIncreasePercent":25
+  },
+  "optimization":"shared-scene-context-per-envelope",
+  "scope":"one local machine, fixture turns, independent from provider latency, cinematic scoring and retirement",
+  "analysis":"deltas compare paired case/repetition totals; null metrics never enter averages as zero"
+}

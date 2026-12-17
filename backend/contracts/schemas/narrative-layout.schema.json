@@ -1,0 +1,562 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/narrative-layout.schema.json",
+  "title": "NarrativeLayout",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "normalization": {
+      "const": "whitespace-only"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/NarrativeSource"
+      },
+      "maxItems": 610
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/NarrativeSegment"
+      },
+      "maxItems": 4000
+    },
+    "storyBeats": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/StoryBeat"
+      },
+      "maxItems": 4000
+    },
+    "sceneRequirements": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.apve.invalid/v1/scene-requirement.schema.json"
+      },
+      "maxItems": 500
+    },
+    "dataFacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/NarrativeDataset"
+      },
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "normalization",
+    "sources",
+    "segments",
+    "storyBeats",
+    "sceneRequirements",
+    "dataFacts"
+  ],
+  "$defs": {
+    "NarrativeSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "prompt",
+            "description",
+            "objective",
+            "script",
+            "scene-narration",
+            "dataset"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        },
+        "datasetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "provenance": {
+          "type": "string",
+          "enum": [
+            "provided",
+            "derived"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "provenance"
+      ]
+    },
+    "NarrativeSegment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "sourceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16384
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16384
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        }
+      },
+      "required": [
+        "id",
+        "sourceId",
+        "start",
+        "end",
+        "text"
+      ]
+    },
+    "NarrativeIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "Hook",
+            "Context",
+            "Explanation",
+            "Conflict",
+            "Comparison",
+            "TurningPoint",
+            "Resolution",
+            "Conclusion"
+          ]
+        },
+        "sourceSegmentIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 4000,
+          "uniqueItems": true
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200,
+          "uniqueItems": true
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200,
+          "uniqueItems": true
+        },
+        "environment": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200,
+          "uniqueItems": true
+        },
+        "interactions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200,
+          "uniqueItems": true
+        },
+        "representations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200,
+          "uniqueItems": true
+        },
+        "metaphors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200,
+          "uniqueItems": true
+        },
+        "camera": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200,
+          "uniqueItems": true
+        },
+        "lighting": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200,
+          "uniqueItems": true
+        },
+        "composition": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200,
+          "uniqueItems": true
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200,
+          "uniqueItems": true
+        },
+        "pendingDecisions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200,
+          "uniqueItems": true
+        },
+        "silent": {
+          "type": "boolean"
+        },
+        "typology": {
+          "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/StoredTypology"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200,
+          "uniqueItems": true
+        }
+      },
+      "required": []
+    },
+    "StoryBeat": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "Hook",
+            "Context",
+            "Explanation",
+            "Conflict",
+            "Comparison",
+            "TurningPoint",
+            "Resolution",
+            "Conclusion"
+          ]
+        },
+        "narrativePurpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        },
+        "segmentIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 4000,
+          "uniqueItems": true
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200,
+          "uniqueItems": true
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200,
+          "uniqueItems": true
+        },
+        "datasetIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 4000,
+          "uniqueItems": true
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200,
+          "uniqueItems": true
+        },
+        "estimatedDurationSeconds": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 3600
+        }
+      },
+      "required": [
+        "id",
+        "narrativePurpose",
+        "segmentIds",
+        "entities",
+        "concepts",
+        "datasetIds",
+        "constraints",
+        "estimatedDurationSeconds"
+      ]
+    },
+    "Shot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "camera": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Camera"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "SceneNarrative": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "delivery": {
+          "type": "string",
+          "enum": [
+            "spoken",
+            "silent",
+            "unassigned"
+          ]
+        },
+        "segmentIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 4000,
+          "uniqueItems": true
+        },
+        "storyBeatIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 4000,
+          "uniqueItems": true
+        },
+        "requirementIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 4000,
+          "uniqueItems": true
+        },
+        "shots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Shot"
+          },
+          "maxItems": 1,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "delivery",
+        "segmentIds",
+        "storyBeatIds",
+        "requirementIds",
+        "shots"
+      ]
+    },
+    "DatasetComparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "valueKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "firstRow": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lastRow": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "increase",
+            "decrease",
+            "unchanged"
+          ]
+        }
+      },
+      "required": [
+        "valueKey",
+        "firstRow",
+        "lastRow",
+        "direction"
+      ]
+    },
+    "NarrativeDataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "datasetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "variableKeys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 4000,
+          "uniqueItems": true
+        },
+        "periodKeys": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 4000,
+          "uniqueItems": true
+        },
+        "comparisons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DatasetComparison"
+          },
+          "maxItems": 200
+        }
+      },
+      "required": [
+        "datasetId",
+        "variableKeys",
+        "periodKeys",
+        "comparisons"
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Notificación de flujo",
+  "narrative": "Prueba del registro de una nueva tarjeta de notificación y de sus variantes mediante parámetros declarativos.",
+  "scenes": [
+    {
+      "id": "approval",
+      "narrativePurpose": "Verificar legibilidad después del arranque del flujo",
+      "strategy": "composition",
+      "targetDurationSeconds": 5,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Cada entrega\ntiene una señal",
+            "kicker": "AUTOMATIZACIÓN"
+          }
+        },
+        {
+          "componentId": "interface.flow-diagram",
+          "version": "1.0.0",
+          "props": {
+            "title": "Flujo verificado",
+            "items": [
+              {
+                "label": "Validar solicitud"
+              },
+              {
+                "label": "Asignar responsable"
+              },
+              {
+                "label": "Notificar al equipo"
+              }
+            ]
+          }
+        },
+        {
+          "componentId": "interface.notification-banner",
+          "version": "1.1.0",
+          "props": {
+            "title": "Proceso completado",
+            "message": "El equipo recibió la confirmación de la solicitud.",
+            "level": "success"
+          }
+        }
+      ]
+    }
+  ]
+}

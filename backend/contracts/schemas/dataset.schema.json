@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/dataset.schema.json",
+  "title": "Dataset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "columns",
+    "rows"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/DatasetColumn"
+      },
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+      },
+      "minItems": 1,
+      "maxItems": 10000
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384
+    },
+    "source": {
+      "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/SourceAttribution"
+    }
+  },
+  "$defs": {
+    "DatasetColumn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "label",
+        "kind"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "category",
+            "number",
+            "date"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      }
+    }
+  }
+}

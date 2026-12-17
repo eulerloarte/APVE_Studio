@@ -1,0 +1,463 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/narrative-profile.schema.json",
+  "title": "NarrativeProfile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [],
+  "properties": {
+    "visualDescription": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384
+    },
+    "typologies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/StoredTypology"
+      },
+      "maxItems": 8,
+      "uniqueItems": true
+    },
+    "platform": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "format": {
+      "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/ProductionFormat"
+    },
+    "safeZones": {
+      "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/SafeZones"
+    },
+    "duration": {
+      "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/DurationPolicy"
+    },
+    "pronunciation": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/PronunciationEntry"
+      },
+      "maxItems": 100
+    },
+    "speed": {
+      "type": "number",
+      "minimum": 0.75,
+      "maximum": 1.25
+    },
+    "captions": {
+      "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/CaptionPreferences"
+    },
+    "music": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+      },
+      "maxItems": 6,
+      "uniqueItems": true
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+      },
+      "maxItems": 6,
+      "uniqueItems": true
+    },
+    "mix": {
+      "type": "string",
+      "enum": [
+        "existing-voice-mix",
+        "off"
+      ]
+    },
+    "factualPolicy": {
+      "type": "string",
+      "enum": [
+        "REPORT",
+        "VERIFY_GENERATED",
+        "VERIFY_ALL"
+      ]
+    },
+    "authorizedEvidence": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/AuthorizedEvidence"
+      },
+      "maxItems": 500
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/ClaimInput"
+      },
+      "maxItems": 500
+    }
+  },
+  "$defs": {
+    "Typology": {
+      "type": "string",
+      "enum": [
+        "tecnico-consola",
+        "historia-tecnologica",
+        "comparativa-negocios",
+        "analisis-y-guia"
+      ]
+    },
+    "LegacyTypology": {
+      "description": "Historical labels retained to read stored documents and artifacts without changing their hashes.",
+      "type": "string",
+      "enum": [
+        "emprendimiento",
+        "programacion",
+        "inteligencia-artificial",
+        "finanzas",
+        "visualizacion-de-datos",
+        "divulgacion",
+        "hibrido"
+      ]
+    },
+    "StoredTypology": {
+      "anyOf": [
+        {"$ref": "#/$defs/Typology"},
+        {"$ref": "#/$defs/LegacyTypology"}
+      ]
+    },
+    "ProductionFormat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "fps"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8192
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8192
+        },
+        "fps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "aspectRatio": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[1-9][0-9]{0,3}:[1-9][0-9]{0,3}$"
+        }
+      }
+    },
+    "SafeZones": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ],
+      "properties": {
+        "top": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.99
+        },
+        "right": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.99
+        },
+        "bottom": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.99
+        },
+        "left": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.99
+        }
+      }
+    },
+    "DurationPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "toleranceSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "strict": {
+          "type": "boolean"
+        },
+        "editableSpeedAdjustment": {
+          "type": "boolean"
+        }
+      }
+    },
+    "PronunciationEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "term",
+        "spoken"
+      ],
+      "properties": {
+        "term": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^\\S+$"
+        },
+        "spoken": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      }
+    },
+    "CaptionPreferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "top",
+            "center",
+            "bottom"
+          ]
+        },
+        "style": {
+          "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+        },
+        "maxCharacters": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 80
+        }
+      }
+    },
+    "ClaimInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "statement",
+        "kind"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "FACT",
+            "OPINION",
+            "HYPOTHESIS",
+            "FICTION",
+            "VISUAL_METAPHOR"
+          ]
+        },
+        "provenance": {
+          "type": "string",
+          "enum": [
+            "USER_PROVIDED",
+            "DATASET",
+            "EXTERNAL"
+          ]
+        },
+        "sceneIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "maxItems": 200,
+          "uniqueItems": true
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "maxItems": 500,
+          "uniqueItems": true
+        }
+      }
+    },
+    "NarrativeRelation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fromSceneId",
+        "toSceneId",
+        "kind"
+      ],
+      "properties": {
+        "fromSceneId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "toSceneId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "chronology",
+            "causation",
+            "contrast",
+            "depends-on",
+            "explains",
+            "resolves"
+          ]
+        }
+      }
+    },
+    "EvidenceCell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "row",
+        "column"
+      ],
+      "properties": {
+        "row": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "column": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        }
+      }
+    },
+    "AuthorizedEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "statement",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "DATASET",
+            "EXTERNAL"
+          ]
+        },
+        "datasetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "cell": {
+          "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/EvidenceCell"
+        },
+        "otherCell": {
+          "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/EvidenceCell"
+        },
+        "periodCell": {
+          "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/EvidenceCell"
+        },
+        "expectedPeriod": {"type": "string", "minLength": 1, "maxLength": 192},
+        "operation": {
+          "type": "string",
+          "enum": [
+            "cell",
+            "difference",
+            "percent-change"
+          ]
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192
+            }
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "externalReference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        }
+      }
+    }
+  }
+}

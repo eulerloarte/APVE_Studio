@@ -1,0 +1,349 @@
+{
+  "inputs": {
+    "narrative": "27b6e4aa2739ddbdb835d3c1c02422b44074029e7d30e8aa79e220969b11b939",
+    "narration": null
+  },
+  "model": "cp-03-simulated",
+  "batches": [
+    {
+      "stage": "T04",
+      "shotIds": [],
+      "skills": [
+        {
+          "id": "creative-director",
+          "version": "1.0.0",
+          "contentHash": "efa6e348b58e299946ec4a65db5e89abfd743a6a53c1732d5446a27f614a5074"
+        },
+        {
+          "id": "data-storytelling",
+          "version": "1.0.0",
+          "contentHash": "a8bad394c76127ab0f0ae61fa30f825a31154500c7e0cbd6fc87e1d829ff6e98"
+        },
+        {
+          "id": "procedural-3d",
+          "version": "1.0.0",
+          "contentHash": "f5d52a123d49d917330e090e4929e9c33575408c0db7b0758353e34af41702b2"
+        },
+        {
+          "id": "video-dsl",
+          "version": "1.0.0",
+          "contentHash": "d41a6de11f6ac94bdd16ed5d7e66ff7804e4d10c9567774b27fb8361b63cd0d2"
+        }
+      ],
+      "estimatedTokens": 3465,
+      "repair": false,
+      "reason": "production-scope"
+    },
+    {
+      "stage": "T06",
+      "shotIds": [
+        "exchange-1",
+        "exchange-2",
+        "exchange-3",
+        "exchange-4"
+      ],
+      "skills": [
+        {
+          "id": "scene-planner",
+          "version": "1.0.0",
+          "contentHash": "b7fcabbcec3e3077f79542fb8d16b6b1e3e1d3876accb8277fec3c2801e4f5ee"
+        },
+        {
+          "id": "character-animation",
+          "version": "1.0.0",
+          "contentHash": "0276a8357a349e22233d87259f4a87f52326ce2a815fc838384f0087de92ffea"
+        },
+        {
+          "id": "creative-director",
+          "version": "1.0.0",
+          "contentHash": "efa6e348b58e299946ec4a65db5e89abfd743a6a53c1732d5446a27f614a5074"
+        },
+        {
+          "id": "motion-design",
+          "version": "1.0.0",
+          "contentHash": "1c2314f20dc7bb63862629f8afc28977112190fe37ada14ee05c7d36784b771e"
+        },
+        {
+          "id": "procedural-3d",
+          "version": "1.0.0",
+          "contentHash": "f5d52a123d49d917330e090e4929e9c33575408c0db7b0758353e34af41702b2"
+        },
+        {
+          "id": "video-dsl",
+          "version": "1.0.0",
+          "contentHash": "d41a6de11f6ac94bdd16ed5d7e66ff7804e4d10c9567774b27fb8361b63cd0d2"
+        }
+      ],
+      "estimatedTokens": 4920,
+      "repair": false,
+      "reason": "shot-limit"
+    },
+    {
+      "stage": "T06",
+      "shotIds": [
+        "diagram-1"
+      ],
+      "skills": [
+        {
+          "id": "scene-planner",
+          "version": "1.0.0",
+          "contentHash": "b7fcabbcec3e3077f79542fb8d16b6b1e3e1d3876accb8277fec3c2801e4f5ee"
+        },
+        {
+          "id": "creative-director",
+          "version": "1.0.0",
+          "contentHash": "efa6e348b58e299946ec4a65db5e89abfd743a6a53c1732d5446a27f614a5074"
+        },
+        {
+          "id": "procedural-3d",
+          "version": "1.0.0",
+          "contentHash": "f5d52a123d49d917330e090e4929e9c33575408c0db7b0758353e34af41702b2"
+        },
+        {
+          "id": "video-dsl",
+          "version": "1.0.0",
+          "contentHash": "d41a6de11f6ac94bdd16ed5d7e66ff7804e4d10c9567774b27fb8361b63cd0d2"
+        }
+      ],
+      "estimatedTokens": 2473,
+      "repair": false,
+      "reason": "incompatible-capabilities-or-continuity"
+    },
+    {
+      "stage": "T06",
+      "shotIds": [
+        "results-1"
+      ],
+      "skills": [
+        {
+          "id": "scene-planner",
+          "version": "1.0.0",
+          "contentHash": "b7fcabbcec3e3077f79542fb8d16b6b1e3e1d3876accb8277fec3c2801e4f5ee"
+        },
+        {
+          "id": "creative-director",
+          "version": "1.0.0",
+          "contentHash": "efa6e348b58e299946ec4a65db5e89abfd743a6a53c1732d5446a27f614a5074"
+        },
+        {
+          "id": "data-storytelling",
+          "version": "1.0.0",
+          "contentHash": "a8bad394c76127ab0f0ae61fa30f825a31154500c7e0cbd6fc87e1d829ff6e98"
+        },
+        {
+          "id": "procedural-3d",
+          "version": "1.0.0",
+          "contentHash": "f5d52a123d49d917330e090e4929e9c33575408c0db7b0758353e34af41702b2"
+        },
+        {
+          "id": "video-dsl",
+          "version": "1.0.0",
+          "contentHash": "d41a6de11f6ac94bdd16ed5d7e66ff7804e4d10c9567774b27fb8361b63cd0d2"
+        }
+      ],
+      "estimatedTokens": 2877,
+      "repair": false,
+      "reason": "compatible-shots"
+    }
+  ],
+  "motionSkills": [
+    {
+      "shotId": "exchange-1",
+      "manifest": [
+        {
+          "id": "motion-design",
+          "version": "1.0.0",
+          "contentHash": "1c2314f20dc7bb63862629f8afc28977112190fe37ada14ee05c7d36784b771e"
+        },
+        {
+          "id": "character-animation",
+          "version": "1.0.0",
+          "contentHash": "0276a8357a349e22233d87259f4a87f52326ce2a815fc838384f0087de92ffea"
+        },
+        {
+          "id": "procedural-3d",
+          "version": "1.0.0",
+          "contentHash": "f5d52a123d49d917330e090e4929e9c33575408c0db7b0758353e34af41702b2"
+        },
+        {
+          "id": "scene-planner",
+          "version": "1.0.0",
+          "contentHash": "b7fcabbcec3e3077f79542fb8d16b6b1e3e1d3876accb8277fec3c2801e4f5ee"
+        },
+        {
+          "id": "video-dsl",
+          "version": "1.0.0",
+          "contentHash": "d41a6de11f6ac94bdd16ed5d7e66ff7804e4d10c9567774b27fb8361b63cd0d2"
+        }
+      ]
+    },
+    {
+      "shotId": "exchange-2",
+      "manifest": [
+        {
+          "id": "motion-design",
+          "version": "1.0.0",
+          "contentHash": "1c2314f20dc7bb63862629f8afc28977112190fe37ada14ee05c7d36784b771e"
+        },
+        {
+          "id": "character-animation",
+          "version": "1.0.0",
+          "contentHash": "0276a8357a349e22233d87259f4a87f52326ce2a815fc838384f0087de92ffea"
+        },
+        {
+          "id": "procedural-3d",
+          "version": "1.0.0",
+          "contentHash": "f5d52a123d49d917330e090e4929e9c33575408c0db7b0758353e34af41702b2"
+        },
+        {
+          "id": "scene-planner",
+          "version": "1.0.0",
+          "contentHash": "b7fcabbcec3e3077f79542fb8d16b6b1e3e1d3876accb8277fec3c2801e4f5ee"
+        },
+        {
+          "id": "video-dsl",
+          "version": "1.0.0",
+          "contentHash": "d41a6de11f6ac94bdd16ed5d7e66ff7804e4d10c9567774b27fb8361b63cd0d2"
+        }
+      ]
+    },
+    {
+      "shotId": "exchange-3",
+      "manifest": [
+        {
+          "id": "motion-design",
+          "version": "1.0.0",
+          "contentHash": "1c2314f20dc7bb63862629f8afc28977112190fe37ada14ee05c7d36784b771e"
+        },
+        {
+          "id": "character-animation",
+          "version": "1.0.0",
+          "contentHash": "0276a8357a349e22233d87259f4a87f52326ce2a815fc838384f0087de92ffea"
+        },
+        {
+          "id": "procedural-3d",
+          "version": "1.0.0",
+          "contentHash": "f5d52a123d49d917330e090e4929e9c33575408c0db7b0758353e34af41702b2"
+        },
+        {
+          "id": "scene-planner",
+          "version": "1.0.0",
+          "contentHash": "b7fcabbcec3e3077f79542fb8d16b6b1e3e1d3876accb8277fec3c2801e4f5ee"
+        },
+        {
+          "id": "video-dsl",
+          "version": "1.0.0",
+          "contentHash": "d41a6de11f6ac94bdd16ed5d7e66ff7804e4d10c9567774b27fb8361b63cd0d2"
+        }
+      ]
+    },
+    {
+      "shotId": "exchange-4",
+      "manifest": [
+        {
+          "id": "motion-design",
+          "version": "1.0.0",
+          "contentHash": "1c2314f20dc7bb63862629f8afc28977112190fe37ada14ee05c7d36784b771e"
+        },
+        {
+          "id": "character-animation",
+          "version": "1.0.0",
+          "contentHash": "0276a8357a349e22233d87259f4a87f52326ce2a815fc838384f0087de92ffea"
+        },
+        {
+          "id": "procedural-3d",
+          "version": "1.0.0",
+          "contentHash": "f5d52a123d49d917330e090e4929e9c33575408c0db7b0758353e34af41702b2"
+        },
+        {
+          "id": "scene-planner",
+          "version": "1.0.0",
+          "contentHash": "b7fcabbcec3e3077f79542fb8d16b6b1e3e1d3876accb8277fec3c2801e4f5ee"
+        },
+        {
+          "id": "video-dsl",
+          "version": "1.0.0",
+          "contentHash": "d41a6de11f6ac94bdd16ed5d7e66ff7804e4d10c9567774b27fb8361b63cd0d2"
+        }
+      ]
+    },
+    {
+      "shotId": "code-1",
+      "manifest": [
+        {
+          "id": "motion-design",
+          "version": "1.0.0",
+          "contentHash": "1c2314f20dc7bb63862629f8afc28977112190fe37ada14ee05c7d36784b771e"
+        },
+        {
+          "id": "scene-planner",
+          "version": "1.0.0",
+          "contentHash": "b7fcabbcec3e3077f79542fb8d16b6b1e3e1d3876accb8277fec3c2801e4f5ee"
+        },
+        {
+          "id": "video-dsl",
+          "version": "1.0.0",
+          "contentHash": "d41a6de11f6ac94bdd16ed5d7e66ff7804e4d10c9567774b27fb8361b63cd0d2"
+        }
+      ]
+    },
+    {
+      "shotId": "diagram-1",
+      "manifest": [
+        {
+          "id": "motion-design",
+          "version": "1.0.0",
+          "contentHash": "1c2314f20dc7bb63862629f8afc28977112190fe37ada14ee05c7d36784b771e"
+        },
+        {
+          "id": "scene-planner",
+          "version": "1.0.0",
+          "contentHash": "b7fcabbcec3e3077f79542fb8d16b6b1e3e1d3876accb8277fec3c2801e4f5ee"
+        },
+        {
+          "id": "video-dsl",
+          "version": "1.0.0",
+          "contentHash": "d41a6de11f6ac94bdd16ed5d7e66ff7804e4d10c9567774b27fb8361b63cd0d2"
+        }
+      ]
+    },
+    {
+      "shotId": "results-1",
+      "manifest": [
+        {
+          "id": "motion-design",
+          "version": "1.0.0",
+          "contentHash": "1c2314f20dc7bb63862629f8afc28977112190fe37ada14ee05c7d36784b771e"
+        },
+        {
+          "id": "data-storytelling",
+          "version": "1.0.0",
+          "contentHash": "a8bad394c76127ab0f0ae61fa30f825a31154500c7e0cbd6fc87e1d829ff6e98"
+        },
+        {
+          "id": "scene-planner",
+          "version": "1.0.0",
+          "contentHash": "b7fcabbcec3e3077f79542fb8d16b6b1e3e1d3876accb8277fec3c2801e4f5ee"
+        },
+        {
+          "id": "video-dsl",
+          "version": "1.0.0",
+          "contentHash": "d41a6de11f6ac94bdd16ed5d7e66ff7804e4d10c9567774b27fb8361b63cd0d2"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "schemaVersion": "1.0.0",
+    "mode": "ASSISTED",
+    "productionId": "cp03-fixture",
+    "creativeCalls": 4,
+    "repairs": 0,
+    "contextTokensEstimated": 13735,
+    "inputTokens": null,
+    "cachedInputTokens": null,
+    "outputTokens": null,
+    "llmApiCostUsd": null,
+    "audioApiCostUsd": 0
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Control de entrega",
+  "narrative": "Verificar órdenes",
+  "scenes": [
+    {
+      "id": "scene-1",
+      "narrativePurpose": "Verificar órdenes",
+      "strategy": "composition",
+      "targetDurationSeconds": 2.0,
+      "layers": [],
+      "narration": "  La prueba conserva este guion. ",
+      "narrativeTrace": {
+        "delivery": "spoken",
+        "segmentIds": [
+          "script-0-33"
+        ],
+        "storyBeatIds": [
+          "beat-1-1"
+        ],
+        "requirementIds": [
+          "requirement-1"
+        ],
+        "shots": [
+          {
+            "id": "shot-1"
+          }
+        ]
+      },
+      "datasetIds": []
+    }
+  ],
+  "planVersion": 1,
+  "narrativeLayout": {
+    "schemaVersion": "1.0.0",
+    "normalization": "whitespace-only",
+    "sources": [
+      {
+        "id": "objective",
+        "kind": "objective",
+        "text": "Verificar órdenes",
+        "provenance": "provided"
+      },
+      {
+        "id": "script",
+        "kind": "script",
+        "text": "  La prueba conserva este guion. ",
+        "provenance": "provided"
+      }
+    ],
+    "segments": [
+      {
+        "id": "objective-0-17",
+        "sourceId": "objective",
+        "start": 0,
+        "end": 17,
+        "text": "Verificar órdenes"
+      },
+      {
+        "id": "script-0-33",
+        "sourceId": "script",
+        "start": 0,
+        "end": 33,
+        "text": "  La prueba conserva este guion. "
+      }
+    ],
+    "storyBeats": [
+      {
+        "id": "beat-1-1",
+        "narrativePurpose": "Verificar órdenes",
+        "segmentIds": [
+          "script-0-33",
+          "objective-0-17"
+        ],
+        "entities": [],
+        "concepts": [
+          "Control de entrega"
+        ],
+        "datasetIds": [],
+        "constraints": [],
+        "estimatedDurationSeconds": 2.0
+      }
+    ],
+    "sceneRequirements": [
+      {
+        "schemaVersion": "1.0.0",
+        "id": "requirement-1",
+        "narrativePurpose": "Verificar órdenes",
+        "concepts": [
+          "Control de entrega"
+        ],
+        "targetDurationSeconds": 2.0,
+        "datasetIds": [],
+        "storyBeatIds": [
+          "beat-1-1"
+        ],
+        "segmentIds": [
+          "script-0-33",
+          "objective-0-17"
+        ],
+        "anchorIds": [],
+        "constraints": []
+      }
+    ],
+    "dataFacts": []
+  },
+  "cinematic": {
+    "schemaVersion": "1.0.0",
+    "direction": {
+      "id": "cp04-direction",
+      "style": "Editorial",
+      "rhythm": "Pausa controlada",
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "safeInset": 0.12
+      },
+      "constraints": [],
+      "beats": [
+        {
+          "beatId": "beat-1-1",
+          "visualEvent": "Verificar órdenes",
+          "claimIds": []
+        }
+      ],
+      "entities": [],
+      "scenes": [
+        {
+          "sceneId": "scene-1",
+          "directionId": "cp04-direction",
+          "beatIds": [
+            "beat-1-1"
+          ],
+          "requirementIds": [
+            "requirement-1"
+          ],
+          "typologies": [
+            "divulgacion"
+          ],
+          "continuity": "editorial",
+          "constraints": [],
+          "shots": [
+            {
+              "id": "scene-1-main",
+              "beatIds": [
+                "beat-1-1"
+              ],
+              "weight": 1,
+              "framing": "Encuadre frontal",
+              "slots": [
+                {
+                  "id": "title",
+                  "capabilities": [
+                    "title"
+                  ],
+                  "actions": [],
+                  "purpose": "Presentar el tema",
+                  "textRationale": "El título identifica el tema sobre el fondo de la escena."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "assignments": [
+      {
+        "sceneId": "scene-1",
+        "strategy": "B",
+        "slots": [
+          {
+            "shotId": "scene-1-main",
+            "slotId": "title",
+            "resource": {
+              "componentId": "typography.animated-title",
+              "version": "1.0.0"
+            },
+            "contentHash": "08324e7cc4fb133430af35bd0306c6ef9883ef79067c329cc8ff5f4c1860bb0e",
+            "dependencyRefs": []
+          }
+        ],
+        "missing": []
+      }
+    ],
+    "shots": [
+      {
+        "id": "scene-1-main",
+        "sceneId": "scene-1",
+        "directionId": "cp04-direction",
+        "beatIds": [
+          "beat-1-1"
+        ],
+        "layers": [
+          {
+            "slotId": "title",
+            "resource": {
+              "componentId": "typography.animated-title",
+              "version": "1.0.0"
+            },
+            "props": {
+              "text": "Control de entrega"
+            },
+            "initial": {
+              "x": 0.5,
+              "y": 0.5,
+              "scale": 1,
+              "opacity": 1
+            },
+            "final": {
+              "x": 0.5,
+              "y": 0.5,
+              "scale": 1,
+              "opacity": 1
+            }
+          }
+        ],
+        "actions": []
+      }
+    ]
+  },
+  "datasets": []
+}

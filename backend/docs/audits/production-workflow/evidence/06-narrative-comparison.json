@@ -1,0 +1,723 @@
+{
+  "input": {
+    "schemaVersion": "1.0.0",
+    "topic": "Consumo del turno",
+    "objective": "Comparar las lecturas del medidor",
+    "audience": "Equipo de operaciones",
+    "language": "es-PE",
+    "targetDurationSeconds": 30,
+    "mode": "ASSISTED",
+    "executionPolicy": "REVIEW_REQUIRED",
+    "script": "  Observamos el medidor.\r\nComparamos los dos meses. El consumo fue menor. ",
+    "creativePrompt": "Comunica el cambio de consumo.",
+    "narrativeDescription": "Abre con el medidor, deja una pausa visual y luego muestra la comparaci\u00f3n.",
+    "datasets": [
+      {
+        "schemaVersion": "1.0.0",
+        "id": "consumo",
+        "title": "Lecturas del turno",
+        "columns": [
+          {
+            "key": "fecha",
+            "label": "Fecha",
+            "kind": "date"
+          },
+          {
+            "key": "uso",
+            "label": "Consumo",
+            "kind": "number",
+            "unit": "kWh"
+          }
+        ],
+        "rows": [
+          {
+            "fecha": "2026-01-01",
+            "uso": 35
+          },
+          {
+            "fecha": "2026-02-01",
+            "uso": 29
+          }
+        ],
+        "source": {
+          "name": "Medidor de campo"
+        }
+      }
+    ],
+    "constraints": [
+      "Conservar el orden de los acontecimientos"
+    ]
+  },
+  "proposal": {
+    "schemaVersion": "1.0.0",
+    "title": "Consumo del turno",
+    "narrative": "Comparar las lecturas del medidor",
+    "scenes": [
+      {
+        "id": "apertura",
+        "narrativePurpose": "Presentar el medidor",
+        "strategy": "composition",
+        "targetDurationSeconds": 10,
+        "layers": [
+          {
+            "componentId": "typography.animated-title",
+            "version": "1.0.0",
+            "props": {
+              "text": "Consumo del turno"
+            }
+          }
+        ],
+        "intent": {
+          "purpose": "Hook",
+          "sourceSegmentIds": [
+            "script-0-26"
+          ],
+          "entities": [
+            "medidor"
+          ],
+          "environment": [
+            "lugar de medici\u00f3n"
+          ],
+          "composition": [
+            "medidor protagonista"
+          ]
+        }
+      },
+      {
+        "id": "pausa",
+        "narrativePurpose": "Pausa visual",
+        "strategy": "composition",
+        "targetDurationSeconds": 10,
+        "layers": [
+          {
+            "componentId": "typography.animated-title",
+            "version": "1.0.0",
+            "props": {
+              "text": "Lectura del medidor"
+            }
+          }
+        ],
+        "intent": {
+          "pendingDecisions": [
+            "Confirmar el encuadre de detalle"
+          ],
+          "silent": true
+        }
+      },
+      {
+        "id": "cierre",
+        "narrativePurpose": "Comparar las dos lecturas",
+        "strategy": "composition",
+        "targetDurationSeconds": 10,
+        "layers": [
+          {
+            "componentId": "data.bar-chart",
+            "version": "1.0.0",
+            "props": {
+              "dataset": {
+                "id": "consumo",
+                "labelKey": "fecha",
+                "valueKey": "uso"
+              }
+            }
+          }
+        ],
+        "intent": {
+          "purpose": "Comparison",
+          "sourceSegmentIds": [
+            "script-26-52",
+            "script-52-74"
+          ],
+          "representations": [
+            "comparaci\u00f3n de dos per\u00edodos"
+          ]
+        },
+        "datasetIds": [
+          "consumo"
+        ]
+      }
+    ]
+  },
+  "historicalProjection": {
+    "schemaVersion": "1.0.0",
+    "title": "Consumo del turno",
+    "narrative": "Comparar las lecturas del medidor",
+    "scenes": [
+      {
+        "id": "apertura",
+        "narrativePurpose": "Presentar el medidor",
+        "strategy": "composition",
+        "targetDurationSeconds": 10,
+        "layers": [
+          {
+            "componentId": "typography.animated-title",
+            "version": "1.0.0",
+            "props": {
+              "text": "Consumo del turno"
+            }
+          }
+        ],
+        "narration": "  Observamos el medidor.\r\nComparamos los dos meses. El consumo fue menor. "
+      },
+      {
+        "id": "pausa",
+        "narrativePurpose": "Pausa visual",
+        "strategy": "composition",
+        "targetDurationSeconds": 10,
+        "layers": [
+          {
+            "componentId": "typography.animated-title",
+            "version": "1.0.0",
+            "props": {
+              "text": "Lectura del medidor"
+            }
+          }
+        ]
+      },
+      {
+        "id": "cierre",
+        "narrativePurpose": "Comparar las dos lecturas",
+        "strategy": "composition",
+        "targetDurationSeconds": 10,
+        "layers": [
+          {
+            "componentId": "data.bar-chart",
+            "version": "1.0.0",
+            "props": {
+              "dataset": {
+                "id": "consumo",
+                "labelKey": "fecha",
+                "valueKey": "uso"
+              }
+            }
+          }
+        ],
+        "datasetIds": [
+          "consumo"
+        ]
+      }
+    ],
+    "datasets": [
+      {
+        "schemaVersion": "1.0.0",
+        "id": "consumo",
+        "title": "Lecturas del turno",
+        "columns": [
+          {
+            "key": "fecha",
+            "label": "Fecha",
+            "kind": "date"
+          },
+          {
+            "key": "uso",
+            "label": "Consumo",
+            "kind": "number",
+            "unit": "kWh"
+          }
+        ],
+        "rows": [
+          {
+            "fecha": "2026-01-01",
+            "uso": 35
+          },
+          {
+            "fecha": "2026-02-01",
+            "uso": 29
+          }
+        ],
+        "source": {
+          "name": "Medidor de campo"
+        }
+      }
+    ]
+  },
+  "materializedPlan": {
+    "schemaVersion": "1.0.0",
+    "title": "Consumo del turno",
+    "narrative": "Comparar las lecturas del medidor",
+    "scenes": [
+      {
+        "id": "apertura",
+        "narrativePurpose": "Presentar el medidor",
+        "strategy": "composition",
+        "targetDurationSeconds": 10,
+        "layers": [
+          {
+            "componentId": "typography.animated-title",
+            "version": "1.0.0",
+            "props": {
+              "text": "Consumo del turno"
+            }
+          }
+        ],
+        "narration": "  Observamos el medidor.\r\n",
+        "intent": {
+          "purpose": "Hook",
+          "sourceSegmentIds": [
+            "script-0-26",
+            "objective-0-33",
+            "prompt-0-30",
+            "description-0-74"
+          ],
+          "entities": [
+            "medidor"
+          ],
+          "environment": [
+            "lugar de medici\u00f3n"
+          ],
+          "composition": [
+            "medidor protagonista"
+          ]
+        },
+        "narrativeTrace": {
+          "delivery": "spoken",
+          "segmentIds": [
+            "script-0-26"
+          ],
+          "storyBeatIds": [
+            "beat-1-1"
+          ],
+          "requirementIds": [
+            "requirement-1"
+          ],
+          "shots": [
+            {
+              "id": "shot-1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pausa",
+        "narrativePurpose": "Pausa visual",
+        "strategy": "composition",
+        "targetDurationSeconds": 10,
+        "layers": [
+          {
+            "componentId": "typography.animated-title",
+            "version": "1.0.0",
+            "props": {
+              "text": "Lectura del medidor"
+            }
+          }
+        ],
+        "intent": {
+          "pendingDecisions": [
+            "Confirmar el encuadre de detalle"
+          ],
+          "silent": true
+        },
+        "narrativeTrace": {
+          "delivery": "silent",
+          "segmentIds": [],
+          "storyBeatIds": [
+            "beat-2-1"
+          ],
+          "requirementIds": [
+            "requirement-2"
+          ],
+          "shots": [
+            {
+              "id": "shot-2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "cierre",
+        "narrativePurpose": "Comparar las dos lecturas",
+        "strategy": "composition",
+        "targetDurationSeconds": 10,
+        "layers": [
+          {
+            "componentId": "data.bar-chart",
+            "version": "1.0.0",
+            "props": {
+              "dataset": {
+                "id": "consumo",
+                "labelKey": "fecha",
+                "valueKey": "uso"
+              }
+            }
+          }
+        ],
+        "narration": "Comparamos los dos meses. El consumo fue menor. ",
+        "intent": {
+          "purpose": "Comparison",
+          "sourceSegmentIds": [
+            "script-26-52",
+            "script-52-74",
+            "objective-0-33",
+            "prompt-0-30",
+            "description-0-74"
+          ],
+          "representations": [
+            "comparaci\u00f3n de dos per\u00edodos"
+          ]
+        },
+        "narrativeTrace": {
+          "delivery": "spoken",
+          "segmentIds": [
+            "script-26-52",
+            "script-52-74"
+          ],
+          "storyBeatIds": [
+            "beat-3-1",
+            "beat-3-2"
+          ],
+          "requirementIds": [
+            "requirement-3"
+          ],
+          "shots": [
+            {
+              "id": "shot-3"
+            }
+          ]
+        },
+        "datasetIds": [
+          "consumo"
+        ]
+      }
+    ],
+    "narrativeLayout": {
+      "schemaVersion": "1.0.0",
+      "normalization": "whitespace-only",
+      "sources": [
+        {
+          "id": "objective",
+          "kind": "objective",
+          "text": "Comparar las lecturas del medidor",
+          "provenance": "provided"
+        },
+        {
+          "id": "prompt",
+          "kind": "prompt",
+          "text": "Comunica el cambio de consumo.",
+          "provenance": "provided"
+        },
+        {
+          "id": "description",
+          "kind": "description",
+          "text": "Abre con el medidor, deja una pausa visual y luego muestra la comparaci\u00f3n.",
+          "provenance": "provided"
+        },
+        {
+          "id": "script",
+          "kind": "script",
+          "text": "  Observamos el medidor.\r\nComparamos los dos meses. El consumo fue menor. ",
+          "provenance": "provided"
+        },
+        {
+          "id": "dataset-ref-4",
+          "kind": "dataset",
+          "datasetId": "consumo",
+          "provenance": "provided"
+        }
+      ],
+      "segments": [
+        {
+          "id": "objective-0-33",
+          "sourceId": "objective",
+          "start": 0,
+          "end": 33,
+          "text": "Comparar las lecturas del medidor"
+        },
+        {
+          "id": "prompt-0-30",
+          "sourceId": "prompt",
+          "start": 0,
+          "end": 30,
+          "text": "Comunica el cambio de consumo."
+        },
+        {
+          "id": "description-0-74",
+          "sourceId": "description",
+          "start": 0,
+          "end": 74,
+          "text": "Abre con el medidor, deja una pausa visual y luego muestra la comparaci\u00f3n."
+        },
+        {
+          "id": "script-0-26",
+          "sourceId": "script",
+          "start": 0,
+          "end": 26,
+          "text": "  Observamos el medidor.\r\n"
+        },
+        {
+          "id": "script-26-52",
+          "sourceId": "script",
+          "start": 26,
+          "end": 52,
+          "text": "Comparamos los dos meses. "
+        },
+        {
+          "id": "script-52-74",
+          "sourceId": "script",
+          "start": 52,
+          "end": 74,
+          "text": "El consumo fue menor. "
+        }
+      ],
+      "storyBeats": [
+        {
+          "id": "beat-1-1",
+          "purpose": "Hook",
+          "narrativePurpose": "Presentar el medidor",
+          "segmentIds": [
+            "script-0-26",
+            "objective-0-33",
+            "prompt-0-30",
+            "description-0-74"
+          ],
+          "entities": [
+            "medidor"
+          ],
+          "concepts": [
+            "Consumo del turno"
+          ],
+          "datasetIds": [],
+          "constraints": [
+            "Conservar el orden de los acontecimientos"
+          ],
+          "estimatedDurationSeconds": 10.0
+        },
+        {
+          "id": "beat-2-1",
+          "narrativePurpose": "Pausa visual",
+          "segmentIds": [
+            "objective-0-33",
+            "prompt-0-30",
+            "description-0-74"
+          ],
+          "entities": [],
+          "concepts": [
+            "Consumo del turno"
+          ],
+          "datasetIds": [],
+          "constraints": [
+            "Conservar el orden de los acontecimientos"
+          ],
+          "estimatedDurationSeconds": 10.0
+        },
+        {
+          "id": "beat-3-1",
+          "purpose": "Comparison",
+          "narrativePurpose": "Comparar las dos lecturas",
+          "segmentIds": [
+            "script-26-52",
+            "objective-0-33",
+            "prompt-0-30",
+            "description-0-74"
+          ],
+          "entities": [],
+          "concepts": [
+            "Consumo del turno"
+          ],
+          "datasetIds": [
+            "consumo"
+          ],
+          "constraints": [
+            "Conservar el orden de los acontecimientos"
+          ],
+          "estimatedDurationSeconds": 5.0
+        },
+        {
+          "id": "beat-3-2",
+          "purpose": "Comparison",
+          "narrativePurpose": "Comparar las dos lecturas",
+          "segmentIds": [
+            "script-52-74",
+            "objective-0-33",
+            "prompt-0-30",
+            "description-0-74"
+          ],
+          "entities": [],
+          "concepts": [
+            "Consumo del turno"
+          ],
+          "datasetIds": [
+            "consumo"
+          ],
+          "constraints": [
+            "Conservar el orden de los acontecimientos"
+          ],
+          "estimatedDurationSeconds": 5.0
+        }
+      ],
+      "sceneRequirements": [
+        {
+          "schemaVersion": "1.0.0",
+          "id": "requirement-1",
+          "narrativePurpose": "Presentar el medidor",
+          "concepts": [
+            "Consumo del turno"
+          ],
+          "targetDurationSeconds": 10,
+          "datasetIds": [],
+          "storyBeatIds": [
+            "beat-1-1"
+          ],
+          "segmentIds": [
+            "script-0-26",
+            "objective-0-33",
+            "prompt-0-30",
+            "description-0-74"
+          ],
+          "intent": {
+            "purpose": "Hook",
+            "entities": [
+              "medidor"
+            ],
+            "environment": [
+              "lugar de medici\u00f3n"
+            ],
+            "composition": [
+              "medidor protagonista"
+            ]
+          },
+          "anchorIds": [],
+          "constraints": [
+            "Conservar el orden de los acontecimientos"
+          ]
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "id": "requirement-2",
+          "narrativePurpose": "Pausa visual",
+          "concepts": [
+            "Consumo del turno"
+          ],
+          "targetDurationSeconds": 10,
+          "datasetIds": [],
+          "storyBeatIds": [
+            "beat-2-1"
+          ],
+          "segmentIds": [
+            "objective-0-33",
+            "prompt-0-30",
+            "description-0-74"
+          ],
+          "intent": {
+            "pendingDecisions": [
+              "Confirmar el encuadre de detalle"
+            ]
+          },
+          "anchorIds": [],
+          "constraints": [
+            "Conservar el orden de los acontecimientos"
+          ]
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "id": "requirement-3",
+          "narrativePurpose": "Comparar las dos lecturas",
+          "concepts": [
+            "Consumo del turno"
+          ],
+          "targetDurationSeconds": 10,
+          "datasetIds": [
+            "consumo"
+          ],
+          "storyBeatIds": [
+            "beat-3-1",
+            "beat-3-2"
+          ],
+          "segmentIds": [
+            "script-26-52",
+            "script-52-74",
+            "objective-0-33",
+            "prompt-0-30",
+            "description-0-74"
+          ],
+          "intent": {
+            "purpose": "Comparison",
+            "representations": [
+              "comparaci\u00f3n de dos per\u00edodos"
+            ]
+          },
+          "anchorIds": [],
+          "constraints": [
+            "Conservar el orden de los acontecimientos"
+          ]
+        }
+      ],
+      "dataFacts": [
+        {
+          "datasetId": "consumo",
+          "variableKeys": [
+            "uso"
+          ],
+          "periodKeys": [
+            "fecha"
+          ],
+          "comparisons": [
+            {
+              "valueKey": "uso",
+              "firstRow": 0,
+              "lastRow": 1,
+              "direction": "decrease"
+            }
+          ]
+        }
+      ]
+    },
+    "datasets": [
+      {
+        "schemaVersion": "1.0.0",
+        "id": "consumo",
+        "title": "Lecturas del turno",
+        "columns": [
+          {
+            "key": "fecha",
+            "label": "Fecha",
+            "kind": "date"
+          },
+          {
+            "key": "uso",
+            "label": "Consumo",
+            "kind": "number",
+            "unit": "kWh"
+          }
+        ],
+        "rows": [
+          {
+            "fecha": "2026-01-01",
+            "uso": 35
+          },
+          {
+            "fecha": "2026-02-01",
+            "uso": 29
+          }
+        ],
+        "source": {
+          "name": "Medidor de campo"
+        }
+      }
+    ]
+  },
+  "compiledChart": {
+    "id": "cierre:layer-1",
+    "startFrame": 600,
+    "durationInFrames": 300,
+    "layer": 0,
+    "component": {
+      "componentId": "data.bar-chart",
+      "version": "1.0.0"
+    },
+    "props": {
+      "title": "Lecturas del turno",
+      "data": [
+        {
+          "label": "2026-01-01",
+          "value": 35
+        },
+        {
+          "label": "2026-02-01",
+          "value": 29
+        }
+      ],
+      "source": "Medidor de campo",
+      "unit": "kWh"
+    }
+  }
+}

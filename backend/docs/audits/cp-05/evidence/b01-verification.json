@@ -1,0 +1,9 @@
+{
+  "fitsFrozenReportWithoutLocalTiming": true,
+  "cases": 6,
+  "routes": 12,
+  "verifiedSourceFiles": 282,
+  "baselineSourceSha256": "77b207d497114dff84b223b54e703b55e80f547d1c338e4d4f19dd4703d2258c",
+  "sourceReportSha256": "6a50f60b10eea56b9f7e3304fc5b25e045309b85ff62a489a904927e4ccf2535",
+  "replaySha256": "6add4f0ac1c95e08676fb99ed0567a8dc57fc62263d9ef183e1aad9992e55dbe"
+}

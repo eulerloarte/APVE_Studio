@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/resource-manifest.schema.json",
+  "title": "ResourceManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "kind",
+    "status",
+    "description",
+    "tags",
+    "capabilities",
+    "supportedActions",
+    "supportedThemes",
+    "propsSchema",
+    "dependencies",
+    "licenseRef",
+    "sourceAttribution",
+    "contentHash",
+    "renderCostClass",
+    "validationStatus",
+    "compatibility"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)*$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "COMPONENT",
+        "ASSET",
+        "MOTION",
+        "TEMPLATE",
+        "THEME"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "VALIDATING",
+        "APPROVED",
+        "DEPRECATED",
+        "REJECTED"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 192
+      },
+      "minItems": 0,
+      "maxItems": 200,
+      "uniqueItems": true
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "minItems": 0,
+      "maxItems": 500,
+      "uniqueItems": true
+    },
+    "supportedActions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "minItems": 0,
+      "maxItems": 500,
+      "uniqueItems": true
+    },
+    "supportedThemes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+      },
+      "minItems": 0,
+      "maxItems": 500,
+      "uniqueItems": true
+    },
+    "propsSchema": {
+      "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/JsonObject"
+    },
+    "templateProfile": {
+      "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/TemplateProfile"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ComponentReference"
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "licenseRef": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "sourceAttribution": {
+      "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/SourceAttribution"
+    },
+    "contentHash": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "renderCostClass": {
+      "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/RenderCostClass"
+    },
+    "validationStatus": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "PASSED",
+        "FAILED"
+      ]
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "minEngineVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)*$"
+        },
+        "maxEngineVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)*$"
+        },
+        "mediaKinds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192
+          },
+          "minItems": 0,
+          "maxItems": 200,
+          "uniqueItems": true
+        }
+      }
+    },
+    "preview": {
+      "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/ArtifactReference"
+    }
+  }
+}

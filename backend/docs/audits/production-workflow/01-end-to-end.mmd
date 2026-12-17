@@ -1,0 +1,97 @@
+flowchart TD
+  subgraph FE["Frontend · Studio"]
+    F["Producciones → Nueva producción"] --> I{"Entrada creativa"}
+    I -->|Prompt o descripción| TXT["narrativeDescription"]
+    I -->|Guion| SCR["script"]
+    I -->|Datos estadísticos| DATA["JSON validado o importar archivo"]
+    TXT --> M{"Modo elegido"}
+    SCR --> M
+    DATA --> M
+    M -->|Manual| MAN["Copiar plan abierto; título y datos si se aportan"]
+    M -->|Plantilla propia o editada| OWN["Copiar el plan; enviar MANUAL"]
+    M -->|Plantilla original| TMP["Enviar TEMPLATE y referencia id@versión"]
+    M -->|Asistido o Automático| AI["Enviar ASSISTED o AUTOMATIC sin plan"]
+    MAN & OWN & TMP & AI --> Z["Zod + JSON Schema"]
+    U["Usuario pulsa Renderizar"]
+    DL["SSE y consultas; Descargar MP4 si COMPLETED"]
+  end
+  subgraph BE["Backend · FastAPI / Producción / Registro"]
+    IMPORT["POST analytics/datasets/import; convertir tabla"]
+    P["POST productions; valida y crea CREATED"]
+    PP["POST plans; guarda versión PLAN_VALIDATED"]
+    ST["POST start o retry"]
+    Q{"¿Plan ya guardado?"}
+    B{"Modo sin plan guardado"}
+    T["Plan de plantilla original 2.0; conserva contenido base"]
+    REJ["Manual sin plan: HTTP 409"]
+    L["PLANNING; catálogo de candidatos"]
+    A{"Rama de audio"}
+    DECIDE["Aplicar resultados; verificar lease, versiones, hashes y contratos"]
+    READY["COMPLETED si QualityReport final passed"]
+    FAIL["FAILED / NEEDS_REPAIR / WAITING_FOR_*"]
+    NO["Fuera de la ruta: route_scene, asset-extension y reviewVisual"]
+  end
+  subgraph PG["PostgreSQL"]
+    DB["Brief, revisiones del plan, jobs y eventos"]
+    OUT["Outbox transaccional"]
+    IDX["Inbox, snapshots y metadatos de artefactos"]
+  end
+  subgraph MQ["RabbitMQ"]
+    C["apve.commands · tipo.v1"]
+    R["apve.events · production.job-result.v1"]
+  end
+  subgraph WK["Workers"]
+    W["Lease, heartbeat y GET input; publicar resultado"]
+    COD["Creative worker: Codex SDK y reparación de una escena"]
+    GEN["audio.generate · Piper"]
+    AL["audio.align · FFmpeg y WhisperX"]
+    QC["quality.validate · preview o final"]
+  end
+  subgraph ENG["Audiovisual Engine"]
+    CO["render.compile · snapshot, clips y Render Manifest"]
+    PR["render.preview · Remotion, escala 0.5"]
+    FIN["render.final · Remotion, escala 1"]
+    STORE["Almacenamiento local jobs/jobId/fencingToken"]
+  end
+  DATA -. archivo .-> IMPORT --> DATA
+  Z --> P --> DB
+  P -->|Manual o plantilla propia| PP --> DB
+  P -. confirma creación .-> U
+  PP -. confirma plan .-> U
+  U --> ST --> Q
+  Q -->|Sí| A
+  Q -->|No| B
+  B -->|Plantilla| T --> A
+  B -->|Asistido o Automático| L --> OUT
+  B -->|Manual| REJ
+  A -->|Voz local| OUT
+  A -->|Audio importado| OUT
+  A -->|Sin narración| OUT
+  OUT --> C --> W
+  W -->|creative.plan| COD
+  W -->|audio.generate| GEN
+  W -->|audio.align| AL
+  W -->|render.compile| CO
+  W -->|render.preview| PR
+  W -->|render.final| FIN
+  W -->|quality.validate| QC
+  COD & GEN & AL & QC & CO & PR & FIN --> STORE
+  W --> R --> DECIDE
+  STORE --> DECIDE --> IDX
+  DECIDE -->|Plan creativo aceptado| A
+  DECIDE -->|Etapa intermedia aprobada| OUT
+  DECIDE -->|Validación final aprobada| READY --> DL
+  DECIDE -->|Fallo o bloqueo| FAIL
+  DB --> DL
+  classDef verified fill:#dcfce7,stroke:#15803d,color:#17231b
+  classDef partial fill:#fef3c7,stroke:#b45309,color:#31230c
+  classDef defective fill:#fee2e2,stroke:#b91c1c,color:#331411
+  classDef absent fill:#f1f5f9,stroke:#64748b,stroke-dasharray:5 4,color:#213040
+  class F,I,TXT,SCR,DATA,Z,P,PP,ST,DB,OUT,IDX,C,R,W,GEN,AL,QC,CO,PR,FIN,STORE,DL,READY verified
+  class MAN,AI,OWN,L,COD partial
+  class T defective
+  class NO absent
+  V["Verificado en prueba local o evidencia histórica"]:::verified
+  X["Parcial o falta ejecución autenticada"]:::partial
+  D["Defecto: plantilla 2.0 ignora instrucciones y tabla"]:::defective
+  N["Sin integración en esta ruta"]:::absent

@@ -1,0 +1,16 @@
+flowchart LR
+  speech["Speech Script validado"] --> audio{"Modo de audio"}
+  audio -->|none| explicit["Duración declarada"]
+  audio -->|generated| piper["Piper · PCM por escena y pausas"]
+  audio -->|imported| source["Verificar referencia de pista autorizada"]
+  piper --> pcm["FFmpeg · Preparar y medir PCM"]
+  source --> pcm
+  pcm --> words["WhisperX · Intervalos globales y comprobación ASR"]
+  words --> validate{"Cobertura, integridad y duración"}
+  validate -->|Ajuste explícito, una vez| piper
+  validate -->|Duración fuera de política| stop["BLOCKED_DURATION"]
+  validate -->|Discrepancia acústica| review["BLOCKED_REVIEW"]
+  validate --> timeline["Word Timeline con nulos explícitos"]
+  timeline -->|Subtítulos habilitados| captions["Caption Plan desde intervalos medidos"]
+  timeline --> compose["T03 vigente · habilita composición"]
+  explicit --> compose

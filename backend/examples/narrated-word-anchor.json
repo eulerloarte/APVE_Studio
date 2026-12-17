@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Alertas en el momento exacto",
+  "narrative": "Ejemplo original de animación audiovisual. La cifra de alertas es sintética.",
+  "scenes": [
+    {
+      "id": "tecnologia",
+      "narrativePurpose": "Revelar el porcentaje cuando se pronuncia en la voz",
+      "strategy": "composition",
+      "targetDurationSeconds": 7,
+      "narration": "La automatización procesa el 30% de las alertas. La API publica datos. Datos confiables.",
+      "layers": [
+        {
+          "id": "heading",
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Alertas al instante",
+            "kicker": "AUTOMATIZACIÓN",
+            "subtitle": "Procesamiento y publicación de alertas."
+          }
+        },
+        {
+          "id": "terminal",
+          "componentId": "interface.terminal",
+          "version": "1.0.0",
+          "props": {
+            "title": "Pipeline de alertas",
+            "lines": ["$ procesar alertas", "✓ recepción", "✓ validación", "✓ publicación"]
+          }
+        },
+        {
+          "id": "kpi",
+          "componentId": "data.kpi-widget",
+          "version": "1.0.0",
+          "props": {
+            "label": "Alertas procesadas",
+            "value": 30,
+            "unit": "%",
+            "source": "Datos sintéticos de demostración APVE",
+            "synthetic": true
+          }
+        }
+      ],
+      "anchors": [
+        {
+          "schemaVersion": "1.0.0",
+          "id": "revelar-kpi",
+          "segmentId": "tecnologia",
+          "startWordId": "tecnologia-w5",
+          "edge": "start",
+          "offsetUs": 0,
+          "target": "kpi",
+          "event": "show"
+        }
+      ]
+    }
+  ]
+}

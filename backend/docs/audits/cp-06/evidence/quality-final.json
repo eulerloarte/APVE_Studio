@@ -1,0 +1,1 @@
+{"schemaVersion": "1.0.0", "id": "496f2a96-3c3c-419f-83c4-6cd0b6abd52a", "status": "passed", "findings": [], "artifactId": "4fb7a476-a888-4096-b10a-c2449282114d", "durationInFrames": 60, "measurements": {"width": 1080, "height": 1920, "fps": 30.0, "codec": "h264", "durationSeconds": 2.005, "decodedAudioAndVideo": true, "sampledFrames": 1}}

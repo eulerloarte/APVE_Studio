@@ -1,0 +1,14 @@
+{
+  "required": 1,
+  "covered": 1,
+  "requirements": [
+    {
+      "requirementId": "requirement-1",
+      "sceneId": "scene-1",
+      "shotIds": [
+        "scene-1-main"
+      ],
+      "status": "COVERED"
+    }
+  ]
+}

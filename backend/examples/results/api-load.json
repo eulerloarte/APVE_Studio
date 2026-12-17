@@ -1,0 +1,27 @@
+{
+  "successful": 120,
+  "failed": 0,
+  "concurrency": 8,
+  "elapsed_seconds": 9.105,
+  "successful_requests_per_second": 13.18,
+  "median_ms": 587.99,
+  "p95_ms": 1009.67,
+  "per_endpoint": {
+    "/health/live": {
+      "count": 30,
+      "failed": 0
+    },
+    "/api/v1/projects": {
+      "count": 30,
+      "failed": 0
+    },
+    "/api/v1/productions": {
+      "count": 30,
+      "failed": 0
+    },
+    "/api/v1/registry/resources": {
+      "count": 30,
+      "failed": 0
+    }
+  }
+}

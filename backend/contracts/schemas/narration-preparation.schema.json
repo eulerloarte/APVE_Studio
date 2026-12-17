@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/narration-preparation.schema.json",
+  "title": "NarrationPreparation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "revision",
+    "narrativeRevision",
+    "script",
+    "budget",
+    "scenes"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "narrativeRevision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "script": {
+      "$ref": "https://schemas.apve.invalid/v1/narration-preparation.schema.json#/$defs/SpeechScript"
+    },
+    "budget": {
+      "$ref": "https://schemas.apve.invalid/v1/narration-preparation.schema.json#/$defs/DurationBudget"
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.apve.invalid/v1/narration-preparation.schema.json#/$defs/AcousticSegment"
+      },
+      "maxItems": 500
+    }
+  },
+  "$defs": {
+    "SpeechScript": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "editorial",
+        "spoken",
+        "words",
+        "pronunciation"
+      ],
+      "properties": {
+        "editorial": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "spoken": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.apve.invalid/v1/narration-preparation.schema.json#/$defs/SpeechWord"
+          },
+          "maxItems": 16384
+        },
+        "pronunciation": {
+          "type": "array",
+          "items": {
+            "$ref": "https://schemas.apve.invalid/v1/narrative-profile.schema.json#/$defs/PronunciationEntry"
+          },
+          "maxItems": 100
+        }
+      }
+    },
+    "SpeechWord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sceneId",
+        "original",
+        "spoken",
+        "originalStart",
+        "originalEnd",
+        "normalizedStart",
+        "normalizedEnd"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "sceneId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "original": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "spoken": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "originalStart": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16384
+        },
+        "originalEnd": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "normalizedStart": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16384
+        },
+        "normalizedEnd": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        }
+      }
+    },
+    "DurationBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "targetUs",
+        "toleranceUs",
+        "estimatedUs",
+        "spokenWordCount",
+        "wordsPerMinute"
+      ],
+      "properties": {
+        "targetUs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7200000000
+        },
+        "toleranceUs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7200000000
+        },
+        "estimatedUs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7200000000
+        },
+        "spokenWordCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16384
+        },
+        "wordsPerMinute": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      }
+    },
+    "AcousticSegment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "start",
+        "end",
+        "pauseAfterUs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16384
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16384
+        },
+        "pauseAfterUs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7200000000
+        }
+      }
+    }
+  }
+}

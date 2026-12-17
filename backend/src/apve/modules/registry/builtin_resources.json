@@ -1,0 +1,3815 @@
+{
+  "snapshot": {
+    "schemaVersion": "1.0.0",
+    "id": "registry-1cd9761bc678deff1bcb973ad1afdc45a7af88be3c054f5c2367cd3f205b55ee",
+    "createdAt": "1970-01-01T00:00:00Z",
+    "resources": [
+      {
+        "resourceId": "character.pixel",
+        "version": "1.0.0",
+        "contentHash": "4d449cd9ced09519e086ebc5a804050f717a67c415b66aba0df0ba50af51a5b1"
+      },
+      {
+        "resourceId": "character.vector",
+        "version": "1.0.0",
+        "contentHash": "2f2b5c148d5bd2185d2a341ea235ff0841c49f437a8bb8c73db275017d2763dd"
+      },
+      {
+        "resourceId": "data.animated-counter",
+        "version": "1.0.0",
+        "contentHash": "a798a6bff294b60e15b28a1fba27110af0478e44dff13386d032be4baaa09fe7"
+      },
+      {
+        "resourceId": "data.area-chart",
+        "version": "1.0.0",
+        "contentHash": "5ad0905994f9f278336cf5314742b6392627065dadd334cbe7bad062c4564ffe"
+      },
+      {
+        "resourceId": "data.bar-chart",
+        "version": "1.0.0",
+        "contentHash": "6a0062c8ec652a6e4bfa2deaf349552b8f906b210c247e486e0a5a8b187600b6"
+      },
+      {
+        "resourceId": "data.bar-chart-3d",
+        "version": "1.0.0",
+        "contentHash": "eaa7fe3b174395ccc91786248f4a2d5ef7bf5a37da86908efe1a7e289e7c201e"
+      },
+      {
+        "resourceId": "data.data-driven-building",
+        "version": "1.0.0",
+        "contentHash": "6764140ea2acd64cf849accbd49d135ab23c7b7157b07b32a8dc5976c7acff7c"
+      },
+      {
+        "resourceId": "data.donut-chart",
+        "version": "1.0.0",
+        "contentHash": "80aacaa029acdae38062d6b6e05b49d98568dbad4186c9df72c7699711b24065"
+      },
+      {
+        "resourceId": "data.financial-comparison",
+        "version": "1.0.0",
+        "contentHash": "734bc07fbb6492290de197c45603f435726c81f3577b9373a032666e03ade1f1"
+      },
+      {
+        "resourceId": "data.heatmap",
+        "version": "1.0.0",
+        "contentHash": "5e84a71e4270e64780d1fecb90466dfacce5062906d5efcb47ddb6023e646a51"
+      },
+      {
+        "resourceId": "data.kpi-widget",
+        "version": "1.0.0",
+        "contentHash": "7240ff772ba5c56c068b385af78c52ece481528fc6b08e2196072dbcda443691"
+      },
+      {
+        "resourceId": "data.line-chart",
+        "version": "1.0.0",
+        "contentHash": "5f3d8ccf2f35352b439f56649ada52da2bd907018af718428130c215d4803cff"
+      },
+      {
+        "resourceId": "data.pictogram-grid",
+        "version": "1.0.0",
+        "contentHash": "5957807841ac13e70b90d1bf002f8a0ccbd2946b9a540512c5d7cebfbe79c21d"
+      },
+      {
+        "resourceId": "data.proportional-object-grid",
+        "version": "1.0.0",
+        "contentHash": "55e1d5642e47a8837f4bd94cc4537c2bcf032d2a8d0db8f99d525696da3d53b9"
+      },
+      {
+        "resourceId": "data.ranking",
+        "version": "1.0.0",
+        "contentHash": "8f6f75904268d7e9a7ba669c8cc536e07f203f0489d4d841b45b41b46d2b64e0"
+      },
+      {
+        "resourceId": "data.scatter-plot",
+        "version": "1.0.0",
+        "contentHash": "c8382ab0b5e646fe2eddfd6230374f9444a47931fb039f7340e59f4b98d91f47"
+      },
+      {
+        "resourceId": "environment.bedroom",
+        "version": "1.0.0",
+        "contentHash": "8f8f64954b675f1bc936be7b0e3129efbed64276c87f7741691eb40d5cf40c09"
+      },
+      {
+        "resourceId": "environment.data-center",
+        "version": "1.0.0",
+        "contentHash": "a8f16ebb8ac24fcc792926b25f50a37aab73fc56787134243164f9ee0b5ab577"
+      },
+      {
+        "resourceId": "environment.factory",
+        "version": "1.0.0",
+        "contentHash": "516e6639d6e2bfdc09ce70cb02eb8be470a8a79c3aff00d5393c33ec69bf0750"
+      },
+      {
+        "resourceId": "environment.office",
+        "version": "1.0.0",
+        "contentHash": "00fc302758a8548cfb98949fdeb2b9aedb047c04edaba51cdc695206ee715dd2"
+      },
+      {
+        "resourceId": "environment.procedural-city",
+        "version": "1.0.0",
+        "contentHash": "eaa3811473ab7e1fa6fada1f6a971beafae06b5d8c76b12f13e3d7d0663904b5"
+      },
+      {
+        "resourceId": "environment.warehouse",
+        "version": "1.0.0",
+        "contentHash": "ba118fff39a83f5be9800ac6d12371d0cccefe9f07f3669f5f8624d5210b92db"
+      },
+      {
+        "resourceId": "interface.browser-window",
+        "version": "1.0.0",
+        "contentHash": "d460753711c86e986bd0bdba9ed15b8e16d7f1e8e93e21d6b797da8d70664a08"
+      },
+      {
+        "resourceId": "interface.chat-interface",
+        "version": "1.0.0",
+        "contentHash": "76b302e26a37fffd96b4cb9c08fc3d5305aec350dafa48b3c8690c2046c71cc4"
+      },
+      {
+        "resourceId": "interface.code-editor",
+        "version": "1.0.0",
+        "contentHash": "ae5084e4f216a5d47744a7e5f44299757d6873c81a07bca1d717c960919b47db"
+      },
+      {
+        "resourceId": "interface.comparison-card",
+        "version": "1.0.0",
+        "contentHash": "13f8d5fd3a58f1a6fc4a5a46d6549bfebfd546230a0b5c16a67df96e7c438cfc"
+      },
+      {
+        "resourceId": "interface.dashboard",
+        "version": "1.0.0",
+        "contentHash": "8d38cbd1ac0a605420d2486f595fa1b1b035603702996e4542c1ce3f315a17b6"
+      },
+      {
+        "resourceId": "interface.flow-diagram",
+        "version": "1.0.0",
+        "contentHash": "f975a56f492cd8e862673631e00d7a30520d92a4d851eb8101282765a7f8fae9"
+      },
+      {
+        "resourceId": "interface.information-card",
+        "version": "1.0.0",
+        "contentHash": "ab16ca055b0f7fdc4008cbe1b71a980d7279d374d704a87265ee55ece7b7411f"
+      },
+      {
+        "resourceId": "interface.mobile-mockup",
+        "version": "1.0.0",
+        "contentHash": "9519b8bd188250cefba8e05b50203e28478d5eff179279126a813e1fcd68cde0"
+      },
+      {
+        "resourceId": "interface.product-card",
+        "version": "1.0.0",
+        "contentHash": "dfde83ac99593c1289455021b0e64256188efd6f26ef1cffba3d0d6ae3316a49"
+      },
+      {
+        "resourceId": "interface.terminal",
+        "version": "1.0.0",
+        "contentHash": "a47c87cb34a3ab243a8c5a6a1344a561e60b0d8822505da97435f07575a49bf9"
+      },
+      {
+        "resourceId": "interface.timeline",
+        "version": "1.0.0",
+        "contentHash": "cb6c879a61b8853d3f065795fe5b4b5f7c074c3702749fc446f56492dfdf0663"
+      },
+      {
+        "resourceId": "object.building",
+        "version": "1.0.0",
+        "contentHash": "4822b5f42faaa1edfc2e74fdb23b3bbc430b98ffc4191db41d9c49c4b06550a7"
+      },
+      {
+        "resourceId": "object.computer",
+        "version": "1.0.0",
+        "contentHash": "e1b51192a60316947ef4ba7f0c801871069e7d2446970703734b7847dca7e0c4"
+      },
+      {
+        "resourceId": "object.industrial-equipment",
+        "version": "1.0.0",
+        "contentHash": "d268c613312d92c7a4b00fe608b15c1c9b86a13dc66ace629a9b87f77ba6c233"
+      },
+      {
+        "resourceId": "object.mobile-device",
+        "version": "1.0.0",
+        "contentHash": "b348bb2409c036d969f6517991b14748741126faabbea5a24c8e0c4668f875ec"
+      },
+      {
+        "resourceId": "object.presenter",
+        "version": "1.0.0",
+        "contentHash": "f576283c3142dd053b998a800f5e2c4165d752d2282dcba938375a1a31f9ac12"
+      },
+      {
+        "resourceId": "object.vehicle",
+        "version": "1.0.0",
+        "contentHash": "3537f9e8370ba959a2ad3bd102da370cd44c2107ec8b9216bb572c440af39d4c"
+      },
+      {
+        "resourceId": "typography.animated-title",
+        "version": "1.0.0",
+        "contentHash": "08324e7cc4fb133430af35bd0306c6ef9883ef79067c329cc8ff5f4c1860bb0e"
+      },
+      {
+        "resourceId": "typography.call-to-action",
+        "version": "1.0.0",
+        "contentHash": "c14dad431f539de7f01de9c524ede04bfe8735a6225a19d897769ca65f964db0"
+      },
+      {
+        "resourceId": "typography.caption-track",
+        "version": "1.0.0",
+        "contentHash": "a9c2491eb627ffd2b53876e1b8124ed4948d59ae14b189468880207669b1c0e3"
+      },
+      {
+        "resourceId": "typography.chapter-indicator",
+        "version": "1.0.0",
+        "contentHash": "495bdbc928931cb74837cb59ff0c0bfd9b8c9321f78c01e947e7c99219e0dccb"
+      },
+      {
+        "resourceId": "typography.highlighted-text",
+        "version": "1.0.0",
+        "contentHash": "128c185be2a55e5825fae6422285a84629a3e4a1c481442ea9ebeda810b6acf0"
+      },
+      {
+        "resourceId": "typography.numeric-label",
+        "version": "1.0.0",
+        "contentHash": "629b32c720a905ed68b17010410c6d05f5beb3c98958e6be65fed68e892cb4b8"
+      },
+      {
+        "resourceId": "typography.progress-bar",
+        "version": "1.0.0",
+        "contentHash": "e48c8f0f44cb576e36661d6d001ccee57fc7369dbbbed4aa061edff3192017d6"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "schemaVersion": "1.0.0",
+      "id": "character.pixel",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Personaje pixel",
+      "tags": [
+        "character",
+        "pixel"
+      ],
+      "capabilities": [
+        "character",
+        "pixel",
+        "secondary"
+      ],
+      "supportedActions": [
+        "Idle",
+        "Walk",
+        "Sit",
+        "Point",
+        "Speak",
+        "Sleep",
+        "WakeUp",
+        "UseLaptop",
+        "UsePhone",
+        "Celebrate"
+      ],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 28
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "Idle",
+              "Walk",
+              "Sit",
+              "Point",
+              "Speak",
+              "Sleep",
+              "WakeUp",
+              "UseLaptop",
+              "UsePhone",
+              "Celebrate"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "4d449cd9ced09519e086ebc5a804050f717a67c415b66aba0df0ba50af51a5b1",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "character.vector",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Personaje vectorial",
+      "tags": [
+        "character",
+        "vector"
+      ],
+      "capabilities": [
+        "character",
+        "vector",
+        "secondary"
+      ],
+      "supportedActions": [
+        "Idle",
+        "Walk",
+        "Sit",
+        "Point",
+        "Speak",
+        "Sleep",
+        "WakeUp",
+        "UseLaptop",
+        "UsePhone",
+        "Celebrate"
+      ],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 28
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "Idle",
+              "Walk",
+              "Sit",
+              "Point",
+              "Speak",
+              "Sleep",
+              "WakeUp",
+              "UseLaptop",
+              "UsePhone",
+              "Celebrate"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "2f2b5c148d5bd2185d2a341ea235ff0841c49f437a8bb8c73db275017d2763dd",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "data.animated-counter",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Contador",
+      "tags": [
+        "kpi",
+        "animated-counter"
+      ],
+      "capabilities": [
+        "kpi",
+        "animated-counter",
+        "secondary"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "value": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "label",
+          "value",
+          "unit",
+          "source"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "a798a6bff294b60e15b28a1fba27110af0478e44dff13386d032be4baaa09fe7",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "data.area-chart",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Áreas",
+      "tags": [
+        "chart",
+        "area-chart"
+      ],
+      "capabilities": [
+        "chart",
+        "area-chart",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "synthetic": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "title",
+          "unit",
+          "source",
+          "data"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "5ad0905994f9f278336cf5314742b6392627065dadd334cbe7bad062c4564ffe",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "data.bar-chart",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Barras",
+      "tags": [
+        "chart",
+        "bar-chart"
+      ],
+      "capabilities": [
+        "chart",
+        "bar-chart",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "synthetic": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "title",
+          "unit",
+          "source",
+          "data"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "6a0062c8ec652a6e4bfa2deaf349552b8f906b210c247e486e0a5a8b187600b6",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "data.bar-chart-3d",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Barras 3D",
+      "tags": [
+        "world",
+        "bar-chart-3d"
+      ],
+      "capabilities": [
+        "world",
+        "bar-chart-3d",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "values",
+          "labels",
+          "unit",
+          "source"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "eaa7fe3b174395ccc91786248f4a2d5ef7bf5a37da86908efe1a7e289e7c201e",
+      "renderCostClass": "HIGH",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "data.data-driven-building",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Alturas según datos",
+      "tags": [
+        "world",
+        "data-driven-building"
+      ],
+      "capabilities": [
+        "world",
+        "data-driven-building",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "values",
+          "labels",
+          "unit",
+          "source"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "6764140ea2acd64cf849accbd49d135ab23c7b7157b07b32a8dc5976c7acff7c",
+      "renderCostClass": "HIGH",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "data.donut-chart",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Anillo",
+      "tags": [
+        "chart",
+        "donut-chart"
+      ],
+      "capabilities": [
+        "chart",
+        "donut-chart",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "synthetic": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "title",
+          "unit",
+          "source",
+          "data"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "80aacaa029acdae38062d6b6e05b49d98568dbad4186c9df72c7699711b24065",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "data.financial-comparison",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Comparación financiera",
+      "tags": [
+        "chart",
+        "financial-comparison"
+      ],
+      "capabilities": [
+        "chart",
+        "financial-comparison",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "synthetic": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "title",
+          "unit",
+          "source",
+          "data"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "734bc07fbb6492290de197c45603f435726c81f3577b9373a032666e03ade1f1",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "data.heatmap",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Mapa de calor",
+      "tags": [
+        "chart",
+        "heatmap"
+      ],
+      "capabilities": [
+        "chart",
+        "heatmap",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "synthetic": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "title",
+          "unit",
+          "source",
+          "data"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "5e84a71e4270e64780d1fecb90466dfacce5062906d5efcb47ddb6023e646a51",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "data.kpi-widget",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Indicador KPI",
+      "tags": [
+        "kpi",
+        "kpi-widget"
+      ],
+      "capabilities": [
+        "kpi",
+        "kpi-widget",
+        "secondary"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "value": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "label",
+          "value",
+          "unit",
+          "source"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "7240ff772ba5c56c068b385af78c52ece481528fc6b08e2196072dbcda443691",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "data.line-chart",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Líneas",
+      "tags": [
+        "chart",
+        "line-chart"
+      ],
+      "capabilities": [
+        "chart",
+        "line-chart",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "synthetic": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "title",
+          "unit",
+          "source",
+          "data"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "5f3d8ccf2f35352b439f56649ada52da2bd907018af718428130c215d4803cff",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "data.pictogram-grid",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Pictogramas",
+      "tags": [
+        "chart",
+        "pictogram-grid"
+      ],
+      "capabilities": [
+        "chart",
+        "pictogram-grid",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "synthetic": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "title",
+          "unit",
+          "source",
+          "data"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "5957807841ac13e70b90d1bf002f8a0ccbd2946b9a540512c5d7cebfbe79c21d",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "data.proportional-object-grid",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Objetos proporcionales",
+      "tags": [
+        "chart",
+        "proportional-object-grid"
+      ],
+      "capabilities": [
+        "chart",
+        "proportional-object-grid",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "synthetic": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "title",
+          "unit",
+          "source",
+          "data"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "55e1d5642e47a8837f4bd94cc4537c2bcf032d2a8d0db8f99d525696da3d53b9",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "data.ranking",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Clasificación",
+      "tags": [
+        "chart",
+        "ranking"
+      ],
+      "capabilities": [
+        "chart",
+        "ranking",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "synthetic": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "title",
+          "unit",
+          "source",
+          "data"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "8f6f75904268d7e9a7ba669c8cc536e07f203f0489d4d841b45b41b46d2b64e0",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "data.scatter-plot",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Dispersión",
+      "tags": [
+        "chart",
+        "scatter-plot"
+      ],
+      "capabilities": [
+        "chart",
+        "scatter-plot",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "period": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "synthetic": {
+            "type": "boolean"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": -1000000000,
+                  "maximum": 1000000000
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "title",
+          "unit",
+          "source",
+          "data"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "c8382ab0b5e646fe2eddfd6230374f9444a47931fb039f7340e59f4b98d91f47",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "environment.bedroom",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Habitación",
+      "tags": [
+        "world",
+        "bedroom"
+      ],
+      "capabilities": [
+        "world",
+        "bedroom",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "lighting": {
+            "type": "string",
+            "enum": [
+              "day",
+              "dusk",
+              "night"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "8f8f64954b675f1bc936be7b0e3129efbed64276c87f7741691eb40d5cf40c09",
+      "renderCostClass": "HIGH",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "environment.data-center",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Centro de datos",
+      "tags": [
+        "world",
+        "data-center"
+      ],
+      "capabilities": [
+        "world",
+        "data-center",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "lighting": {
+            "type": "string",
+            "enum": [
+              "day",
+              "dusk",
+              "night"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "a8f16ebb8ac24fcc792926b25f50a37aab73fc56787134243164f9ee0b5ab577",
+      "renderCostClass": "HIGH",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "environment.factory",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Fábrica",
+      "tags": [
+        "world",
+        "factory"
+      ],
+      "capabilities": [
+        "world",
+        "factory",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "lighting": {
+            "type": "string",
+            "enum": [
+              "day",
+              "dusk",
+              "night"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "516e6639d6e2bfdc09ce70cb02eb8be470a8a79c3aff00d5393c33ec69bf0750",
+      "renderCostClass": "HIGH",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "environment.office",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Oficina",
+      "tags": [
+        "world",
+        "office"
+      ],
+      "capabilities": [
+        "world",
+        "office",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "lighting": {
+            "type": "string",
+            "enum": [
+              "day",
+              "dusk",
+              "night"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "00fc302758a8548cfb98949fdeb2b9aedb047c04edaba51cdc695206ee715dd2",
+      "renderCostClass": "HIGH",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "environment.procedural-city",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Ciudad procedural",
+      "tags": [
+        "world",
+        "procedural-city"
+      ],
+      "capabilities": [
+        "world",
+        "procedural-city",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "lighting": {
+            "type": "string",
+            "enum": [
+              "day",
+              "dusk",
+              "night"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "eaa3811473ab7e1fa6fada1f6a971beafae06b5d8c76b12f13e3d7d0663904b5",
+      "renderCostClass": "HIGH",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "environment.warehouse",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Almacén",
+      "tags": [
+        "world",
+        "warehouse"
+      ],
+      "capabilities": [
+        "world",
+        "warehouse",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "lighting": {
+            "type": "string",
+            "enum": [
+              "day",
+              "dusk",
+              "night"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "ba118fff39a83f5be9800ac6d12371d0cccefe9f07f3669f5f8624d5210b92db",
+      "renderCostClass": "HIGH",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "interface.browser-window",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Navegador",
+      "tags": [
+        "interface",
+        "browser-window"
+      ],
+      "capabilities": [
+        "interface",
+        "browser-window",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 70
+                },
+                "detail": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 115
+                }
+              },
+              "required": [
+                "label"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "title",
+          "items"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "d460753711c86e986bd0bdba9ed15b8e16d7f1e8e93e21d6b797da8d70664a08",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "interface.chat-interface",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Conversación",
+      "tags": [
+        "interface",
+        "chat-interface"
+      ],
+      "capabilities": [
+        "interface",
+        "chat-interface",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 70
+                },
+                "detail": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 115
+                }
+              },
+              "required": [
+                "label"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "title",
+          "items"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "76b302e26a37fffd96b4cb9c08fc3d5305aec350dafa48b3c8690c2046c71cc4",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "interface.code-editor",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Editor de código",
+      "tags": [
+        "terminal",
+        "code-editor"
+      ],
+      "capabilities": [
+        "terminal",
+        "code-editor",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 96
+            },
+            "minItems": 1,
+            "maxItems": 7
+          }
+        },
+        "required": [
+          "title",
+          "lines"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "ae5084e4f216a5d47744a7e5f44299757d6873c81a07bca1d717c960919b47db",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "interface.comparison-card",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Comparación",
+      "tags": [
+        "interface",
+        "comparison-card"
+      ],
+      "capabilities": [
+        "interface",
+        "comparison-card",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 70
+                },
+                "detail": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 115
+                }
+              },
+              "required": [
+                "label"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "title",
+          "items"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "13f8d5fd3a58f1a6fc4a5a46d6549bfebfd546230a0b5c16a67df96e7c438cfc",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "interface.dashboard",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Panel",
+      "tags": [
+        "interface",
+        "dashboard"
+      ],
+      "capabilities": [
+        "interface",
+        "dashboard",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 70
+                },
+                "detail": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 115
+                }
+              },
+              "required": [
+                "label"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "title",
+          "items"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "8d38cbd1ac0a605420d2486f595fa1b1b035603702996e4542c1ce3f315a17b6",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "interface.flow-diagram",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Flujo",
+      "tags": [
+        "interface",
+        "flow-diagram"
+      ],
+      "capabilities": [
+        "interface",
+        "flow-diagram",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 70
+                },
+                "detail": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 115
+                }
+              },
+              "required": [
+                "label"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "title",
+          "items"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "f975a56f492cd8e862673631e00d7a30520d92a4d851eb8101282765a7f8fae9",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "interface.information-card",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Tarjeta informativa",
+      "tags": [
+        "interface",
+        "information-card"
+      ],
+      "capabilities": [
+        "interface",
+        "information-card",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 70
+                },
+                "detail": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 115
+                }
+              },
+              "required": [
+                "label"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "title",
+          "items"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "ab16ca055b0f7fdc4008cbe1b71a980d7279d374d704a87265ee55ece7b7411f",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "interface.mobile-mockup",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Interfaz móvil",
+      "tags": [
+        "interface",
+        "mobile-mockup"
+      ],
+      "capabilities": [
+        "interface",
+        "mobile-mockup",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 70
+                },
+                "detail": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 115
+                }
+              },
+              "required": [
+                "label"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "title",
+          "items"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "9519b8bd188250cefba8e05b50203e28478d5eff179279126a813e1fcd68cde0",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "interface.product-card",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Tarjeta de producto",
+      "tags": [
+        "interface",
+        "product-card"
+      ],
+      "capabilities": [
+        "interface",
+        "product-card",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 70
+                },
+                "detail": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 115
+                }
+              },
+              "required": [
+                "label"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "title",
+          "items"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "dfde83ac99593c1289455021b0e64256188efd6f26ef1cffba3d0d6ae3316a49",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "interface.terminal",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Terminal",
+      "tags": [
+        "terminal"
+      ],
+      "capabilities": [
+        "terminal",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 96
+            },
+            "minItems": 1,
+            "maxItems": 7
+          }
+        },
+        "required": [
+          "title",
+          "lines"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "a47c87cb34a3ab243a8c5a6a1344a561e60b0d8822505da97435f07575a49bf9",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "interface.timeline",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Cronología",
+      "tags": [
+        "interface",
+        "timeline"
+      ],
+      "capabilities": [
+        "interface",
+        "timeline",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 70
+                },
+                "detail": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 115
+                }
+              },
+              "required": [
+                "label"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 5
+          }
+        },
+        "required": [
+          "title",
+          "items"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "cb6c879a61b8853d3f065795fe5b4b5f7c074c3702749fc446f56492dfdf0663",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "object.building",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Edificio",
+      "tags": [
+        "world",
+        "building"
+      ],
+      "capabilities": [
+        "world",
+        "building",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "lighting": {
+            "type": "string",
+            "enum": [
+              "day",
+              "dusk",
+              "night"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "4822b5f42faaa1edfc2e74fdb23b3bbc430b98ffc4191db41d9c49c4b06550a7",
+      "renderCostClass": "HIGH",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "object.computer",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Computadora",
+      "tags": [
+        "world",
+        "computer"
+      ],
+      "capabilities": [
+        "world",
+        "computer",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "lighting": {
+            "type": "string",
+            "enum": [
+              "day",
+              "dusk",
+              "night"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "e1b51192a60316947ef4ba7f0c801871069e7d2446970703734b7847dca7e0c4",
+      "renderCostClass": "HIGH",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "object.industrial-equipment",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Equipo industrial",
+      "tags": [
+        "world",
+        "industrial-equipment"
+      ],
+      "capabilities": [
+        "world",
+        "industrial-equipment",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "lighting": {
+            "type": "string",
+            "enum": [
+              "day",
+              "dusk",
+              "night"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "d268c613312d92c7a4b00fe608b15c1c9b86a13dc66ace629a9b87f77ba6c233",
+      "renderCostClass": "HIGH",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "object.mobile-device",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Dispositivo móvil",
+      "tags": [
+        "world",
+        "mobile-device"
+      ],
+      "capabilities": [
+        "world",
+        "mobile-device",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "lighting": {
+            "type": "string",
+            "enum": [
+              "day",
+              "dusk",
+              "night"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "b348bb2409c036d969f6517991b14748741126faabbea5a24c8e0c4668f875ec",
+      "renderCostClass": "HIGH",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "object.presenter",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Presentador low-poly",
+      "tags": [
+        "world",
+        "presenter"
+      ],
+      "capabilities": [
+        "world",
+        "presenter",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "lighting": {
+            "type": "string",
+            "enum": [
+              "day",
+              "dusk",
+              "night"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "f576283c3142dd053b998a800f5e2c4165d752d2282dcba938375a1a31f9ac12",
+      "renderCostClass": "HIGH",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "object.vehicle",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Vehículo",
+      "tags": [
+        "world",
+        "vehicle"
+      ],
+      "capabilities": [
+        "world",
+        "vehicle",
+        "main"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "lighting": {
+            "type": "string",
+            "enum": [
+              "day",
+              "dusk",
+              "night"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "minItems": 1,
+            "maxItems": 7
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 115
+          },
+          "synthetic": {
+            "type": "boolean"
+          }
+        },
+        "required": []
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "3537f9e8370ba959a2ad3bd102da370cd44c2107ec8b9216bb572c440af39d4c",
+      "renderCostClass": "HIGH",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "typography.animated-title",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Título animado",
+      "tags": [
+        "title",
+        "animated-title"
+      ],
+      "capabilities": [
+        "title",
+        "animated-title",
+        "heading"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 118
+          },
+          "kicker": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 42
+          },
+          "subtitle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 165
+          },
+          "align": {
+            "type": "string",
+            "enum": [
+              "left",
+              "center"
+            ]
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "08324e7cc4fb133430af35bd0306c6ef9883ef79067c329cc8ff5f4c1860bb0e",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "typography.call-to-action",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Llamada a la acción",
+      "tags": [
+        "label",
+        "call-to-action"
+      ],
+      "capabilities": [
+        "label",
+        "call-to-action",
+        "footer"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "c14dad431f539de7f01de9c524ede04bfe8735a6225a19d897769ca65f964db0",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "typography.caption-track",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Subtítulo",
+      "tags": [
+        "caption",
+        "caption-track"
+      ],
+      "capabilities": [
+        "caption",
+        "caption-track",
+        "footer"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "a9c2491eb627ffd2b53876e1b8124ed4948d59ae14b189468880207669b1c0e3",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "typography.chapter-indicator",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Capítulo",
+      "tags": [
+        "label",
+        "chapter-indicator"
+      ],
+      "capabilities": [
+        "label",
+        "chapter-indicator",
+        "corner"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "495bdbc928931cb74837cb59ff0c0bfd9b8c9321f78c01e947e7c99219e0dccb",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "typography.highlighted-text",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Texto destacado",
+      "tags": [
+        "label",
+        "highlighted-text"
+      ],
+      "capabilities": [
+        "label",
+        "highlighted-text",
+        "secondary"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "128c185be2a55e5825fae6422285a84629a3e4a1c481442ea9ebeda810b6acf0",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "typography.numeric-label",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Etiqueta numérica",
+      "tags": [
+        "label",
+        "numeric-label"
+      ],
+      "capabilities": [
+        "label",
+        "numeric-label",
+        "secondary"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "629b32c720a905ed68b17010410c6d05f5beb3c98958e6be65fed68e892cb4b8",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "typography.progress-bar",
+      "version": "1.0.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Progreso",
+      "tags": [
+        "label",
+        "progress-bar"
+      ],
+      "capabilities": [
+        "label",
+        "progress-bar",
+        "footer"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "e48c8f0f44cb576e36661d6d001ccee57fc7369dbbbed4aa061edff3192017d6",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "schemaVersion": "1.0.0",
+      "id": "interface.notification-banner",
+      "version": "1.1.0",
+      "kind": "COMPONENT",
+      "status": "APPROVED",
+      "description": "Notificación de flujo",
+      "tags": [
+        "notification",
+        "notification-banner"
+      ],
+      "capabilities": [
+        "notification",
+        "notification-banner",
+        "secondary"
+      ],
+      "supportedActions": [],
+      "supportedThemes": [
+        "apve-dark"
+      ],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "info",
+              "success",
+              "warning"
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "message"
+        ]
+      },
+      "dependencies": [],
+      "licenseRef": "APVE-ORIGINAL",
+      "sourceAttribution": {
+        "name": "APVE Generator"
+      },
+      "contentHash": "ae51b0a9bf179a5cc7e2e3fe4e6cab0de14c5e4216f9a9b75dd312562d945907",
+      "renderCostClass": "LOW",
+      "validationStatus": "PASSED",
+      "compatibility": {
+        "minEngineVersion": "1.0.0"
+      }
+    }
+  ]
+}

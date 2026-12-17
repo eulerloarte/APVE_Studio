@@ -1,0 +1,5666 @@
+{
+  "evidence": "HTTP, PostgreSQL y entrega AMQP reales en Compose desechable. Sin consumidores creativos ni de render.",
+  "combinations": [
+    {
+      "mode": "MANUAL",
+      "input": "prompt",
+      "audio": "none",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "COMPILING"
+      },
+      "id": "10868096-d7ef-433a-a5f1-9209937d7c0c",
+      "postgres": {
+        "brief": {
+          "mode": "MANUAL",
+          "topic": "Auditoría audiovisual",
+          "audience": "Equipo de prueba",
+          "language": "es-PE",
+          "audioMode": "none",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "narrativeDescription": "Propón tres escenas y muestra un contador.",
+          "targetDurationSeconds": 72
+        },
+        "state": "COMPILING",
+        "version": 4,
+        "plan_version": 1,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": {
+        "version": 1,
+        "plan": {
+          "title": "Auditoría audiovisual",
+          "scenes": [
+            {
+              "id": "apertura",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Del comando\nal fotograma",
+                    "kicker": "INGENIERÍA AUDIOVISUAL",
+                    "subtitle": "Una historia construida con código."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "terminal",
+                  "props": {
+                    "lines": [
+                      "$ apve compile plan.json",
+                      "✓ escenas verificadas",
+                      "✓ recursos versionados",
+                      "$ apve render timeline.json"
+                    ],
+                    "title": "apve · terminal"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.terminal"
+                },
+                {
+                  "id": "caption",
+                  "props": {
+                    "text": "Un plan le da forma a cada fotograma."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.caption-track"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 18
+              },
+              "narrativePurpose": "Introducir el motor",
+              "targetDurationSeconds": 14
+            },
+            {
+              "id": "recursos",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Recursos que\nse reutilizan",
+                    "kicker": "BIBLIOTECA",
+                    "subtitle": "Cada capa cumple un contrato."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "panel",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Terminal",
+                        "detail": "Texto basado en fotogramas"
+                      },
+                      {
+                        "label": "Ciudad 3D",
+                        "detail": "Geometría procedural"
+                      },
+                      {
+                        "label": "Subtítulos",
+                        "detail": "Texto en zona segura"
+                      }
+                    ],
+                    "title": "Biblioteca audiovisual"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.dashboard"
+                },
+                {
+                  "id": "character",
+                  "props": {
+                    "name": "Nora",
+                    "action": "Walk"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "character.pixel"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "slide",
+                "durationInFrames": 17
+              },
+              "narrativePurpose": "Mostrar la biblioteca",
+              "targetDurationSeconds": 14
+            },
+            {
+              "id": "datos",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Un dato cuenta\nuna historia",
+                    "kicker": "DATOS SINTÉTICOS"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "chart",
+                  "props": {
+                    "data": [
+                      {
+                        "label": "Inicio",
+                        "value": 12
+                      },
+                      {
+                        "label": "Cola",
+                        "value": 28
+                      },
+                      {
+                        "label": "Motor",
+                        "value": 41
+                      },
+                      {
+                        "label": "Entrega",
+                        "value": 53
+                      }
+                    ],
+                    "unit": "tareas",
+                    "title": "Trabajos completados",
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.bar-chart"
+                },
+                {
+                  "id": "kpi",
+                  "props": {
+                    "unit": "tareas",
+                    "label": "Total final",
+                    "value": 53,
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.kpi-widget"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 18
+              },
+              "narrativePurpose": "Presentar datos sintéticos",
+              "targetDurationSeconds": 16
+            },
+            {
+              "id": "ciudad",
+              "camera": {
+                "preset": "camera.dolly-forward"
+              },
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Una ciudad\nde código",
+                    "kicker": "TRES DIMENSIONES",
+                    "subtitle": "Luz, arquitectura y vehículos salen de la misma semilla."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "caption",
+                  "props": {
+                    "text": "La cámara se evalúa fotograma a fotograma."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.caption-track"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "wipe",
+                "durationInFrames": 20
+              },
+              "environment": {
+                "id": "city",
+                "props": {
+                  "seed": 147,
+                  "lighting": "dusk"
+                },
+                "version": "1.0.0",
+                "componentId": "environment.procedural-city"
+              },
+              "narrativePurpose": "Mostrar geometría procedural",
+              "targetDurationSeconds": 17
+            },
+            {
+              "id": "salida",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Una salida\nreproducible",
+                    "kicker": "ENTREGA",
+                    "subtitle": "MP4 vertical · H.264 · 30 FPS"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "flow",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Compilación"
+                      },
+                      {
+                        "label": "Composición"
+                      },
+                      {
+                        "label": "Control de calidad"
+                      }
+                    ],
+                    "title": "Secuencia de trabajo"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.flow-diagram"
+                },
+                {
+                  "id": "cta",
+                  "props": {
+                    "text": "Compón la siguiente historia"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.call-to-action"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 18
+              },
+              "narrativePurpose": "Cerrar la demostración",
+              "targetDurationSeconds": 14
+            }
+          ],
+          "narrative": "Una demostración local del flujo de un motor documental aplicado al movimiento procedural.",
+          "planVersion": 1,
+          "schemaVersion": "1.0.0"
+        }
+      },
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.plan_saved",
+          "state": "PLAN_VALIDATED"
+        },
+        {
+          "sequence": 3,
+          "type": "production.state_changed",
+          "state": "AUDIO_READY"
+        },
+        {
+          "sequence": 4,
+          "type": "production.state_changed",
+          "state": "COMPILING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "render.compile.v1",
+        "body": {
+          "message_id": "bab131b3-a2d5-4ce5-bc29-1e70d1ce29fe",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "11d94d65-a003-41d1-8781-8b06daa27010",
+          "causation_id": "929331b1-2cee-4cae-9ca7-c8e4dc4acb92",
+          "production_id": "10868096-d7ef-433a-a5f1-9209937d7c0c",
+          "job_id": "a8f77ba1-ae28-496f-8a7f-3709e587baee",
+          "plan_version": 1,
+          "execution_version": 1,
+          "idempotency_key": "a8f77ba1-ae28-496f-8a7f-3709e587baee:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:52.064Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "a8f77ba1-ae28-496f-8a7f-3709e587baee",
+            "productionId": "10868096-d7ef-433a-a5f1-9209937d7c0c",
+            "type": "render.compile",
+            "planVersion": 1,
+            "executionVersion": 1,
+            "productionVersion": 4,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "MANUAL",
+      "input": "description",
+      "audio": "none",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "COMPILING"
+      },
+      "id": "6eb61b82-d941-4597-815b-6af7c5e71851",
+      "postgres": {
+        "brief": {
+          "mode": "MANUAL",
+          "topic": "Auditoría audiovisual",
+          "audience": "Equipo de prueba",
+          "language": "es-PE",
+          "audioMode": "none",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "narrativeDescription": "Abre con el problema, explica el ahorro y cierra con un consejo.",
+          "targetDurationSeconds": 72
+        },
+        "state": "COMPILING",
+        "version": 4,
+        "plan_version": 1,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": {
+        "version": 1,
+        "plan": {
+          "title": "Auditoría audiovisual",
+          "scenes": [
+            {
+              "id": "apertura",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Del comando\nal fotograma",
+                    "kicker": "INGENIERÍA AUDIOVISUAL",
+                    "subtitle": "Una historia construida con código."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "terminal",
+                  "props": {
+                    "lines": [
+                      "$ apve compile plan.json",
+                      "✓ escenas verificadas",
+                      "✓ recursos versionados",
+                      "$ apve render timeline.json"
+                    ],
+                    "title": "apve · terminal"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.terminal"
+                },
+                {
+                  "id": "caption",
+                  "props": {
+                    "text": "Un plan le da forma a cada fotograma."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.caption-track"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 18
+              },
+              "narrativePurpose": "Introducir el motor",
+              "targetDurationSeconds": 14
+            },
+            {
+              "id": "recursos",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Recursos que\nse reutilizan",
+                    "kicker": "BIBLIOTECA",
+                    "subtitle": "Cada capa cumple un contrato."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "panel",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Terminal",
+                        "detail": "Texto basado en fotogramas"
+                      },
+                      {
+                        "label": "Ciudad 3D",
+                        "detail": "Geometría procedural"
+                      },
+                      {
+                        "label": "Subtítulos",
+                        "detail": "Texto en zona segura"
+                      }
+                    ],
+                    "title": "Biblioteca audiovisual"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.dashboard"
+                },
+                {
+                  "id": "character",
+                  "props": {
+                    "name": "Nora",
+                    "action": "Walk"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "character.pixel"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "slide",
+                "durationInFrames": 17
+              },
+              "narrativePurpose": "Mostrar la biblioteca",
+              "targetDurationSeconds": 14
+            },
+            {
+              "id": "datos",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Un dato cuenta\nuna historia",
+                    "kicker": "DATOS SINTÉTICOS"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "chart",
+                  "props": {
+                    "data": [
+                      {
+                        "label": "Inicio",
+                        "value": 12
+                      },
+                      {
+                        "label": "Cola",
+                        "value": 28
+                      },
+                      {
+                        "label": "Motor",
+                        "value": 41
+                      },
+                      {
+                        "label": "Entrega",
+                        "value": 53
+                      }
+                    ],
+                    "unit": "tareas",
+                    "title": "Trabajos completados",
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.bar-chart"
+                },
+                {
+                  "id": "kpi",
+                  "props": {
+                    "unit": "tareas",
+                    "label": "Total final",
+                    "value": 53,
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.kpi-widget"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 18
+              },
+              "narrativePurpose": "Presentar datos sintéticos",
+              "targetDurationSeconds": 16
+            },
+            {
+              "id": "ciudad",
+              "camera": {
+                "preset": "camera.dolly-forward"
+              },
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Una ciudad\nde código",
+                    "kicker": "TRES DIMENSIONES",
+                    "subtitle": "Luz, arquitectura y vehículos salen de la misma semilla."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "caption",
+                  "props": {
+                    "text": "La cámara se evalúa fotograma a fotograma."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.caption-track"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "wipe",
+                "durationInFrames": 20
+              },
+              "environment": {
+                "id": "city",
+                "props": {
+                  "seed": 147,
+                  "lighting": "dusk"
+                },
+                "version": "1.0.0",
+                "componentId": "environment.procedural-city"
+              },
+              "narrativePurpose": "Mostrar geometría procedural",
+              "targetDurationSeconds": 17
+            },
+            {
+              "id": "salida",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Una salida\nreproducible",
+                    "kicker": "ENTREGA",
+                    "subtitle": "MP4 vertical · H.264 · 30 FPS"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "flow",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Compilación"
+                      },
+                      {
+                        "label": "Composición"
+                      },
+                      {
+                        "label": "Control de calidad"
+                      }
+                    ],
+                    "title": "Secuencia de trabajo"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.flow-diagram"
+                },
+                {
+                  "id": "cta",
+                  "props": {
+                    "text": "Compón la siguiente historia"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.call-to-action"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 18
+              },
+              "narrativePurpose": "Cerrar la demostración",
+              "targetDurationSeconds": 14
+            }
+          ],
+          "narrative": "Una demostración local del flujo de un motor documental aplicado al movimiento procedural.",
+          "planVersion": 1,
+          "schemaVersion": "1.0.0"
+        }
+      },
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.plan_saved",
+          "state": "PLAN_VALIDATED"
+        },
+        {
+          "sequence": 3,
+          "type": "production.state_changed",
+          "state": "AUDIO_READY"
+        },
+        {
+          "sequence": 4,
+          "type": "production.state_changed",
+          "state": "COMPILING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "render.compile.v1",
+        "body": {
+          "message_id": "c1a433e1-fba3-4f95-a03a-f714730493e4",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "e55f9b78-87dc-40e9-a163-b4d3d0f515f0",
+          "causation_id": "e2537ebb-299a-462c-8d12-9ce44535fddb",
+          "production_id": "6eb61b82-d941-4597-815b-6af7c5e71851",
+          "job_id": "9097c1dd-4b7d-4bd2-977b-a1a26309402e",
+          "plan_version": 1,
+          "execution_version": 1,
+          "idempotency_key": "9097c1dd-4b7d-4bd2-977b-a1a26309402e:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:52.219Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "9097c1dd-4b7d-4bd2-977b-a1a26309402e",
+            "productionId": "6eb61b82-d941-4597-815b-6af7c5e71851",
+            "type": "render.compile",
+            "planVersion": 1,
+            "executionVersion": 1,
+            "productionVersion": 4,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "MANUAL",
+      "input": "script",
+      "audio": "none",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "COMPILING"
+      },
+      "id": "ba988fda-7005-4e43-a999-c637848d5ae9",
+      "postgres": {
+        "brief": {
+          "mode": "MANUAL",
+          "topic": "Auditoría audiovisual",
+          "script": "Un pequeño cambio puede ahorrar energía.",
+          "audience": "Equipo de prueba",
+          "language": "es-PE",
+          "audioMode": "none",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "targetDurationSeconds": 72
+        },
+        "state": "COMPILING",
+        "version": 4,
+        "plan_version": 1,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": {
+        "version": 1,
+        "plan": {
+          "title": "Auditoría audiovisual",
+          "scenes": [
+            {
+              "id": "apertura",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Del comando\nal fotograma",
+                    "kicker": "INGENIERÍA AUDIOVISUAL",
+                    "subtitle": "Una historia construida con código."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "terminal",
+                  "props": {
+                    "lines": [
+                      "$ apve compile plan.json",
+                      "✓ escenas verificadas",
+                      "✓ recursos versionados",
+                      "$ apve render timeline.json"
+                    ],
+                    "title": "apve · terminal"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.terminal"
+                },
+                {
+                  "id": "caption",
+                  "props": {
+                    "text": "Un plan le da forma a cada fotograma."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.caption-track"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 18
+              },
+              "narrativePurpose": "Introducir el motor",
+              "targetDurationSeconds": 14
+            },
+            {
+              "id": "recursos",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Recursos que\nse reutilizan",
+                    "kicker": "BIBLIOTECA",
+                    "subtitle": "Cada capa cumple un contrato."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "panel",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Terminal",
+                        "detail": "Texto basado en fotogramas"
+                      },
+                      {
+                        "label": "Ciudad 3D",
+                        "detail": "Geometría procedural"
+                      },
+                      {
+                        "label": "Subtítulos",
+                        "detail": "Texto en zona segura"
+                      }
+                    ],
+                    "title": "Biblioteca audiovisual"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.dashboard"
+                },
+                {
+                  "id": "character",
+                  "props": {
+                    "name": "Nora",
+                    "action": "Walk"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "character.pixel"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "slide",
+                "durationInFrames": 17
+              },
+              "narrativePurpose": "Mostrar la biblioteca",
+              "targetDurationSeconds": 14
+            },
+            {
+              "id": "datos",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Un dato cuenta\nuna historia",
+                    "kicker": "DATOS SINTÉTICOS"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "chart",
+                  "props": {
+                    "data": [
+                      {
+                        "label": "Inicio",
+                        "value": 12
+                      },
+                      {
+                        "label": "Cola",
+                        "value": 28
+                      },
+                      {
+                        "label": "Motor",
+                        "value": 41
+                      },
+                      {
+                        "label": "Entrega",
+                        "value": 53
+                      }
+                    ],
+                    "unit": "tareas",
+                    "title": "Trabajos completados",
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.bar-chart"
+                },
+                {
+                  "id": "kpi",
+                  "props": {
+                    "unit": "tareas",
+                    "label": "Total final",
+                    "value": 53,
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.kpi-widget"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 18
+              },
+              "narrativePurpose": "Presentar datos sintéticos",
+              "targetDurationSeconds": 16
+            },
+            {
+              "id": "ciudad",
+              "camera": {
+                "preset": "camera.dolly-forward"
+              },
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Una ciudad\nde código",
+                    "kicker": "TRES DIMENSIONES",
+                    "subtitle": "Luz, arquitectura y vehículos salen de la misma semilla."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "caption",
+                  "props": {
+                    "text": "La cámara se evalúa fotograma a fotograma."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.caption-track"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "wipe",
+                "durationInFrames": 20
+              },
+              "environment": {
+                "id": "city",
+                "props": {
+                  "seed": 147,
+                  "lighting": "dusk"
+                },
+                "version": "1.0.0",
+                "componentId": "environment.procedural-city"
+              },
+              "narrativePurpose": "Mostrar geometría procedural",
+              "targetDurationSeconds": 17
+            },
+            {
+              "id": "salida",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Una salida\nreproducible",
+                    "kicker": "ENTREGA",
+                    "subtitle": "MP4 vertical · H.264 · 30 FPS"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "flow",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Compilación"
+                      },
+                      {
+                        "label": "Composición"
+                      },
+                      {
+                        "label": "Control de calidad"
+                      }
+                    ],
+                    "title": "Secuencia de trabajo"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.flow-diagram"
+                },
+                {
+                  "id": "cta",
+                  "props": {
+                    "text": "Compón la siguiente historia"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.call-to-action"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 18
+              },
+              "narrativePurpose": "Cerrar la demostración",
+              "targetDurationSeconds": 14
+            }
+          ],
+          "narrative": "Una demostración local del flujo de un motor documental aplicado al movimiento procedural.",
+          "planVersion": 1,
+          "schemaVersion": "1.0.0"
+        }
+      },
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.plan_saved",
+          "state": "PLAN_VALIDATED"
+        },
+        {
+          "sequence": 3,
+          "type": "production.state_changed",
+          "state": "AUDIO_READY"
+        },
+        {
+          "sequence": 4,
+          "type": "production.state_changed",
+          "state": "COMPILING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "render.compile.v1",
+        "body": {
+          "message_id": "a326edd8-9e2d-46a7-b8bf-edae081e2ea4",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "3cc62f08-9481-4b2d-aaac-6dc1e5d64d9a",
+          "causation_id": "a0941d31-b6fe-4525-8628-7c1b38e51fa9",
+          "production_id": "ba988fda-7005-4e43-a999-c637848d5ae9",
+          "job_id": "761df179-220b-485f-b88c-d3509502c2a7",
+          "plan_version": 1,
+          "execution_version": 1,
+          "idempotency_key": "761df179-220b-485f-b88c-d3509502c2a7:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:52.383Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "761df179-220b-485f-b88c-d3509502c2a7",
+            "productionId": "ba988fda-7005-4e43-a999-c637848d5ae9",
+            "type": "render.compile",
+            "planVersion": 1,
+            "executionVersion": 1,
+            "productionVersion": 4,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "MANUAL",
+      "input": "dataset",
+      "audio": "none",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "COMPILING"
+      },
+      "id": "70805046-ec4a-4916-a46c-0136d86b797e",
+      "postgres": {
+        "brief": {
+          "mode": "MANUAL",
+          "topic": "Auditoría audiovisual",
+          "audience": "Equipo de prueba",
+          "datasets": [
+            {
+              "id": "audit-energia",
+              "rows": [
+                {
+                  "mes": "Enero",
+                  "energia": 35
+                },
+                {
+                  "mes": "Febrero",
+                  "energia": 29
+                }
+              ],
+              "title": "Energía de prueba",
+              "source": {
+                "name": "Tabla sintética de auditoría"
+              },
+              "columns": [
+                {
+                  "key": "mes",
+                  "kind": "category",
+                  "label": "Mes"
+                },
+                {
+                  "key": "energia",
+                  "kind": "number",
+                  "unit": "kWh",
+                  "label": "Energía"
+                }
+              ],
+              "schemaVersion": "1.0.0"
+            }
+          ],
+          "language": "es-PE",
+          "audioMode": "none",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "targetDurationSeconds": 72
+        },
+        "state": "COMPILING",
+        "version": 4,
+        "plan_version": 1,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": {
+        "version": 1,
+        "plan": {
+          "title": "Auditoría audiovisual",
+          "scenes": [
+            {
+              "id": "apertura",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Del comando\nal fotograma",
+                    "kicker": "INGENIERÍA AUDIOVISUAL",
+                    "subtitle": "Una historia construida con código."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "terminal",
+                  "props": {
+                    "lines": [
+                      "$ apve compile plan.json",
+                      "✓ escenas verificadas",
+                      "✓ recursos versionados",
+                      "$ apve render timeline.json"
+                    ],
+                    "title": "apve · terminal"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.terminal"
+                },
+                {
+                  "id": "caption",
+                  "props": {
+                    "text": "Un plan le da forma a cada fotograma."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.caption-track"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 18
+              },
+              "narrativePurpose": "Introducir el motor",
+              "targetDurationSeconds": 14
+            },
+            {
+              "id": "recursos",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Recursos que\nse reutilizan",
+                    "kicker": "BIBLIOTECA",
+                    "subtitle": "Cada capa cumple un contrato."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "panel",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Terminal",
+                        "detail": "Texto basado en fotogramas"
+                      },
+                      {
+                        "label": "Ciudad 3D",
+                        "detail": "Geometría procedural"
+                      },
+                      {
+                        "label": "Subtítulos",
+                        "detail": "Texto en zona segura"
+                      }
+                    ],
+                    "title": "Biblioteca audiovisual"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.dashboard"
+                },
+                {
+                  "id": "character",
+                  "props": {
+                    "name": "Nora",
+                    "action": "Walk"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "character.pixel"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "slide",
+                "durationInFrames": 17
+              },
+              "narrativePurpose": "Mostrar la biblioteca",
+              "targetDurationSeconds": 14
+            },
+            {
+              "id": "datos",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Un dato cuenta\nuna historia",
+                    "kicker": "DATOS SINTÉTICOS"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "chart",
+                  "props": {
+                    "data": [
+                      {
+                        "label": "Inicio",
+                        "value": 12
+                      },
+                      {
+                        "label": "Cola",
+                        "value": 28
+                      },
+                      {
+                        "label": "Motor",
+                        "value": 41
+                      },
+                      {
+                        "label": "Entrega",
+                        "value": 53
+                      }
+                    ],
+                    "unit": "tareas",
+                    "title": "Trabajos completados",
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.bar-chart"
+                },
+                {
+                  "id": "kpi",
+                  "props": {
+                    "unit": "tareas",
+                    "label": "Total final",
+                    "value": 53,
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.kpi-widget"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 18
+              },
+              "narrativePurpose": "Presentar datos sintéticos",
+              "targetDurationSeconds": 16
+            },
+            {
+              "id": "ciudad",
+              "camera": {
+                "preset": "camera.dolly-forward"
+              },
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Una ciudad\nde código",
+                    "kicker": "TRES DIMENSIONES",
+                    "subtitle": "Luz, arquitectura y vehículos salen de la misma semilla."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "caption",
+                  "props": {
+                    "text": "La cámara se evalúa fotograma a fotograma."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.caption-track"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "wipe",
+                "durationInFrames": 20
+              },
+              "environment": {
+                "id": "city",
+                "props": {
+                  "seed": 147,
+                  "lighting": "dusk"
+                },
+                "version": "1.0.0",
+                "componentId": "environment.procedural-city"
+              },
+              "narrativePurpose": "Mostrar geometría procedural",
+              "targetDurationSeconds": 17
+            },
+            {
+              "id": "salida",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Una salida\nreproducible",
+                    "kicker": "ENTREGA",
+                    "subtitle": "MP4 vertical · H.264 · 30 FPS"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "flow",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Compilación"
+                      },
+                      {
+                        "label": "Composición"
+                      },
+                      {
+                        "label": "Control de calidad"
+                      }
+                    ],
+                    "title": "Secuencia de trabajo"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.flow-diagram"
+                },
+                {
+                  "id": "cta",
+                  "props": {
+                    "text": "Compón la siguiente historia"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.call-to-action"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 18
+              },
+              "narrativePurpose": "Cerrar la demostración",
+              "targetDurationSeconds": 14
+            }
+          ],
+          "datasets": [
+            {
+              "id": "audit-energia",
+              "rows": [
+                {
+                  "mes": "Enero",
+                  "energia": 35
+                },
+                {
+                  "mes": "Febrero",
+                  "energia": 29
+                }
+              ],
+              "title": "Energía de prueba",
+              "source": {
+                "name": "Tabla sintética de auditoría"
+              },
+              "columns": [
+                {
+                  "key": "mes",
+                  "kind": "category",
+                  "label": "Mes"
+                },
+                {
+                  "key": "energia",
+                  "kind": "number",
+                  "unit": "kWh",
+                  "label": "Energía"
+                }
+              ],
+              "schemaVersion": "1.0.0"
+            }
+          ],
+          "narrative": "Una demostración local del flujo de un motor documental aplicado al movimiento procedural.",
+          "planVersion": 1,
+          "schemaVersion": "1.0.0"
+        }
+      },
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.plan_saved",
+          "state": "PLAN_VALIDATED"
+        },
+        {
+          "sequence": 3,
+          "type": "production.state_changed",
+          "state": "AUDIO_READY"
+        },
+        {
+          "sequence": 4,
+          "type": "production.state_changed",
+          "state": "COMPILING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "render.compile.v1",
+        "body": {
+          "message_id": "012facf7-f2be-41e6-bb5b-587c9d0a931e",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "2b8c15b1-f2a1-48f5-b34c-301948b51413",
+          "causation_id": "32e600ec-e3df-4906-bcec-c992819080c2",
+          "production_id": "70805046-ec4a-4916-a46c-0136d86b797e",
+          "job_id": "80a5e2c4-ba45-4e9e-a76b-da5b4faaf5bd",
+          "plan_version": 1,
+          "execution_version": 1,
+          "idempotency_key": "80a5e2c4-ba45-4e9e-a76b-da5b4faaf5bd:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:52.561Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "80a5e2c4-ba45-4e9e-a76b-da5b4faaf5bd",
+            "productionId": "70805046-ec4a-4916-a46c-0136d86b797e",
+            "type": "render.compile",
+            "planVersion": 1,
+            "executionVersion": 1,
+            "productionVersion": 4,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "TEMPLATE",
+      "input": "prompt",
+      "audio": "none",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "COMPILING"
+      },
+      "id": "7d95d6f9-838e-4670-b62c-2b97d5616a1a",
+      "postgres": {
+        "brief": {
+          "mode": "TEMPLATE",
+          "topic": "Auditoría audiovisual",
+          "audience": "Equipo de prueba",
+          "language": "es-PE",
+          "template": {
+            "version": "2.0.0",
+            "componentId": "template.technology"
+          },
+          "audioMode": "none",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "narrativeDescription": "Propón tres escenas y muestra un contador.",
+          "targetDurationSeconds": 72
+        },
+        "state": "COMPILING",
+        "version": 4,
+        "plan_version": 1,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": {
+        "version": 1,
+        "plan": {
+          "title": "Del comando al fotograma",
+          "scenes": [
+            {
+              "id": "comando",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Del comando\nal fotograma",
+                    "kicker": "INGENIERÍA AUDIOVISUAL",
+                    "subtitle": "Un plan JSON puede dirigir una producción completa."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "terminal",
+                  "props": {
+                    "lines": [
+                      "$ apve compile demo.json",
+                      "✓ recursos verificados",
+                      "✓ timeline: 2 400 fotogramas",
+                      "$ apve render timeline.json"
+                    ],
+                    "title": "apve · terminal"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.terminal"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "Una producción audiovisual puede empezar con una descripción y terminar en una secuencia de imágenes. El plan organiza escenas, duraciones y movimientos para que el resultado se pueda producir de nuevo.",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "comando",
+              "targetDurationSeconds": 11.700000000000001
+            },
+            {
+              "id": "equipo",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Recursos que\nse reutilizan",
+                    "kicker": "BIBLIOTECA",
+                    "subtitle": "Cada componente guarda una versión y un contrato."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "panel",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Terminal",
+                        "detail": "Texto basado en fotogramas"
+                      },
+                      {
+                        "label": "Personaje",
+                        "detail": "Identidad persistente"
+                      },
+                      {
+                        "label": "Escenario 3D",
+                        "detail": "Geometría procedural"
+                      },
+                      {
+                        "label": "Subtítulo",
+                        "detail": "Texto en zona segura"
+                      }
+                    ],
+                    "title": "Biblioteca audiovisual"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.dashboard"
+                },
+                {
+                  "id": "actor",
+                  "props": {
+                    "name": "Nora",
+                    "action": "Walk"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "character.pixel"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "La biblioteca reúne componentes que ya tienen propiedades y acciones definidas. Podemos combinar una terminal, un personaje y un panel en la misma historia, y volver a usarlos con otros datos.",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "equipo",
+              "targetDurationSeconds": 11.700000000000001
+            },
+            {
+              "id": "datos",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Los datos cuentan\nla historia",
+                    "kicker": "DATOS SINTÉTICOS",
+                    "subtitle": "Cada cifra conserva su unidad y procedencia."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "chart",
+                  "props": {
+                    "data": [
+                      {
+                        "label": "Inicio",
+                        "value": 12
+                      },
+                      {
+                        "label": "Cola",
+                        "value": 28
+                      },
+                      {
+                        "label": "Motor",
+                        "value": 41
+                      },
+                      {
+                        "label": "Entrega",
+                        "value": 53
+                      }
+                    ],
+                    "unit": "tareas",
+                    "title": "Trabajos completados",
+                    "period": "Cuatro ciclos de prueba",
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.bar-chart"
+                },
+                {
+                  "id": "metric",
+                  "props": {
+                    "unit": "tareas",
+                    "label": "Trabajos al final del ejemplo",
+                    "value": 53,
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.kpi-widget"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "En este ejemplo sintético, los trabajos completados aumentan a medida que avanza el proceso. El gráfico compara las etapas sobre la misma escala, hasta llegar a cincuenta y tres en la entrega.",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "datos",
+              "targetDurationSeconds": 12.6
+            },
+            {
+              "id": "ciudad",
+              "camera": {
+                "preset": "camera.dolly-forward"
+              },
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Una ciudad\nde código",
+                    "kicker": "TRES DIMENSIONES",
+                    "subtitle": "Edificios, luces y vehículos salen de la misma semilla."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "world",
+                  "props": {
+                    "seed": 147,
+                    "lighting": "dusk"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "environment.procedural-city"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "La ciudad parte de una semilla fija. Así, el escenario conserva la posición de sus edificios y vehículos, mientras la cámara cambia el encuadre en los fotogramas previstos por el plan.",
+              "transition": {
+                "kind": "slide",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "ciudad",
+              "targetDurationSeconds": 10.8
+            },
+            {
+              "id": "cola",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Cada etapa\ntiene un estado",
+                    "kicker": "PRODUCCIÓN",
+                    "subtitle": "El trabajo puede observarse desde la entrada hasta la salida."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "panel",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Plan",
+                        "detail": "Selección de recursos"
+                      },
+                      {
+                        "label": "Compilación",
+                        "detail": "Validación y fotogramas"
+                      },
+                      {
+                        "label": "Render",
+                        "detail": "Composición reproducible"
+                      },
+                      {
+                        "label": "Control",
+                        "detail": "Códec, tamaño y duración"
+                      }
+                    ],
+                    "title": "Secuencia de trabajo"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.flow-diagram"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "El plan pasa a compilación, se genera una vista previa y se revisa el resultado. Cada etapa registra qué versión de los recursos utilizó, de modo que siempre podamos rastrear su origen.",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "cola",
+              "targetDurationSeconds": 11.700000000000001
+            },
+            {
+              "id": "salida",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Una salida\nreproducible",
+                    "kicker": "ENTREGA",
+                    "subtitle": "MP4 vertical · H.264 · 30 fotogramas por segundo"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "terminal",
+                  "props": {
+                    "lines": [
+                      "✓ 1080 × 1920",
+                      "✓ 30 fps",
+                      "✓ H.264 / AAC",
+                      "✓ render finalizado"
+                    ],
+                    "title": "apve · salida"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.terminal"
+                },
+                {
+                  "id": "action",
+                  "props": {
+                    "text": "Compón la siguiente historia"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.call-to-action"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "Al final, el sistema entrega un video vertical que conserva la secuencia aprobada. Para preparar otra producción, podemos conservar las piezas reutilizables y cambiar el texto, los datos o la dirección de cada escena.",
+              "transition": {
+                "kind": "wipe",
+                "durationInFrames": 20
+              },
+              "narrativePurpose": "salida",
+              "targetDurationSeconds": 13.5
+            }
+          ],
+          "narrative": "Demostración original del flujo audiovisual programático. Las cifras son sintéticas y se usan para ilustrar estados.",
+          "planVersion": 1,
+          "schemaVersion": "1.0.0"
+        }
+      },
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.plan_saved",
+          "state": "PLAN_VALIDATED"
+        },
+        {
+          "sequence": 3,
+          "type": "production.state_changed",
+          "state": "AUDIO_READY"
+        },
+        {
+          "sequence": 4,
+          "type": "production.state_changed",
+          "state": "COMPILING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "render.compile.v1",
+        "body": {
+          "message_id": "1f2fca38-b2a0-409f-81be-643f62b5bb8e",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "446ba1af-b731-4ec9-b505-7af4ba6b0d38",
+          "causation_id": "7adbe258-7e55-498c-921f-9572cafe61dc",
+          "production_id": "7d95d6f9-838e-4670-b62c-2b97d5616a1a",
+          "job_id": "046f779b-630b-42c1-ad02-a8bcbc3924b0",
+          "plan_version": 1,
+          "execution_version": 1,
+          "idempotency_key": "046f779b-630b-42c1-ad02-a8bcbc3924b0:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:52.703Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "046f779b-630b-42c1-ad02-a8bcbc3924b0",
+            "productionId": "7d95d6f9-838e-4670-b62c-2b97d5616a1a",
+            "type": "render.compile",
+            "planVersion": 1,
+            "executionVersion": 1,
+            "productionVersion": 4,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "TEMPLATE",
+      "input": "description",
+      "audio": "none",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "COMPILING"
+      },
+      "id": "41b0e7e0-5aad-4aec-b1d7-41c59351d714",
+      "postgres": {
+        "brief": {
+          "mode": "TEMPLATE",
+          "topic": "Auditoría audiovisual",
+          "audience": "Equipo de prueba",
+          "language": "es-PE",
+          "template": {
+            "version": "2.0.0",
+            "componentId": "template.technology"
+          },
+          "audioMode": "none",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "narrativeDescription": "Abre con el problema, explica el ahorro y cierra con un consejo.",
+          "targetDurationSeconds": 72
+        },
+        "state": "COMPILING",
+        "version": 4,
+        "plan_version": 1,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": {
+        "version": 1,
+        "plan": {
+          "title": "Del comando al fotograma",
+          "scenes": [
+            {
+              "id": "comando",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Del comando\nal fotograma",
+                    "kicker": "INGENIERÍA AUDIOVISUAL",
+                    "subtitle": "Un plan JSON puede dirigir una producción completa."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "terminal",
+                  "props": {
+                    "lines": [
+                      "$ apve compile demo.json",
+                      "✓ recursos verificados",
+                      "✓ timeline: 2 400 fotogramas",
+                      "$ apve render timeline.json"
+                    ],
+                    "title": "apve · terminal"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.terminal"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "Una producción audiovisual puede empezar con una descripción y terminar en una secuencia de imágenes. El plan organiza escenas, duraciones y movimientos para que el resultado se pueda producir de nuevo.",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "comando",
+              "targetDurationSeconds": 11.700000000000001
+            },
+            {
+              "id": "equipo",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Recursos que\nse reutilizan",
+                    "kicker": "BIBLIOTECA",
+                    "subtitle": "Cada componente guarda una versión y un contrato."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "panel",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Terminal",
+                        "detail": "Texto basado en fotogramas"
+                      },
+                      {
+                        "label": "Personaje",
+                        "detail": "Identidad persistente"
+                      },
+                      {
+                        "label": "Escenario 3D",
+                        "detail": "Geometría procedural"
+                      },
+                      {
+                        "label": "Subtítulo",
+                        "detail": "Texto en zona segura"
+                      }
+                    ],
+                    "title": "Biblioteca audiovisual"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.dashboard"
+                },
+                {
+                  "id": "actor",
+                  "props": {
+                    "name": "Nora",
+                    "action": "Walk"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "character.pixel"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "La biblioteca reúne componentes que ya tienen propiedades y acciones definidas. Podemos combinar una terminal, un personaje y un panel en la misma historia, y volver a usarlos con otros datos.",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "equipo",
+              "targetDurationSeconds": 11.700000000000001
+            },
+            {
+              "id": "datos",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Los datos cuentan\nla historia",
+                    "kicker": "DATOS SINTÉTICOS",
+                    "subtitle": "Cada cifra conserva su unidad y procedencia."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "chart",
+                  "props": {
+                    "data": [
+                      {
+                        "label": "Inicio",
+                        "value": 12
+                      },
+                      {
+                        "label": "Cola",
+                        "value": 28
+                      },
+                      {
+                        "label": "Motor",
+                        "value": 41
+                      },
+                      {
+                        "label": "Entrega",
+                        "value": 53
+                      }
+                    ],
+                    "unit": "tareas",
+                    "title": "Trabajos completados",
+                    "period": "Cuatro ciclos de prueba",
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.bar-chart"
+                },
+                {
+                  "id": "metric",
+                  "props": {
+                    "unit": "tareas",
+                    "label": "Trabajos al final del ejemplo",
+                    "value": 53,
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.kpi-widget"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "En este ejemplo sintético, los trabajos completados aumentan a medida que avanza el proceso. El gráfico compara las etapas sobre la misma escala, hasta llegar a cincuenta y tres en la entrega.",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "datos",
+              "targetDurationSeconds": 12.6
+            },
+            {
+              "id": "ciudad",
+              "camera": {
+                "preset": "camera.dolly-forward"
+              },
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Una ciudad\nde código",
+                    "kicker": "TRES DIMENSIONES",
+                    "subtitle": "Edificios, luces y vehículos salen de la misma semilla."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "world",
+                  "props": {
+                    "seed": 147,
+                    "lighting": "dusk"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "environment.procedural-city"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "La ciudad parte de una semilla fija. Así, el escenario conserva la posición de sus edificios y vehículos, mientras la cámara cambia el encuadre en los fotogramas previstos por el plan.",
+              "transition": {
+                "kind": "slide",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "ciudad",
+              "targetDurationSeconds": 10.8
+            },
+            {
+              "id": "cola",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Cada etapa\ntiene un estado",
+                    "kicker": "PRODUCCIÓN",
+                    "subtitle": "El trabajo puede observarse desde la entrada hasta la salida."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "panel",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Plan",
+                        "detail": "Selección de recursos"
+                      },
+                      {
+                        "label": "Compilación",
+                        "detail": "Validación y fotogramas"
+                      },
+                      {
+                        "label": "Render",
+                        "detail": "Composición reproducible"
+                      },
+                      {
+                        "label": "Control",
+                        "detail": "Códec, tamaño y duración"
+                      }
+                    ],
+                    "title": "Secuencia de trabajo"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.flow-diagram"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "El plan pasa a compilación, se genera una vista previa y se revisa el resultado. Cada etapa registra qué versión de los recursos utilizó, de modo que siempre podamos rastrear su origen.",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "cola",
+              "targetDurationSeconds": 11.700000000000001
+            },
+            {
+              "id": "salida",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Una salida\nreproducible",
+                    "kicker": "ENTREGA",
+                    "subtitle": "MP4 vertical · H.264 · 30 fotogramas por segundo"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "terminal",
+                  "props": {
+                    "lines": [
+                      "✓ 1080 × 1920",
+                      "✓ 30 fps",
+                      "✓ H.264 / AAC",
+                      "✓ render finalizado"
+                    ],
+                    "title": "apve · salida"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.terminal"
+                },
+                {
+                  "id": "action",
+                  "props": {
+                    "text": "Compón la siguiente historia"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.call-to-action"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "Al final, el sistema entrega un video vertical que conserva la secuencia aprobada. Para preparar otra producción, podemos conservar las piezas reutilizables y cambiar el texto, los datos o la dirección de cada escena.",
+              "transition": {
+                "kind": "wipe",
+                "durationInFrames": 20
+              },
+              "narrativePurpose": "salida",
+              "targetDurationSeconds": 13.5
+            }
+          ],
+          "narrative": "Demostración original del flujo audiovisual programático. Las cifras son sintéticas y se usan para ilustrar estados.",
+          "planVersion": 1,
+          "schemaVersion": "1.0.0"
+        }
+      },
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.plan_saved",
+          "state": "PLAN_VALIDATED"
+        },
+        {
+          "sequence": 3,
+          "type": "production.state_changed",
+          "state": "AUDIO_READY"
+        },
+        {
+          "sequence": 4,
+          "type": "production.state_changed",
+          "state": "COMPILING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "render.compile.v1",
+        "body": {
+          "message_id": "44921742-0910-42fc-bfbe-e93d0f740b4a",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "206f56d9-ca4f-481b-b83c-7bb03825216b",
+          "causation_id": "e63af623-a345-4203-9b04-fe3a4a02f0ba",
+          "production_id": "41b0e7e0-5aad-4aec-b1d7-41c59351d714",
+          "job_id": "b172426a-f98b-4e0f-81ad-df450a1e3f46",
+          "plan_version": 1,
+          "execution_version": 1,
+          "idempotency_key": "b172426a-f98b-4e0f-81ad-df450a1e3f46:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:52.832Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "b172426a-f98b-4e0f-81ad-df450a1e3f46",
+            "productionId": "41b0e7e0-5aad-4aec-b1d7-41c59351d714",
+            "type": "render.compile",
+            "planVersion": 1,
+            "executionVersion": 1,
+            "productionVersion": 4,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "TEMPLATE",
+      "input": "script",
+      "audio": "none",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "COMPILING"
+      },
+      "id": "98048ae5-56d4-42ab-b5e0-6e66069135a2",
+      "postgres": {
+        "brief": {
+          "mode": "TEMPLATE",
+          "topic": "Auditoría audiovisual",
+          "script": "Un pequeño cambio puede ahorrar energía.",
+          "audience": "Equipo de prueba",
+          "language": "es-PE",
+          "template": {
+            "version": "2.0.0",
+            "componentId": "template.technology"
+          },
+          "audioMode": "none",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "targetDurationSeconds": 72
+        },
+        "state": "COMPILING",
+        "version": 4,
+        "plan_version": 1,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": {
+        "version": 1,
+        "plan": {
+          "title": "Del comando al fotograma",
+          "scenes": [
+            {
+              "id": "comando",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Del comando\nal fotograma",
+                    "kicker": "INGENIERÍA AUDIOVISUAL",
+                    "subtitle": "Un plan JSON puede dirigir una producción completa."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "terminal",
+                  "props": {
+                    "lines": [
+                      "$ apve compile demo.json",
+                      "✓ recursos verificados",
+                      "✓ timeline: 2 400 fotogramas",
+                      "$ apve render timeline.json"
+                    ],
+                    "title": "apve · terminal"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.terminal"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "Un pequeño cambio puede ahorrar energía.",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "comando",
+              "targetDurationSeconds": 11.700000000000001
+            },
+            {
+              "id": "equipo",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Recursos que\nse reutilizan",
+                    "kicker": "BIBLIOTECA",
+                    "subtitle": "Cada componente guarda una versión y un contrato."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "panel",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Terminal",
+                        "detail": "Texto basado en fotogramas"
+                      },
+                      {
+                        "label": "Personaje",
+                        "detail": "Identidad persistente"
+                      },
+                      {
+                        "label": "Escenario 3D",
+                        "detail": "Geometría procedural"
+                      },
+                      {
+                        "label": "Subtítulo",
+                        "detail": "Texto en zona segura"
+                      }
+                    ],
+                    "title": "Biblioteca audiovisual"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.dashboard"
+                },
+                {
+                  "id": "actor",
+                  "props": {
+                    "name": "Nora",
+                    "action": "Walk"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "character.pixel"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "equipo",
+              "targetDurationSeconds": 11.700000000000001
+            },
+            {
+              "id": "datos",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Los datos cuentan\nla historia",
+                    "kicker": "DATOS SINTÉTICOS",
+                    "subtitle": "Cada cifra conserva su unidad y procedencia."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "chart",
+                  "props": {
+                    "data": [
+                      {
+                        "label": "Inicio",
+                        "value": 12
+                      },
+                      {
+                        "label": "Cola",
+                        "value": 28
+                      },
+                      {
+                        "label": "Motor",
+                        "value": 41
+                      },
+                      {
+                        "label": "Entrega",
+                        "value": 53
+                      }
+                    ],
+                    "unit": "tareas",
+                    "title": "Trabajos completados",
+                    "period": "Cuatro ciclos de prueba",
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.bar-chart"
+                },
+                {
+                  "id": "metric",
+                  "props": {
+                    "unit": "tareas",
+                    "label": "Trabajos al final del ejemplo",
+                    "value": 53,
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.kpi-widget"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "datos",
+              "targetDurationSeconds": 12.6
+            },
+            {
+              "id": "ciudad",
+              "camera": {
+                "preset": "camera.dolly-forward"
+              },
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Una ciudad\nde código",
+                    "kicker": "TRES DIMENSIONES",
+                    "subtitle": "Edificios, luces y vehículos salen de la misma semilla."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "world",
+                  "props": {
+                    "seed": 147,
+                    "lighting": "dusk"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "environment.procedural-city"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "transition": {
+                "kind": "slide",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "ciudad",
+              "targetDurationSeconds": 10.8
+            },
+            {
+              "id": "cola",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Cada etapa\ntiene un estado",
+                    "kicker": "PRODUCCIÓN",
+                    "subtitle": "El trabajo puede observarse desde la entrada hasta la salida."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "panel",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Plan",
+                        "detail": "Selección de recursos"
+                      },
+                      {
+                        "label": "Compilación",
+                        "detail": "Validación y fotogramas"
+                      },
+                      {
+                        "label": "Render",
+                        "detail": "Composición reproducible"
+                      },
+                      {
+                        "label": "Control",
+                        "detail": "Códec, tamaño y duración"
+                      }
+                    ],
+                    "title": "Secuencia de trabajo"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.flow-diagram"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "cola",
+              "targetDurationSeconds": 11.700000000000001
+            },
+            {
+              "id": "salida",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Una salida\nreproducible",
+                    "kicker": "ENTREGA",
+                    "subtitle": "MP4 vertical · H.264 · 30 fotogramas por segundo"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "terminal",
+                  "props": {
+                    "lines": [
+                      "✓ 1080 × 1920",
+                      "✓ 30 fps",
+                      "✓ H.264 / AAC",
+                      "✓ render finalizado"
+                    ],
+                    "title": "apve · salida"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.terminal"
+                },
+                {
+                  "id": "action",
+                  "props": {
+                    "text": "Compón la siguiente historia"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.call-to-action"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "transition": {
+                "kind": "wipe",
+                "durationInFrames": 20
+              },
+              "narrativePurpose": "salida",
+              "targetDurationSeconds": 13.5
+            }
+          ],
+          "narrative": "Demostración original del flujo audiovisual programático. Las cifras son sintéticas y se usan para ilustrar estados.",
+          "planVersion": 1,
+          "schemaVersion": "1.0.0"
+        }
+      },
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.plan_saved",
+          "state": "PLAN_VALIDATED"
+        },
+        {
+          "sequence": 3,
+          "type": "production.state_changed",
+          "state": "AUDIO_READY"
+        },
+        {
+          "sequence": 4,
+          "type": "production.state_changed",
+          "state": "COMPILING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "render.compile.v1",
+        "body": {
+          "message_id": "94e21210-bc00-4776-96e3-cb77afcdb3ae",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "87863b1d-9bbf-493a-a495-e873e6b7a246",
+          "causation_id": "f6f41d94-3224-4e43-ade7-124189f72d40",
+          "production_id": "98048ae5-56d4-42ab-b5e0-6e66069135a2",
+          "job_id": "3c86f6d4-95f8-4743-988c-5b5aac46f6eb",
+          "plan_version": 1,
+          "execution_version": 1,
+          "idempotency_key": "3c86f6d4-95f8-4743-988c-5b5aac46f6eb:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:52.954Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "3c86f6d4-95f8-4743-988c-5b5aac46f6eb",
+            "productionId": "98048ae5-56d4-42ab-b5e0-6e66069135a2",
+            "type": "render.compile",
+            "planVersion": 1,
+            "executionVersion": 1,
+            "productionVersion": 4,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "TEMPLATE",
+      "input": "dataset",
+      "audio": "none",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "COMPILING"
+      },
+      "id": "13862ee5-cf3b-4e12-9ea9-176c7bb9c10b",
+      "postgres": {
+        "brief": {
+          "mode": "TEMPLATE",
+          "topic": "Auditoría audiovisual",
+          "audience": "Equipo de prueba",
+          "datasets": [
+            {
+              "id": "audit-energia",
+              "rows": [
+                {
+                  "mes": "Enero",
+                  "energia": 35
+                },
+                {
+                  "mes": "Febrero",
+                  "energia": 29
+                }
+              ],
+              "title": "Energía de prueba",
+              "source": {
+                "name": "Tabla sintética de auditoría"
+              },
+              "columns": [
+                {
+                  "key": "mes",
+                  "kind": "category",
+                  "label": "Mes"
+                },
+                {
+                  "key": "energia",
+                  "kind": "number",
+                  "unit": "kWh",
+                  "label": "Energía"
+                }
+              ],
+              "schemaVersion": "1.0.0"
+            }
+          ],
+          "language": "es-PE",
+          "template": {
+            "version": "2.0.0",
+            "componentId": "template.technology"
+          },
+          "audioMode": "none",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "targetDurationSeconds": 72
+        },
+        "state": "COMPILING",
+        "version": 4,
+        "plan_version": 1,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": {
+        "version": 1,
+        "plan": {
+          "title": "Del comando al fotograma",
+          "scenes": [
+            {
+              "id": "comando",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Del comando\nal fotograma",
+                    "kicker": "INGENIERÍA AUDIOVISUAL",
+                    "subtitle": "Un plan JSON puede dirigir una producción completa."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "terminal",
+                  "props": {
+                    "lines": [
+                      "$ apve compile demo.json",
+                      "✓ recursos verificados",
+                      "✓ timeline: 2 400 fotogramas",
+                      "$ apve render timeline.json"
+                    ],
+                    "title": "apve · terminal"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.terminal"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "Una producción audiovisual puede empezar con una descripción y terminar en una secuencia de imágenes. El plan organiza escenas, duraciones y movimientos para que el resultado se pueda producir de nuevo.",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "comando",
+              "targetDurationSeconds": 11.700000000000001
+            },
+            {
+              "id": "equipo",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Recursos que\nse reutilizan",
+                    "kicker": "BIBLIOTECA",
+                    "subtitle": "Cada componente guarda una versión y un contrato."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "panel",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Terminal",
+                        "detail": "Texto basado en fotogramas"
+                      },
+                      {
+                        "label": "Personaje",
+                        "detail": "Identidad persistente"
+                      },
+                      {
+                        "label": "Escenario 3D",
+                        "detail": "Geometría procedural"
+                      },
+                      {
+                        "label": "Subtítulo",
+                        "detail": "Texto en zona segura"
+                      }
+                    ],
+                    "title": "Biblioteca audiovisual"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.dashboard"
+                },
+                {
+                  "id": "actor",
+                  "props": {
+                    "name": "Nora",
+                    "action": "Walk"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "character.pixel"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "La biblioteca reúne componentes que ya tienen propiedades y acciones definidas. Podemos combinar una terminal, un personaje y un panel en la misma historia, y volver a usarlos con otros datos.",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "equipo",
+              "targetDurationSeconds": 11.700000000000001
+            },
+            {
+              "id": "datos",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Los datos cuentan\nla historia",
+                    "kicker": "DATOS SINTÉTICOS",
+                    "subtitle": "Cada cifra conserva su unidad y procedencia."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "chart",
+                  "props": {
+                    "data": [
+                      {
+                        "label": "Inicio",
+                        "value": 12
+                      },
+                      {
+                        "label": "Cola",
+                        "value": 28
+                      },
+                      {
+                        "label": "Motor",
+                        "value": 41
+                      },
+                      {
+                        "label": "Entrega",
+                        "value": 53
+                      }
+                    ],
+                    "unit": "tareas",
+                    "title": "Trabajos completados",
+                    "period": "Cuatro ciclos de prueba",
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.bar-chart"
+                },
+                {
+                  "id": "metric",
+                  "props": {
+                    "unit": "tareas",
+                    "label": "Trabajos al final del ejemplo",
+                    "value": 53,
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.kpi-widget"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "En este ejemplo sintético, los trabajos completados aumentan a medida que avanza el proceso. El gráfico compara las etapas sobre la misma escala, hasta llegar a cincuenta y tres en la entrega.",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "datos",
+              "targetDurationSeconds": 12.6
+            },
+            {
+              "id": "ciudad",
+              "camera": {
+                "preset": "camera.dolly-forward"
+              },
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Una ciudad\nde código",
+                    "kicker": "TRES DIMENSIONES",
+                    "subtitle": "Edificios, luces y vehículos salen de la misma semilla."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "world",
+                  "props": {
+                    "seed": 147,
+                    "lighting": "dusk"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "environment.procedural-city"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "La ciudad parte de una semilla fija. Así, el escenario conserva la posición de sus edificios y vehículos, mientras la cámara cambia el encuadre en los fotogramas previstos por el plan.",
+              "transition": {
+                "kind": "slide",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "ciudad",
+              "targetDurationSeconds": 10.8
+            },
+            {
+              "id": "cola",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Cada etapa\ntiene un estado",
+                    "kicker": "PRODUCCIÓN",
+                    "subtitle": "El trabajo puede observarse desde la entrada hasta la salida."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "panel",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Plan",
+                        "detail": "Selección de recursos"
+                      },
+                      {
+                        "label": "Compilación",
+                        "detail": "Validación y fotogramas"
+                      },
+                      {
+                        "label": "Render",
+                        "detail": "Composición reproducible"
+                      },
+                      {
+                        "label": "Control",
+                        "detail": "Códec, tamaño y duración"
+                      }
+                    ],
+                    "title": "Secuencia de trabajo"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.flow-diagram"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "El plan pasa a compilación, se genera una vista previa y se revisa el resultado. Cada etapa registra qué versión de los recursos utilizó, de modo que siempre podamos rastrear su origen.",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "cola",
+              "targetDurationSeconds": 11.700000000000001
+            },
+            {
+              "id": "salida",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Una salida\nreproducible",
+                    "kicker": "ENTREGA",
+                    "subtitle": "MP4 vertical · H.264 · 30 fotogramas por segundo"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "terminal",
+                  "props": {
+                    "lines": [
+                      "✓ 1080 × 1920",
+                      "✓ 30 fps",
+                      "✓ H.264 / AAC",
+                      "✓ render finalizado"
+                    ],
+                    "title": "apve · salida"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.terminal"
+                },
+                {
+                  "id": "action",
+                  "props": {
+                    "text": "Compón la siguiente historia"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.call-to-action"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "Al final, el sistema entrega un video vertical que conserva la secuencia aprobada. Para preparar otra producción, podemos conservar las piezas reutilizables y cambiar el texto, los datos o la dirección de cada escena.",
+              "transition": {
+                "kind": "wipe",
+                "durationInFrames": 20
+              },
+              "narrativePurpose": "salida",
+              "targetDurationSeconds": 13.5
+            }
+          ],
+          "narrative": "Demostración original del flujo audiovisual programático. Las cifras son sintéticas y se usan para ilustrar estados.",
+          "planVersion": 1,
+          "schemaVersion": "1.0.0"
+        }
+      },
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.plan_saved",
+          "state": "PLAN_VALIDATED"
+        },
+        {
+          "sequence": 3,
+          "type": "production.state_changed",
+          "state": "AUDIO_READY"
+        },
+        {
+          "sequence": 4,
+          "type": "production.state_changed",
+          "state": "COMPILING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "render.compile.v1",
+        "body": {
+          "message_id": "2ce4728b-443a-4f35-a319-a66c14e9fc73",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "e17dc8ac-6e6c-47ed-97fa-dc6abd7d936b",
+          "causation_id": "bbb92be8-cfec-4493-80ba-49b69dec669e",
+          "production_id": "13862ee5-cf3b-4e12-9ea9-176c7bb9c10b",
+          "job_id": "f92381b0-f393-40c2-9e7a-90543b00782d",
+          "plan_version": 1,
+          "execution_version": 1,
+          "idempotency_key": "f92381b0-f393-40c2-9e7a-90543b00782d:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:53.127Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "f92381b0-f393-40c2-9e7a-90543b00782d",
+            "productionId": "13862ee5-cf3b-4e12-9ea9-176c7bb9c10b",
+            "type": "render.compile",
+            "planVersion": 1,
+            "executionVersion": 1,
+            "productionVersion": 4,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "ASSISTED",
+      "input": "prompt",
+      "audio": "none",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "PLANNING"
+      },
+      "id": "8f29564c-edd8-4d07-982f-e045ca8f31c3",
+      "postgres": {
+        "brief": {
+          "mode": "ASSISTED",
+          "topic": "Auditoría audiovisual",
+          "audience": "Equipo de prueba",
+          "language": "es-PE",
+          "audioMode": "none",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "narrativeDescription": "Propón tres escenas y muestra un contador.",
+          "targetDurationSeconds": 72
+        },
+        "state": "PLANNING",
+        "version": 2,
+        "plan_version": 0,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": null,
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.state_changed",
+          "state": "PLANNING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "creative.plan.v1",
+        "body": {
+          "message_id": "0609ccc4-5ba3-4b45-af62-78ae873f90b0",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "0c2cdb15-efb1-4bc0-aecd-fbaf513a9cd6",
+          "causation_id": "26ff5365-5f74-4626-af4a-845b7b5dbfd8",
+          "production_id": "8f29564c-edd8-4d07-982f-e045ca8f31c3",
+          "job_id": "12e1f145-92c9-4b78-825d-6089e314e00b",
+          "plan_version": 0,
+          "execution_version": 1,
+          "idempotency_key": "12e1f145-92c9-4b78-825d-6089e314e00b:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:53.182Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "12e1f145-92c9-4b78-825d-6089e314e00b",
+            "productionId": "8f29564c-edd8-4d07-982f-e045ca8f31c3",
+            "type": "creative.plan",
+            "planVersion": 0,
+            "executionVersion": 1,
+            "productionVersion": 2,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "ASSISTED",
+      "input": "description",
+      "audio": "none",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "PLANNING"
+      },
+      "id": "95a8ff1f-4f4d-4933-b6cc-046843c0231f",
+      "postgres": {
+        "brief": {
+          "mode": "ASSISTED",
+          "topic": "Auditoría audiovisual",
+          "audience": "Equipo de prueba",
+          "language": "es-PE",
+          "audioMode": "none",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "narrativeDescription": "Abre con el problema, explica el ahorro y cierra con un consejo.",
+          "targetDurationSeconds": 72
+        },
+        "state": "PLANNING",
+        "version": 2,
+        "plan_version": 0,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": null,
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.state_changed",
+          "state": "PLANNING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "creative.plan.v1",
+        "body": {
+          "message_id": "ea7fa355-7c32-442e-9c23-b48977747e2e",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "b6f6032c-57ba-40e7-a628-d97bd58158a7",
+          "causation_id": "ae0b6108-0634-44b4-b658-1e1567741235",
+          "production_id": "95a8ff1f-4f4d-4933-b6cc-046843c0231f",
+          "job_id": "8b457d49-83aa-43ef-bf03-e09795feb964",
+          "plan_version": 0,
+          "execution_version": 1,
+          "idempotency_key": "8b457d49-83aa-43ef-bf03-e09795feb964:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:53.325Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "8b457d49-83aa-43ef-bf03-e09795feb964",
+            "productionId": "95a8ff1f-4f4d-4933-b6cc-046843c0231f",
+            "type": "creative.plan",
+            "planVersion": 0,
+            "executionVersion": 1,
+            "productionVersion": 2,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "ASSISTED",
+      "input": "script",
+      "audio": "none",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "PLANNING"
+      },
+      "id": "d6bcdd10-404e-4c0b-a227-b24c8c40c577",
+      "postgres": {
+        "brief": {
+          "mode": "ASSISTED",
+          "topic": "Auditoría audiovisual",
+          "script": "Un pequeño cambio puede ahorrar energía.",
+          "audience": "Equipo de prueba",
+          "language": "es-PE",
+          "audioMode": "none",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "targetDurationSeconds": 72
+        },
+        "state": "PLANNING",
+        "version": 2,
+        "plan_version": 0,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": null,
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.state_changed",
+          "state": "PLANNING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "creative.plan.v1",
+        "body": {
+          "message_id": "35102ab0-9f1e-440c-8d65-9c2ca82ba390",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "4d1b66b3-a02f-45e4-b405-7ae5f1d7c34c",
+          "causation_id": "ed42aac0-1ee4-498b-b38f-eb3d095696ec",
+          "production_id": "d6bcdd10-404e-4c0b-a227-b24c8c40c577",
+          "job_id": "735fb1fb-875b-47da-814e-dda862ad839d",
+          "plan_version": 0,
+          "execution_version": 1,
+          "idempotency_key": "735fb1fb-875b-47da-814e-dda862ad839d:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:53.370Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "735fb1fb-875b-47da-814e-dda862ad839d",
+            "productionId": "d6bcdd10-404e-4c0b-a227-b24c8c40c577",
+            "type": "creative.plan",
+            "planVersion": 0,
+            "executionVersion": 1,
+            "productionVersion": 2,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "ASSISTED",
+      "input": "dataset",
+      "audio": "none",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "PLANNING"
+      },
+      "id": "9584a573-eb80-4942-843e-38c36ee7c557",
+      "postgres": {
+        "brief": {
+          "mode": "ASSISTED",
+          "topic": "Auditoría audiovisual",
+          "audience": "Equipo de prueba",
+          "datasets": [
+            {
+              "id": "audit-energia",
+              "rows": [
+                {
+                  "mes": "Enero",
+                  "energia": 35
+                },
+                {
+                  "mes": "Febrero",
+                  "energia": 29
+                }
+              ],
+              "title": "Energía de prueba",
+              "source": {
+                "name": "Tabla sintética de auditoría"
+              },
+              "columns": [
+                {
+                  "key": "mes",
+                  "kind": "category",
+                  "label": "Mes"
+                },
+                {
+                  "key": "energia",
+                  "kind": "number",
+                  "unit": "kWh",
+                  "label": "Energía"
+                }
+              ],
+              "schemaVersion": "1.0.0"
+            }
+          ],
+          "language": "es-PE",
+          "audioMode": "none",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "targetDurationSeconds": 72
+        },
+        "state": "PLANNING",
+        "version": 2,
+        "plan_version": 0,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": null,
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.state_changed",
+          "state": "PLANNING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "creative.plan.v1",
+        "body": {
+          "message_id": "b923354d-1e5b-4b9d-9727-d05c8bdb23c4",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "7527b5f6-6ec0-4369-8502-cd4fa5e3f61c",
+          "causation_id": "e7ef6e22-8f54-4a56-94e4-fd27328bcaca",
+          "production_id": "9584a573-eb80-4942-843e-38c36ee7c557",
+          "job_id": "774b1848-6e31-4b9e-894f-f003363071da",
+          "plan_version": 0,
+          "execution_version": 1,
+          "idempotency_key": "774b1848-6e31-4b9e-894f-f003363071da:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:53.426Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "774b1848-6e31-4b9e-894f-f003363071da",
+            "productionId": "9584a573-eb80-4942-843e-38c36ee7c557",
+            "type": "creative.plan",
+            "planVersion": 0,
+            "executionVersion": 1,
+            "productionVersion": 2,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "AUTOMATIC",
+      "input": "prompt",
+      "audio": "none",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "PLANNING"
+      },
+      "id": "9f77137d-0b68-4f59-aee5-dab7cdd60306",
+      "postgres": {
+        "brief": {
+          "mode": "AUTOMATIC",
+          "topic": "Auditoría audiovisual",
+          "audience": "Equipo de prueba",
+          "language": "es-PE",
+          "audioMode": "none",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "narrativeDescription": "Propón tres escenas y muestra un contador.",
+          "targetDurationSeconds": 72
+        },
+        "state": "PLANNING",
+        "version": 2,
+        "plan_version": 0,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": null,
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.state_changed",
+          "state": "PLANNING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "creative.plan.v1",
+        "body": {
+          "message_id": "431ed35e-0566-43fa-99ed-f4bc5938ac4b",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "899b0326-92ef-410c-9a56-f80841055bd2",
+          "causation_id": "779f0b09-bb44-4a43-b293-e7cc7063852e",
+          "production_id": "9f77137d-0b68-4f59-aee5-dab7cdd60306",
+          "job_id": "15a98b94-ceb5-40f7-8cf5-3ab3ace54496",
+          "plan_version": 0,
+          "execution_version": 1,
+          "idempotency_key": "15a98b94-ceb5-40f7-8cf5-3ab3ace54496:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:53.469Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "15a98b94-ceb5-40f7-8cf5-3ab3ace54496",
+            "productionId": "9f77137d-0b68-4f59-aee5-dab7cdd60306",
+            "type": "creative.plan",
+            "planVersion": 0,
+            "executionVersion": 1,
+            "productionVersion": 2,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "AUTOMATIC",
+      "input": "description",
+      "audio": "none",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "PLANNING"
+      },
+      "id": "a0cb4d6d-f364-434c-929a-a99932ac1854",
+      "postgres": {
+        "brief": {
+          "mode": "AUTOMATIC",
+          "topic": "Auditoría audiovisual",
+          "audience": "Equipo de prueba",
+          "language": "es-PE",
+          "audioMode": "none",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "narrativeDescription": "Abre con el problema, explica el ahorro y cierra con un consejo.",
+          "targetDurationSeconds": 72
+        },
+        "state": "PLANNING",
+        "version": 2,
+        "plan_version": 0,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": null,
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.state_changed",
+          "state": "PLANNING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "creative.plan.v1",
+        "body": {
+          "message_id": "25b43096-522e-4f0e-b070-d26ce27da4f8",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "b79f199d-8826-4960-b778-019454b283ea",
+          "causation_id": "aa828203-ee6d-4a78-ab18-5947c018b6fb",
+          "production_id": "a0cb4d6d-f364-434c-929a-a99932ac1854",
+          "job_id": "4952e464-b702-4245-9fd5-fb74e5e54b5e",
+          "plan_version": 0,
+          "execution_version": 1,
+          "idempotency_key": "4952e464-b702-4245-9fd5-fb74e5e54b5e:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:53.512Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "4952e464-b702-4245-9fd5-fb74e5e54b5e",
+            "productionId": "a0cb4d6d-f364-434c-929a-a99932ac1854",
+            "type": "creative.plan",
+            "planVersion": 0,
+            "executionVersion": 1,
+            "productionVersion": 2,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "AUTOMATIC",
+      "input": "script",
+      "audio": "none",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "PLANNING"
+      },
+      "id": "4c32b600-9591-4f26-be3f-a47c85da3f4a",
+      "postgres": {
+        "brief": {
+          "mode": "AUTOMATIC",
+          "topic": "Auditoría audiovisual",
+          "script": "Un pequeño cambio puede ahorrar energía.",
+          "audience": "Equipo de prueba",
+          "language": "es-PE",
+          "audioMode": "none",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "targetDurationSeconds": 72
+        },
+        "state": "PLANNING",
+        "version": 2,
+        "plan_version": 0,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": null,
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.state_changed",
+          "state": "PLANNING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "creative.plan.v1",
+        "body": {
+          "message_id": "23b4f73f-3ea0-4795-a57a-e6119308833b",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "c5bf6d95-93f2-4287-ae9a-771195b797db",
+          "causation_id": "9091ae06-64ac-430a-9bc3-19176268086f",
+          "production_id": "4c32b600-9591-4f26-be3f-a47c85da3f4a",
+          "job_id": "629e9d34-4906-40e0-b240-96b98629d90c",
+          "plan_version": 0,
+          "execution_version": 1,
+          "idempotency_key": "629e9d34-4906-40e0-b240-96b98629d90c:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:53.553Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "629e9d34-4906-40e0-b240-96b98629d90c",
+            "productionId": "4c32b600-9591-4f26-be3f-a47c85da3f4a",
+            "type": "creative.plan",
+            "planVersion": 0,
+            "executionVersion": 1,
+            "productionVersion": 2,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "AUTOMATIC",
+      "input": "dataset",
+      "audio": "none",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "PLANNING"
+      },
+      "id": "54676c94-2155-4499-8108-1e7bb96a67e5",
+      "postgres": {
+        "brief": {
+          "mode": "AUTOMATIC",
+          "topic": "Auditoría audiovisual",
+          "audience": "Equipo de prueba",
+          "datasets": [
+            {
+              "id": "audit-energia",
+              "rows": [
+                {
+                  "mes": "Enero",
+                  "energia": 35
+                },
+                {
+                  "mes": "Febrero",
+                  "energia": 29
+                }
+              ],
+              "title": "Energía de prueba",
+              "source": {
+                "name": "Tabla sintética de auditoría"
+              },
+              "columns": [
+                {
+                  "key": "mes",
+                  "kind": "category",
+                  "label": "Mes"
+                },
+                {
+                  "key": "energia",
+                  "kind": "number",
+                  "unit": "kWh",
+                  "label": "Energía"
+                }
+              ],
+              "schemaVersion": "1.0.0"
+            }
+          ],
+          "language": "es-PE",
+          "audioMode": "none",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "targetDurationSeconds": 72
+        },
+        "state": "PLANNING",
+        "version": 2,
+        "plan_version": 0,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": null,
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.state_changed",
+          "state": "PLANNING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "creative.plan.v1",
+        "body": {
+          "message_id": "9a02365c-3e7b-4a36-8d5f-cc901de2b46e",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "51877b6a-d33c-4882-b484-20537745df3f",
+          "causation_id": "2f8e9c4a-b59d-4c87-be11-fe841a271d21",
+          "production_id": "54676c94-2155-4499-8108-1e7bb96a67e5",
+          "job_id": "2a867d43-e5d5-4a89-b7ad-0433c67c5d71",
+          "plan_version": 0,
+          "execution_version": 1,
+          "idempotency_key": "2a867d43-e5d5-4a89-b7ad-0433c67c5d71:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:53.613Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "2a867d43-e5d5-4a89-b7ad-0433c67c5d71",
+            "productionId": "54676c94-2155-4499-8108-1e7bb96a67e5",
+            "type": "creative.plan",
+            "planVersion": 0,
+            "executionVersion": 1,
+            "productionVersion": 2,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "MANUAL",
+      "input": "script",
+      "audio": "generated",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "AUDIO_GENERATING"
+      },
+      "id": "7923f077-24cd-4bda-851b-8fbe19d51a33",
+      "postgres": {
+        "brief": {
+          "mode": "MANUAL",
+          "topic": "Auditoría audiovisual",
+          "script": "Un pequeño cambio puede ahorrar energía.",
+          "audience": "Equipo de prueba",
+          "language": "es-PE",
+          "audioMode": "generated",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "voiceProfileId": "es_ES-davefx-medium",
+          "targetDurationSeconds": 72
+        },
+        "state": "AUDIO_GENERATING",
+        "version": 3,
+        "plan_version": 1,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": {
+        "version": 1,
+        "plan": {
+          "title": "Auditoría audiovisual",
+          "scenes": [
+            {
+              "id": "apertura",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Del comando\nal fotograma",
+                    "kicker": "INGENIERÍA AUDIOVISUAL",
+                    "subtitle": "Una historia construida con código."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "terminal",
+                  "props": {
+                    "lines": [
+                      "$ apve compile plan.json",
+                      "✓ escenas verificadas",
+                      "✓ recursos versionados",
+                      "$ apve render timeline.json"
+                    ],
+                    "title": "apve · terminal"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.terminal"
+                },
+                {
+                  "id": "caption",
+                  "props": {
+                    "text": "Un plan le da forma a cada fotograma."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.caption-track"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 18
+              },
+              "narrativePurpose": "Introducir el motor",
+              "targetDurationSeconds": 14
+            },
+            {
+              "id": "recursos",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Recursos que\nse reutilizan",
+                    "kicker": "BIBLIOTECA",
+                    "subtitle": "Cada capa cumple un contrato."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "panel",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Terminal",
+                        "detail": "Texto basado en fotogramas"
+                      },
+                      {
+                        "label": "Ciudad 3D",
+                        "detail": "Geometría procedural"
+                      },
+                      {
+                        "label": "Subtítulos",
+                        "detail": "Texto en zona segura"
+                      }
+                    ],
+                    "title": "Biblioteca audiovisual"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.dashboard"
+                },
+                {
+                  "id": "character",
+                  "props": {
+                    "name": "Nora",
+                    "action": "Walk"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "character.pixel"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "slide",
+                "durationInFrames": 17
+              },
+              "narrativePurpose": "Mostrar la biblioteca",
+              "targetDurationSeconds": 14
+            },
+            {
+              "id": "datos",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Un dato cuenta\nuna historia",
+                    "kicker": "DATOS SINTÉTICOS"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "chart",
+                  "props": {
+                    "data": [
+                      {
+                        "label": "Inicio",
+                        "value": 12
+                      },
+                      {
+                        "label": "Cola",
+                        "value": 28
+                      },
+                      {
+                        "label": "Motor",
+                        "value": 41
+                      },
+                      {
+                        "label": "Entrega",
+                        "value": 53
+                      }
+                    ],
+                    "unit": "tareas",
+                    "title": "Trabajos completados",
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.bar-chart"
+                },
+                {
+                  "id": "kpi",
+                  "props": {
+                    "unit": "tareas",
+                    "label": "Total final",
+                    "value": 53,
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.kpi-widget"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 18
+              },
+              "narrativePurpose": "Presentar datos sintéticos",
+              "targetDurationSeconds": 16
+            },
+            {
+              "id": "ciudad",
+              "camera": {
+                "preset": "camera.dolly-forward"
+              },
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Una ciudad\nde código",
+                    "kicker": "TRES DIMENSIONES",
+                    "subtitle": "Luz, arquitectura y vehículos salen de la misma semilla."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "caption",
+                  "props": {
+                    "text": "La cámara se evalúa fotograma a fotograma."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.caption-track"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "wipe",
+                "durationInFrames": 20
+              },
+              "environment": {
+                "id": "city",
+                "props": {
+                  "seed": 147,
+                  "lighting": "dusk"
+                },
+                "version": "1.0.0",
+                "componentId": "environment.procedural-city"
+              },
+              "narrativePurpose": "Mostrar geometría procedural",
+              "targetDurationSeconds": 17
+            },
+            {
+              "id": "salida",
+              "layers": [
+                {
+                  "id": "title",
+                  "props": {
+                    "text": "Una salida\nreproducible",
+                    "kicker": "ENTREGA",
+                    "subtitle": "MP4 vertical · H.264 · 30 FPS"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "flow",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Compilación"
+                      },
+                      {
+                        "label": "Composición"
+                      },
+                      {
+                        "label": "Control de calidad"
+                      }
+                    ],
+                    "title": "Secuencia de trabajo"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.flow-diagram"
+                },
+                {
+                  "id": "cta",
+                  "props": {
+                    "text": "Compón la siguiente historia"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.call-to-action"
+                }
+              ],
+              "strategy": "composition",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 18
+              },
+              "narrativePurpose": "Cerrar la demostración",
+              "targetDurationSeconds": 14
+            }
+          ],
+          "narrative": "Una demostración local del flujo de un motor documental aplicado al movimiento procedural.",
+          "planVersion": 1,
+          "schemaVersion": "1.0.0"
+        }
+      },
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.plan_saved",
+          "state": "PLAN_VALIDATED"
+        },
+        {
+          "sequence": 3,
+          "type": "production.state_changed",
+          "state": "AUDIO_GENERATING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "audio.generate.v1",
+        "body": {
+          "message_id": "a2874f3d-7ebb-4608-8bab-709bb6560e92",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "2f0b81ff-8a8b-4fc2-ad8d-4b6f5a2713a9",
+          "causation_id": "6ad1d6f4-b66f-4690-912c-d52c2e32ab94",
+          "production_id": "7923f077-24cd-4bda-851b-8fbe19d51a33",
+          "job_id": "e089ccc1-6a71-4295-bf36-98ee98ebf062",
+          "plan_version": 1,
+          "execution_version": 1,
+          "idempotency_key": "e089ccc1-6a71-4295-bf36-98ee98ebf062:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:53.730Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "e089ccc1-6a71-4295-bf36-98ee98ebf062",
+            "productionId": "7923f077-24cd-4bda-851b-8fbe19d51a33",
+            "type": "audio.generate",
+            "planVersion": 1,
+            "executionVersion": 1,
+            "productionVersion": 3,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "TEMPLATE",
+      "input": "script",
+      "audio": "generated",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "AUDIO_GENERATING"
+      },
+      "id": "1e46227e-d80c-4446-8463-1d390ad61354",
+      "postgres": {
+        "brief": {
+          "mode": "TEMPLATE",
+          "topic": "Auditoría audiovisual",
+          "script": "Un pequeño cambio puede ahorrar energía.",
+          "audience": "Equipo de prueba",
+          "language": "es-PE",
+          "template": {
+            "version": "2.0.0",
+            "componentId": "template.technology"
+          },
+          "audioMode": "generated",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "voiceProfileId": "es_ES-davefx-medium",
+          "targetDurationSeconds": 72
+        },
+        "state": "AUDIO_GENERATING",
+        "version": 3,
+        "plan_version": 1,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": {
+        "version": 1,
+        "plan": {
+          "title": "Del comando al fotograma",
+          "scenes": [
+            {
+              "id": "comando",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Del comando\nal fotograma",
+                    "kicker": "INGENIERÍA AUDIOVISUAL",
+                    "subtitle": "Un plan JSON puede dirigir una producción completa."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "terminal",
+                  "props": {
+                    "lines": [
+                      "$ apve compile demo.json",
+                      "✓ recursos verificados",
+                      "✓ timeline: 2 400 fotogramas",
+                      "$ apve render timeline.json"
+                    ],
+                    "title": "apve · terminal"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.terminal"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "narration": "Un pequeño cambio puede ahorrar energía.",
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "comando",
+              "targetDurationSeconds": 11.700000000000001
+            },
+            {
+              "id": "equipo",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Recursos que\nse reutilizan",
+                    "kicker": "BIBLIOTECA",
+                    "subtitle": "Cada componente guarda una versión y un contrato."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "panel",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Terminal",
+                        "detail": "Texto basado en fotogramas"
+                      },
+                      {
+                        "label": "Personaje",
+                        "detail": "Identidad persistente"
+                      },
+                      {
+                        "label": "Escenario 3D",
+                        "detail": "Geometría procedural"
+                      },
+                      {
+                        "label": "Subtítulo",
+                        "detail": "Texto en zona segura"
+                      }
+                    ],
+                    "title": "Biblioteca audiovisual"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.dashboard"
+                },
+                {
+                  "id": "actor",
+                  "props": {
+                    "name": "Nora",
+                    "action": "Walk"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "character.pixel"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "equipo",
+              "targetDurationSeconds": 11.700000000000001
+            },
+            {
+              "id": "datos",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Los datos cuentan\nla historia",
+                    "kicker": "DATOS SINTÉTICOS",
+                    "subtitle": "Cada cifra conserva su unidad y procedencia."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "chart",
+                  "props": {
+                    "data": [
+                      {
+                        "label": "Inicio",
+                        "value": 12
+                      },
+                      {
+                        "label": "Cola",
+                        "value": 28
+                      },
+                      {
+                        "label": "Motor",
+                        "value": 41
+                      },
+                      {
+                        "label": "Entrega",
+                        "value": 53
+                      }
+                    ],
+                    "unit": "tareas",
+                    "title": "Trabajos completados",
+                    "period": "Cuatro ciclos de prueba",
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.bar-chart"
+                },
+                {
+                  "id": "metric",
+                  "props": {
+                    "unit": "tareas",
+                    "label": "Trabajos al final del ejemplo",
+                    "value": 53,
+                    "source": "Serie de demostración APVE",
+                    "synthetic": true
+                  },
+                  "version": "1.0.0",
+                  "componentId": "data.kpi-widget"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "datos",
+              "targetDurationSeconds": 12.6
+            },
+            {
+              "id": "ciudad",
+              "camera": {
+                "preset": "camera.dolly-forward"
+              },
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Una ciudad\nde código",
+                    "kicker": "TRES DIMENSIONES",
+                    "subtitle": "Edificios, luces y vehículos salen de la misma semilla."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "world",
+                  "props": {
+                    "seed": 147,
+                    "lighting": "dusk"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "environment.procedural-city"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "transition": {
+                "kind": "slide",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "ciudad",
+              "targetDurationSeconds": 10.8
+            },
+            {
+              "id": "cola",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Cada etapa\ntiene un estado",
+                    "kicker": "PRODUCCIÓN",
+                    "subtitle": "El trabajo puede observarse desde la entrada hasta la salida."
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "panel",
+                  "props": {
+                    "items": [
+                      {
+                        "label": "Plan",
+                        "detail": "Selección de recursos"
+                      },
+                      {
+                        "label": "Compilación",
+                        "detail": "Validación y fotogramas"
+                      },
+                      {
+                        "label": "Render",
+                        "detail": "Composición reproducible"
+                      },
+                      {
+                        "label": "Control",
+                        "detail": "Códec, tamaño y duración"
+                      }
+                    ],
+                    "title": "Secuencia de trabajo"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.flow-diagram"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "transition": {
+                "kind": "fade",
+                "durationInFrames": 14
+              },
+              "narrativePurpose": "cola",
+              "targetDurationSeconds": 11.700000000000001
+            },
+            {
+              "id": "salida",
+              "layers": [
+                {
+                  "id": "heading",
+                  "props": {
+                    "text": "Una salida\nreproducible",
+                    "kicker": "ENTREGA",
+                    "subtitle": "MP4 vertical · H.264 · 30 fotogramas por segundo"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.animated-title"
+                },
+                {
+                  "id": "terminal",
+                  "props": {
+                    "lines": [
+                      "✓ 1080 × 1920",
+                      "✓ 30 fps",
+                      "✓ H.264 / AAC",
+                      "✓ render finalizado"
+                    ],
+                    "title": "apve · salida"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "interface.terminal"
+                },
+                {
+                  "id": "action",
+                  "props": {
+                    "text": "Compón la siguiente historia"
+                  },
+                  "version": "1.0.0",
+                  "componentId": "typography.call-to-action"
+                }
+              ],
+              "strategy": "template",
+              "template": {
+                "version": "2.0.0",
+                "componentId": "template.technology"
+              },
+              "transition": {
+                "kind": "wipe",
+                "durationInFrames": 20
+              },
+              "narrativePurpose": "salida",
+              "targetDurationSeconds": 13.5
+            }
+          ],
+          "narrative": "Demostración original del flujo audiovisual programático. Las cifras son sintéticas y se usan para ilustrar estados.",
+          "planVersion": 1,
+          "schemaVersion": "1.0.0"
+        }
+      },
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.plan_saved",
+          "state": "PLAN_VALIDATED"
+        },
+        {
+          "sequence": 3,
+          "type": "production.state_changed",
+          "state": "AUDIO_GENERATING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "audio.generate.v1",
+        "body": {
+          "message_id": "c1cbec9e-f23b-4112-97a8-97189c299c41",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "45a952fb-0870-4b40-ae53-4267fbe4cde6",
+          "causation_id": "f2d2b256-812f-4900-a1f9-d21a1b6d3591",
+          "production_id": "1e46227e-d80c-4446-8463-1d390ad61354",
+          "job_id": "e069b51a-d361-46c1-9b8b-5eec1e2c40e0",
+          "plan_version": 1,
+          "execution_version": 1,
+          "idempotency_key": "e069b51a-d361-46c1-9b8b-5eec1e2c40e0:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:53.844Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "e069b51a-d361-46c1-9b8b-5eec1e2c40e0",
+            "productionId": "1e46227e-d80c-4446-8463-1d390ad61354",
+            "type": "audio.generate",
+            "planVersion": 1,
+            "executionVersion": 1,
+            "productionVersion": 3,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "ASSISTED",
+      "input": "script",
+      "audio": "generated",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "PLANNING"
+      },
+      "id": "73991d38-461a-48d7-a33a-a19b3eb42fdf",
+      "postgres": {
+        "brief": {
+          "mode": "ASSISTED",
+          "topic": "Auditoría audiovisual",
+          "script": "Un pequeño cambio puede ahorrar energía.",
+          "audience": "Equipo de prueba",
+          "language": "es-PE",
+          "audioMode": "generated",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "voiceProfileId": "es_ES-davefx-medium",
+          "targetDurationSeconds": 72
+        },
+        "state": "PLANNING",
+        "version": 2,
+        "plan_version": 0,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": null,
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.state_changed",
+          "state": "PLANNING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "creative.plan.v1",
+        "body": {
+          "message_id": "d4d758bd-69c9-4d16-9101-b6829fc109ef",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "9a232c44-580f-47f9-ad10-27b56f071ac5",
+          "causation_id": "34f23682-1ef8-4f95-a34e-70536a5a8e50",
+          "production_id": "73991d38-461a-48d7-a33a-a19b3eb42fdf",
+          "job_id": "171a2b09-9f45-46e5-b212-86c0ecae15b3",
+          "plan_version": 0,
+          "execution_version": 1,
+          "idempotency_key": "171a2b09-9f45-46e5-b212-86c0ecae15b3:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:53.891Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "171a2b09-9f45-46e5-b212-86c0ecae15b3",
+            "productionId": "73991d38-461a-48d7-a33a-a19b3eb42fdf",
+            "type": "creative.plan",
+            "planVersion": 0,
+            "executionVersion": 1,
+            "productionVersion": 2,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    },
+    {
+      "mode": "AUTOMATIC",
+      "input": "script",
+      "audio": "generated",
+      "http": {
+        "create": 201,
+        "start": 202,
+        "state": "PLANNING"
+      },
+      "id": "94bc2d11-3848-4667-9cae-fa371878b5e0",
+      "postgres": {
+        "brief": {
+          "mode": "AUTOMATIC",
+          "topic": "Auditoría audiovisual",
+          "script": "Un pequeño cambio puede ahorrar energía.",
+          "audience": "Equipo de prueba",
+          "language": "es-PE",
+          "audioMode": "generated",
+          "objective": "Explicar una mejora",
+          "schemaVersion": "1.0.0",
+          "voiceProfileId": "es_ES-davefx-medium",
+          "targetDurationSeconds": 72
+        },
+        "state": "PLANNING",
+        "version": 2,
+        "plan_version": 0,
+        "execution_version": 1,
+        "workflow_type": "GENERATOR",
+        "snapshot_id": null
+      },
+      "plan": null,
+      "eventTypes": [
+        {
+          "sequence": 1,
+          "type": "production.created",
+          "state": "CREATED"
+        },
+        {
+          "sequence": 2,
+          "type": "production.state_changed",
+          "state": "PLANNING"
+        }
+      ],
+      "amqp": {
+        "exchange": "apve.commands",
+        "routingKey": "creative.plan.v1",
+        "body": {
+          "message_id": "2640296f-5f10-499c-8bf5-77d5178f8a8a",
+          "message_type": "production.job",
+          "schema_version": "1.0.0",
+          "correlation_id": "0a7851fe-9d96-4bb7-b7c9-c28dfd2d3b09",
+          "causation_id": "633281a0-a7ff-4457-ab79-283aec29bf18",
+          "production_id": "94bc2d11-3848-4667-9cae-fa371878b5e0",
+          "job_id": "f9663a77-ad75-4272-8b67-a5f6d97601b8",
+          "plan_version": 0,
+          "execution_version": 1,
+          "idempotency_key": "f9663a77-ad75-4272-8b67-a5f6d97601b8:1",
+          "attempt": 1,
+          "created_at": "2026-12-06T15:33:53.934Z",
+          "payload": {
+            "schemaVersion": "1.0.0",
+            "id": "f9663a77-ad75-4272-8b67-a5f6d97601b8",
+            "productionId": "94bc2d11-3848-4667-9cae-fa371878b5e0",
+            "type": "creative.plan",
+            "planVersion": 0,
+            "executionVersion": 1,
+            "productionVersion": 2,
+            "snapshotId": null,
+            "inputs": []
+          }
+        }
+      }
+    }
+  ],
+  "syntheticCreativeResult": {
+    "evidence": "JobResult sintético entregado por AMQP real, aceptado por la API y guardado en SQL.",
+    "envelope": {
+      "message_id": "8b7225e7-e8a5-4598-aa85-424354bdfba8",
+      "message_type": "production.job-result",
+      "schema_version": "1.0.0",
+      "correlation_id": "0c2cdb15-efb1-4bc0-aecd-fbaf513a9cd6",
+      "causation_id": "0609ccc4-5ba3-4b45-af62-78ae873f90b0",
+      "production_id": "8f29564c-edd8-4d07-982f-e045ca8f31c3",
+      "job_id": "12e1f145-92c9-4b78-825d-6089e314e00b",
+      "plan_version": 0,
+      "execution_version": 1,
+      "idempotency_key": "result:12e1f145-92c9-4b78-825d-6089e314e00b:1",
+      "attempt": 1,
+      "created_at": "2026-12-06T15:33:53.182Z",
+      "payload": {
+        "schemaVersion": "1.0.0",
+        "jobId": "12e1f145-92c9-4b78-825d-6089e314e00b",
+        "productionId": "8f29564c-edd8-4d07-982f-e045ca8f31c3",
+        "planVersion": 0,
+        "executionVersion": 1,
+        "fencingToken": 1,
+        "status": "SUCCEEDED",
+        "artifacts": [
+          {
+            "id": "4f34fb13-c0e8-438d-9104-bf127435d2b8",
+            "uri": "jobs/12e1f145-92c9-4b78-825d-6089e314e00b/1/plan.json",
+            "sha256": "9cf0350c2fc0c4187c7f3b683aaac2d909cf57a9cb0fc622cb922dce37012457",
+            "mediaType": "application/json",
+            "byteSize": 693
+          }
+        ]
+      }
+    },
+    "state": "COMPILING",
+    "planVersion": 1,
+    "workerInput": {
+      "stage": "PLANNING",
+      "brief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "ASSISTED",
+        "narrativeDescription": "Propón tres escenas y muestra un contador.",
+        "audioMode": "none"
+      },
+      "plan": null,
+      "dsl": null,
+      "workDirectory": "jobs/12e1f145-92c9-4b78-825d-6089e314e00b/1",
+      "artifacts": [],
+      "creativeCatalog": [
+        {
+          "schemaVersion": "1.0.0",
+          "id": "interface.information-card",
+          "version": "1.0.0",
+          "kind": "COMPONENT",
+          "status": "APPROVED",
+          "description": "Tarjeta informativa",
+          "tags": [
+            "interface",
+            "information-card"
+          ],
+          "capabilities": [
+            "interface",
+            "information-card",
+            "main"
+          ],
+          "supportedActions": [],
+          "supportedThemes": [
+            "apve-dark"
+          ],
+          "propsSchema": {
+            "type": "object",
+            "required": [
+              "title",
+              "items"
+            ],
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "maxLength": 70,
+                      "minLength": 1
+                    },
+                    "detail": {
+                      "type": "string",
+                      "maxLength": 115,
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "maxItems": 5,
+                "minItems": 1
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 50,
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "dependencies": [],
+          "licenseRef": "APVE-ORIGINAL",
+          "sourceAttribution": {
+            "name": "APVE Generator"
+          },
+          "contentHash": "ab16ca055b0f7fdc4008cbe1b71a980d7279d374d704a87265ee55ece7b7411f",
+          "renderCostClass": "LOW",
+          "validationStatus": "PASSED",
+          "compatibility": {
+            "minEngineVersion": "1.0.0"
+          }
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "id": "typography.animated-title",
+          "version": "1.0.0",
+          "kind": "COMPONENT",
+          "status": "APPROVED",
+          "description": "Título animado",
+          "tags": [
+            "title",
+            "animated-title"
+          ],
+          "capabilities": [
+            "title",
+            "animated-title",
+            "heading"
+          ],
+          "supportedActions": [],
+          "supportedThemes": [
+            "apve-dark"
+          ],
+          "propsSchema": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "maxLength": 118,
+                "minLength": 1
+              },
+              "align": {
+                "enum": [
+                  "left",
+                  "center"
+                ],
+                "type": "string"
+              },
+              "kicker": {
+                "type": "string",
+                "maxLength": 42,
+                "minLength": 1
+              },
+              "subtitle": {
+                "type": "string",
+                "maxLength": 165,
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "dependencies": [],
+          "licenseRef": "APVE-ORIGINAL",
+          "sourceAttribution": {
+            "name": "APVE Generator"
+          },
+          "contentHash": "08324e7cc4fb133430af35bd0306c6ef9883ef79067c329cc8ff5f4c1860bb0e",
+          "renderCostClass": "LOW",
+          "validationStatus": "PASSED",
+          "compatibility": {
+            "minEngineVersion": "1.0.0"
+          }
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "id": "character.pixel",
+          "version": "1.0.0",
+          "kind": "COMPONENT",
+          "status": "APPROVED",
+          "description": "Personaje pixel",
+          "tags": [
+            "character",
+            "pixel"
+          ],
+          "capabilities": [
+            "character",
+            "pixel",
+            "secondary"
+          ],
+          "supportedActions": [
+            "Idle",
+            "Walk",
+            "Sit",
+            "Point",
+            "Speak",
+            "Sleep",
+            "WakeUp",
+            "UseLaptop",
+            "UsePhone",
+            "Celebrate"
+          ],
+          "supportedThemes": [
+            "apve-dark"
+          ],
+          "propsSchema": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 28,
+                "minLength": 1
+              },
+              "action": {
+                "enum": [
+                  "Idle",
+                  "Walk",
+                  "Sit",
+                  "Point",
+                  "Speak",
+                  "Sleep",
+                  "WakeUp",
+                  "UseLaptop",
+                  "UsePhone",
+                  "Celebrate"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "dependencies": [],
+          "licenseRef": "APVE-ORIGINAL",
+          "sourceAttribution": {
+            "name": "APVE Generator"
+          },
+          "contentHash": "4d449cd9ced09519e086ebc5a804050f717a67c415b66aba0df0ba50af51a5b1",
+          "renderCostClass": "LOW",
+          "validationStatus": "PASSED",
+          "compatibility": {
+            "minEngineVersion": "1.0.0"
+          }
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "id": "character.vector",
+          "version": "1.0.0",
+          "kind": "COMPONENT",
+          "status": "APPROVED",
+          "description": "Personaje vectorial",
+          "tags": [
+            "character",
+            "vector"
+          ],
+          "capabilities": [
+            "character",
+            "vector",
+            "secondary"
+          ],
+          "supportedActions": [
+            "Idle",
+            "Walk",
+            "Sit",
+            "Point",
+            "Speak",
+            "Sleep",
+            "WakeUp",
+            "UseLaptop",
+            "UsePhone",
+            "Celebrate"
+          ],
+          "supportedThemes": [
+            "apve-dark"
+          ],
+          "propsSchema": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 28,
+                "minLength": 1
+              },
+              "action": {
+                "enum": [
+                  "Idle",
+                  "Walk",
+                  "Sit",
+                  "Point",
+                  "Speak",
+                  "Sleep",
+                  "WakeUp",
+                  "UseLaptop",
+                  "UsePhone",
+                  "Celebrate"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "dependencies": [],
+          "licenseRef": "APVE-ORIGINAL",
+          "sourceAttribution": {
+            "name": "APVE Generator"
+          },
+          "contentHash": "2f2b5c148d5bd2185d2a341ea235ff0841c49f437a8bb8c73db275017d2763dd",
+          "renderCostClass": "LOW",
+          "validationStatus": "PASSED",
+          "compatibility": {
+            "minEngineVersion": "1.0.0"
+          }
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "id": "data.animated-counter",
+          "version": "1.0.0",
+          "kind": "COMPONENT",
+          "status": "APPROVED",
+          "description": "Contador",
+          "tags": [
+            "kpi",
+            "animated-counter"
+          ],
+          "capabilities": [
+            "kpi",
+            "animated-counter",
+            "secondary"
+          ],
+          "supportedActions": [],
+          "supportedThemes": [
+            "apve-dark"
+          ],
+          "propsSchema": {
+            "type": "object",
+            "required": [
+              "label",
+              "value",
+              "unit",
+              "source"
+            ],
+            "properties": {
+              "unit": {
+                "type": "string",
+                "maxLength": 20,
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 60,
+                "minLength": 1
+              },
+              "value": {
+                "type": "number",
+                "maximum": 1000000000,
+                "minimum": -1000000000
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 115,
+                "minLength": 1
+              },
+              "synthetic": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "dependencies": [],
+          "licenseRef": "APVE-ORIGINAL",
+          "sourceAttribution": {
+            "name": "APVE Generator"
+          },
+          "contentHash": "a798a6bff294b60e15b28a1fba27110af0478e44dff13386d032be4baaa09fe7",
+          "renderCostClass": "LOW",
+          "validationStatus": "PASSED",
+          "compatibility": {
+            "minEngineVersion": "1.0.0"
+          }
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "id": "data.area-chart",
+          "version": "1.0.0",
+          "kind": "COMPONENT",
+          "status": "APPROVED",
+          "description": "Áreas",
+          "tags": [
+            "chart",
+            "area-chart"
+          ],
+          "capabilities": [
+            "chart",
+            "area-chart",
+            "main"
+          ],
+          "supportedActions": [],
+          "supportedThemes": [
+            "apve-dark"
+          ],
+          "propsSchema": {
+            "type": "object",
+            "required": [
+              "title",
+              "unit",
+              "source",
+              "data"
+            ],
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "value"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "maximum": 1000000000,
+                      "minimum": -1000000000
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 20,
+                      "minLength": 1
+                    },
+                    "value": {
+                      "type": "number",
+                      "maximum": 1000000000,
+                      "minimum": -1000000000
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "maxItems": 8,
+                "minItems": 1
+              },
+              "unit": {
+                "type": "string",
+                "maxLength": 30,
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 70,
+                "minLength": 1
+              },
+              "period": {
+                "type": "string",
+                "maxLength": 48,
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 115,
+                "minLength": 1
+              },
+              "synthetic": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "dependencies": [],
+          "licenseRef": "APVE-ORIGINAL",
+          "sourceAttribution": {
+            "name": "APVE Generator"
+          },
+          "contentHash": "5ad0905994f9f278336cf5314742b6392627065dadd334cbe7bad062c4564ffe",
+          "renderCostClass": "LOW",
+          "validationStatus": "PASSED",
+          "compatibility": {
+            "minEngineVersion": "1.0.0"
+          }
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "id": "data.bar-chart",
+          "version": "1.0.0",
+          "kind": "COMPONENT",
+          "status": "APPROVED",
+          "description": "Barras",
+          "tags": [
+            "chart",
+            "bar-chart"
+          ],
+          "capabilities": [
+            "chart",
+            "bar-chart",
+            "main"
+          ],
+          "supportedActions": [],
+          "supportedThemes": [
+            "apve-dark"
+          ],
+          "propsSchema": {
+            "type": "object",
+            "required": [
+              "title",
+              "unit",
+              "source",
+              "data"
+            ],
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "value"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "maximum": 1000000000,
+                      "minimum": -1000000000
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 20,
+                      "minLength": 1
+                    },
+                    "value": {
+                      "type": "number",
+                      "maximum": 1000000000,
+                      "minimum": -1000000000
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "maxItems": 8,
+                "minItems": 1
+              },
+              "unit": {
+                "type": "string",
+                "maxLength": 30,
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 70,
+                "minLength": 1
+              },
+              "period": {
+                "type": "string",
+                "maxLength": 48,
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 115,
+                "minLength": 1
+              },
+              "synthetic": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "dependencies": [],
+          "licenseRef": "APVE-ORIGINAL",
+          "sourceAttribution": {
+            "name": "APVE Generator"
+          },
+          "contentHash": "6a0062c8ec652a6e4bfa2deaf349552b8f906b210c247e486e0a5a8b187600b6",
+          "renderCostClass": "LOW",
+          "validationStatus": "PASSED",
+          "compatibility": {
+            "minEngineVersion": "1.0.0"
+          }
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "id": "data.bar-chart-3d",
+          "version": "1.0.0",
+          "kind": "COMPONENT",
+          "status": "APPROVED",
+          "description": "Barras 3D",
+          "tags": [
+            "world",
+            "bar-chart-3d"
+          ],
+          "capabilities": [
+            "world",
+            "bar-chart-3d",
+            "main"
+          ],
+          "supportedActions": [],
+          "supportedThemes": [
+            "apve-dark"
+          ],
+          "propsSchema": {
+            "type": "object",
+            "required": [
+              "values",
+              "labels",
+              "unit",
+              "source"
+            ],
+            "properties": {
+              "unit": {
+                "type": "string",
+                "maxLength": 20,
+                "minLength": 1
+              },
+              "labels": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 20,
+                  "minLength": 1
+                },
+                "maxItems": 7,
+                "minItems": 1
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 115,
+                "minLength": 1
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "maximum": 1000000000,
+                  "minimum": 0
+                },
+                "maxItems": 7,
+                "minItems": 1
+              },
+              "synthetic": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "dependencies": [],
+          "licenseRef": "APVE-ORIGINAL",
+          "sourceAttribution": {
+            "name": "APVE Generator"
+          },
+          "contentHash": "eaa7fe3b174395ccc91786248f4a2d5ef7bf5a37da86908efe1a7e289e7c201e",
+          "renderCostClass": "HIGH",
+          "validationStatus": "PASSED",
+          "compatibility": {
+            "minEngineVersion": "1.0.0"
+          }
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "id": "data.data-driven-building",
+          "version": "1.0.0",
+          "kind": "COMPONENT",
+          "status": "APPROVED",
+          "description": "Alturas según datos",
+          "tags": [
+            "world",
+            "data-driven-building"
+          ],
+          "capabilities": [
+            "world",
+            "data-driven-building",
+            "main"
+          ],
+          "supportedActions": [],
+          "supportedThemes": [
+            "apve-dark"
+          ],
+          "propsSchema": {
+            "type": "object",
+            "required": [
+              "values",
+              "labels",
+              "unit",
+              "source"
+            ],
+            "properties": {
+              "unit": {
+                "type": "string",
+                "maxLength": 20,
+                "minLength": 1
+              },
+              "labels": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 20,
+                  "minLength": 1
+                },
+                "maxItems": 7,
+                "minItems": 1
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 115,
+                "minLength": 1
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "maximum": 1000000000,
+                  "minimum": 0
+                },
+                "maxItems": 7,
+                "minItems": 1
+              },
+              "synthetic": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "dependencies": [],
+          "licenseRef": "APVE-ORIGINAL",
+          "sourceAttribution": {
+            "name": "APVE Generator"
+          },
+          "contentHash": "6764140ea2acd64cf849accbd49d135ab23c7b7157b07b32a8dc5976c7acff7c",
+          "renderCostClass": "HIGH",
+          "validationStatus": "PASSED",
+          "compatibility": {
+            "minEngineVersion": "1.0.0"
+          }
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "id": "data.donut-chart",
+          "version": "1.0.0",
+          "kind": "COMPONENT",
+          "status": "APPROVED",
+          "description": "Anillo",
+          "tags": [
+            "chart",
+            "donut-chart"
+          ],
+          "capabilities": [
+            "chart",
+            "donut-chart",
+            "main"
+          ],
+          "supportedActions": [],
+          "supportedThemes": [
+            "apve-dark"
+          ],
+          "propsSchema": {
+            "type": "object",
+            "required": [
+              "title",
+              "unit",
+              "source",
+              "data"
+            ],
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "value"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "maximum": 1000000000,
+                      "minimum": -1000000000
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 20,
+                      "minLength": 1
+                    },
+                    "value": {
+                      "type": "number",
+                      "maximum": 1000000000,
+                      "minimum": -1000000000
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "maxItems": 8,
+                "minItems": 1
+              },
+              "unit": {
+                "type": "string",
+                "maxLength": 30,
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 70,
+                "minLength": 1
+              },
+              "period": {
+                "type": "string",
+                "maxLength": 48,
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 115,
+                "minLength": 1
+              },
+              "synthetic": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "dependencies": [],
+          "licenseRef": "APVE-ORIGINAL",
+          "sourceAttribution": {
+            "name": "APVE Generator"
+          },
+          "contentHash": "80aacaa029acdae38062d6b6e05b49d98568dbad4186c9df72c7699711b24065",
+          "renderCostClass": "LOW",
+          "validationStatus": "PASSED",
+          "compatibility": {
+            "minEngineVersion": "1.0.0"
+          }
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "id": "data.financial-comparison",
+          "version": "1.0.0",
+          "kind": "COMPONENT",
+          "status": "APPROVED",
+          "description": "Comparación financiera",
+          "tags": [
+            "chart",
+            "financial-comparison"
+          ],
+          "capabilities": [
+            "chart",
+            "financial-comparison",
+            "main"
+          ],
+          "supportedActions": [],
+          "supportedThemes": [
+            "apve-dark"
+          ],
+          "propsSchema": {
+            "type": "object",
+            "required": [
+              "title",
+              "unit",
+              "source",
+              "data"
+            ],
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "value"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "maximum": 1000000000,
+                      "minimum": -1000000000
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 20,
+                      "minLength": 1
+                    },
+                    "value": {
+                      "type": "number",
+                      "maximum": 1000000000,
+                      "minimum": -1000000000
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "maxItems": 8,
+                "minItems": 1
+              },
+              "unit": {
+                "type": "string",
+                "maxLength": 30,
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 70,
+                "minLength": 1
+              },
+              "period": {
+                "type": "string",
+                "maxLength": 48,
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 115,
+                "minLength": 1
+              },
+              "synthetic": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "dependencies": [],
+          "licenseRef": "APVE-ORIGINAL",
+          "sourceAttribution": {
+            "name": "APVE Generator"
+          },
+          "contentHash": "734bc07fbb6492290de197c45603f435726c81f3577b9373a032666e03ade1f1",
+          "renderCostClass": "LOW",
+          "validationStatus": "PASSED",
+          "compatibility": {
+            "minEngineVersion": "1.0.0"
+          }
+        },
+        {
+          "schemaVersion": "1.0.0",
+          "id": "data.heatmap",
+          "version": "1.0.0",
+          "kind": "COMPONENT",
+          "status": "APPROVED",
+          "description": "Mapa de calor",
+          "tags": [
+            "chart",
+            "heatmap"
+          ],
+          "capabilities": [
+            "chart",
+            "heatmap",
+            "main"
+          ],
+          "supportedActions": [],
+          "supportedThemes": [
+            "apve-dark"
+          ],
+          "propsSchema": {
+            "type": "object",
+            "required": [
+              "title",
+              "unit",
+              "source",
+              "data"
+            ],
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "value"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "maximum": 1000000000,
+                      "minimum": -1000000000
+                    },
+                    "label": {
+                      "type": "string",
+                      "maxLength": 20,
+                      "minLength": 1
+                    },
+                    "value": {
+                      "type": "number",
+                      "maximum": 1000000000,
+                      "minimum": -1000000000
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "maxItems": 8,
+                "minItems": 1
+              },
+              "unit": {
+                "type": "string",
+                "maxLength": 30,
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 70,
+                "minLength": 1
+              },
+              "period": {
+                "type": "string",
+                "maxLength": 48,
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 115,
+                "minLength": 1
+              },
+              "synthetic": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "dependencies": [],
+          "licenseRef": "APVE-ORIGINAL",
+          "sourceAttribution": {
+            "name": "APVE Generator"
+          },
+          "contentHash": "5e84a71e4270e64780d1fecb90466dfacce5062906d5efcb47ddb6023e646a51",
+          "renderCostClass": "LOW",
+          "validationStatus": "PASSED",
+          "compatibility": {
+            "minEngineVersion": "1.0.0"
+          }
+        }
+      ]
+    }
+  }
+}

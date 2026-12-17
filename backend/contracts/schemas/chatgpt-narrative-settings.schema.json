@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/chatgpt-narrative-settings.schema.json",
+  "title": "ChatGPTNarrativeSettings",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["model"],
+  "properties": {
+    "model": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,128}$"},
+    "reasoningEffort": {"type": "string", "enum": ["none", "minimal", "low", "medium", "high", "xhigh", "max"]}
+  }
+}

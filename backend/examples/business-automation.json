@@ -1,0 +1,281 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "La oficina que recuperó su mañana",
+  "narrative": "Una historia ficticia de una oficina que adopta automatización. Datos y empresa de demostración.",
+  "scenes": [
+    {
+      "id": "inicio",
+      "narrativePurpose": "inicio",
+      "strategy": "composition",
+      "targetDurationSeconds": 14,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "La oficina que\nrecuperó su mañana",
+            "kicker": "AUTOMATIZACIÓN",
+            "subtitle": "Nora atiende mensajes, hojas de cálculo y tareas repetidas."
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "environment.office",
+          "version": "1.0.0",
+          "props": {
+            "seed": 19,
+            "lighting": "dusk"
+          },
+          "id": "world"
+        },
+        {
+          "componentId": "character.vector",
+          "version": "1.0.0",
+          "props": {
+            "name": "Nora",
+            "action": "Idle"
+          },
+          "id": "actor"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      }
+    },
+    {
+      "id": "entrada",
+      "narrativePurpose": "entrada",
+      "strategy": "composition",
+      "targetDurationSeconds": 14,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Una bandeja,\ndemasiadas tareas",
+            "kicker": "PRIMER TURNO"
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "interface.chat-interface",
+          "version": "1.0.0",
+          "props": {
+            "title": "Equipo de operaciones",
+            "items": [
+              {
+                "label": "Nora",
+                "detail": "¿Qué solicitudes siguen sin registrar?"
+              },
+              {
+                "label": "Cola",
+                "detail": "12 mensajes necesitan revisión"
+              },
+              {
+                "label": "Nora",
+                "detail": "Voy a agruparlas por prioridad."
+              }
+            ]
+          },
+          "id": "panel"
+        },
+        {
+          "componentId": "character.vector",
+          "version": "1.0.0",
+          "props": {
+            "name": "Nora",
+            "action": "Speak"
+          },
+          "id": "actor"
+        },
+        {
+          "componentId": "typography.caption-track",
+          "version": "1.0.0",
+          "props": {
+            "text": "La cola clasifica cada solicitud antes de asignarla."
+          },
+          "id": "caption"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      }
+    },
+    {
+      "id": "reglas",
+      "narrativePurpose": "reglas",
+      "strategy": "composition",
+      "targetDurationSeconds": 14,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "El flujo se activa",
+            "kicker": "REGLAS"
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "interface.flow-diagram",
+          "version": "1.0.0",
+          "props": {
+            "title": "Automatización diaria",
+            "items": [
+              {
+                "label": "Detectar",
+                "detail": "Cada correo entrante"
+              },
+              {
+                "label": "Validar",
+                "detail": "Campos y prioridad"
+              },
+              {
+                "label": "Asignar",
+                "detail": "Según el equipo responsable"
+              },
+              {
+                "label": "Notificar",
+                "detail": "Con comprobante"
+              }
+            ]
+          },
+          "id": "panel"
+        },
+        {
+          "componentId": "character.vector",
+          "version": "1.0.0",
+          "props": {
+            "name": "Nora",
+            "action": "UseLaptop"
+          },
+          "id": "actor"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      }
+    },
+    {
+      "id": "resultados",
+      "narrativePurpose": "resultados",
+      "strategy": "composition",
+      "targetDurationSeconds": 14,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "La carga se\nvuelve visible",
+            "kicker": "MEDICIÓN"
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "data.line-chart",
+          "version": "1.0.0",
+          "props": {
+            "source": "Serie de demostración APVE",
+            "synthetic": true,
+            "title": "Trabajos completados",
+            "unit": "tareas",
+            "period": "Cuatro ciclos de prueba",
+            "data": [
+              {
+                "label": "Inicio",
+                "value": 12
+              },
+              {
+                "label": "Cola",
+                "value": 28
+              },
+              {
+                "label": "Motor",
+                "value": 41
+              },
+              {
+                "label": "Entrega",
+                "value": 53
+              }
+            ]
+          },
+          "id": "chart"
+        },
+        {
+          "componentId": "data.kpi-widget",
+          "version": "1.0.0",
+          "props": {
+            "label": "Solicitudes resueltas",
+            "value": 53,
+            "unit": "tareas",
+            "source": "Serie de demostración APVE",
+            "synthetic": true
+          },
+          "id": "metric"
+        },
+        {
+          "componentId": "typography.caption-track",
+          "version": "1.0.0",
+          "props": {
+            "text": "Resultados sintéticos de un ejercicio de simulación."
+          },
+          "id": "caption"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      }
+    },
+    {
+      "id": "manana",
+      "narrativePurpose": "mañana",
+      "strategy": "composition",
+      "targetDurationSeconds": 14,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Más tiempo\npara decidir",
+            "kicker": "SEGUNDO TURNO"
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "environment.office",
+          "version": "1.0.0",
+          "props": {
+            "seed": 19,
+            "lighting": "day"
+          },
+          "id": "world"
+        },
+        {
+          "componentId": "character.vector",
+          "version": "1.0.0",
+          "props": {
+            "name": "Nora",
+            "action": "Celebrate"
+          },
+          "id": "actor"
+        },
+        {
+          "componentId": "typography.caption-track",
+          "version": "1.0.0",
+          "props": {
+            "text": "La oficina recibe una notificación por cada entrega."
+          },
+          "id": "caption"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      }
+    }
+  ]
+}

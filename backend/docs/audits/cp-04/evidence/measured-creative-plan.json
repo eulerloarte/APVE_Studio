@@ -1,0 +1,543 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Automatización",
+  "narrative": "Explicar el ciclo de alertas",
+  "scenes": [
+    {
+      "id": "scene-1",
+      "narrativePurpose": "Explicar el ciclo de alertas",
+      "strategy": "composition",
+      "targetDurationSeconds": 2.8333333333333335,
+      "layers": [],
+      "narration": "La automatización procesa el 30% de las alertas. ",
+      "narrativeTrace": {
+        "delivery": "spoken",
+        "segmentIds": [
+          "script-0-49"
+        ],
+        "storyBeatIds": [
+          "beat-1-1"
+        ],
+        "requirementIds": [
+          "requirement-1"
+        ],
+        "shots": [
+          {
+            "id": "shot-1"
+          }
+        ]
+      },
+      "datasetIds": []
+    },
+    {
+      "id": "scene-2",
+      "narrativePurpose": "Explicar el ciclo de alertas",
+      "strategy": "composition",
+      "targetDurationSeconds": 2.8333333333333335,
+      "layers": [],
+      "narration": "La API publica datos. ",
+      "narrativeTrace": {
+        "delivery": "spoken",
+        "segmentIds": [
+          "script-49-71"
+        ],
+        "storyBeatIds": [
+          "beat-2-1"
+        ],
+        "requirementIds": [
+          "requirement-2"
+        ],
+        "shots": [
+          {
+            "id": "shot-2"
+          }
+        ]
+      },
+      "datasetIds": []
+    },
+    {
+      "id": "scene-3",
+      "narrativePurpose": "Explicar el ciclo de alertas",
+      "strategy": "composition",
+      "targetDurationSeconds": 2.8333333333333335,
+      "layers": [],
+      "narration": "Datos confiables.",
+      "narrativeTrace": {
+        "delivery": "spoken",
+        "segmentIds": [
+          "script-71-88"
+        ],
+        "storyBeatIds": [
+          "beat-3-1"
+        ],
+        "requirementIds": [
+          "requirement-3"
+        ],
+        "shots": [
+          {
+            "id": "shot-3"
+          }
+        ]
+      },
+      "datasetIds": []
+    }
+  ],
+  "planVersion": 1,
+  "narrativeLayout": {
+    "schemaVersion": "1.0.0",
+    "normalization": "whitespace-only",
+    "sources": [
+      {
+        "id": "objective",
+        "kind": "objective",
+        "text": "Explicar el ciclo de alertas",
+        "provenance": "provided"
+      },
+      {
+        "id": "script",
+        "kind": "script",
+        "text": "La automatización procesa el 30% de las alertas. La API publica datos. Datos confiables.",
+        "provenance": "provided"
+      }
+    ],
+    "segments": [
+      {
+        "id": "objective-0-28",
+        "sourceId": "objective",
+        "start": 0,
+        "end": 28,
+        "text": "Explicar el ciclo de alertas"
+      },
+      {
+        "id": "script-0-49",
+        "sourceId": "script",
+        "start": 0,
+        "end": 49,
+        "text": "La automatización procesa el 30% de las alertas. "
+      },
+      {
+        "id": "script-49-71",
+        "sourceId": "script",
+        "start": 49,
+        "end": 71,
+        "text": "La API publica datos. "
+      },
+      {
+        "id": "script-71-88",
+        "sourceId": "script",
+        "start": 71,
+        "end": 88,
+        "text": "Datos confiables."
+      }
+    ],
+    "storyBeats": [
+      {
+        "id": "beat-1-1",
+        "narrativePurpose": "Explicar el ciclo de alertas",
+        "segmentIds": [
+          "script-0-49",
+          "objective-0-28"
+        ],
+        "entities": [],
+        "concepts": [
+          "Automatización"
+        ],
+        "datasetIds": [],
+        "constraints": [],
+        "estimatedDurationSeconds": 2.8333333333333335
+      },
+      {
+        "id": "beat-2-1",
+        "narrativePurpose": "Explicar el ciclo de alertas",
+        "segmentIds": [
+          "script-49-71",
+          "objective-0-28"
+        ],
+        "entities": [],
+        "concepts": [
+          "Automatización"
+        ],
+        "datasetIds": [],
+        "constraints": [],
+        "estimatedDurationSeconds": 2.8333333333333335
+      },
+      {
+        "id": "beat-3-1",
+        "narrativePurpose": "Explicar el ciclo de alertas",
+        "segmentIds": [
+          "script-71-88",
+          "objective-0-28"
+        ],
+        "entities": [],
+        "concepts": [
+          "Automatización"
+        ],
+        "datasetIds": [],
+        "constraints": [],
+        "estimatedDurationSeconds": 2.8333333333333335
+      }
+    ],
+    "sceneRequirements": [
+      {
+        "schemaVersion": "1.0.0",
+        "id": "requirement-1",
+        "narrativePurpose": "Explicar el ciclo de alertas",
+        "concepts": [
+          "Automatización"
+        ],
+        "targetDurationSeconds": 2.8333333333333335,
+        "datasetIds": [],
+        "storyBeatIds": [
+          "beat-1-1"
+        ],
+        "segmentIds": [
+          "script-0-49",
+          "objective-0-28"
+        ],
+        "anchorIds": [],
+        "constraints": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "id": "requirement-2",
+        "narrativePurpose": "Explicar el ciclo de alertas",
+        "concepts": [
+          "Automatización"
+        ],
+        "targetDurationSeconds": 2.8333333333333335,
+        "datasetIds": [],
+        "storyBeatIds": [
+          "beat-2-1"
+        ],
+        "segmentIds": [
+          "script-49-71",
+          "objective-0-28"
+        ],
+        "anchorIds": [],
+        "constraints": []
+      },
+      {
+        "schemaVersion": "1.0.0",
+        "id": "requirement-3",
+        "narrativePurpose": "Explicar el ciclo de alertas",
+        "concepts": [
+          "Automatización"
+        ],
+        "targetDurationSeconds": 2.8333333333333335,
+        "datasetIds": [],
+        "storyBeatIds": [
+          "beat-3-1"
+        ],
+        "segmentIds": [
+          "script-71-88",
+          "objective-0-28"
+        ],
+        "anchorIds": [],
+        "constraints": []
+      }
+    ],
+    "dataFacts": []
+  },
+  "cinematic": {
+    "schemaVersion": "1.0.0",
+    "direction": {
+      "id": "cp04-direction",
+      "style": "Editorial",
+      "rhythm": "Pausa controlada",
+      "format": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30,
+        "safeInset": 0.12
+      },
+      "constraints": [],
+      "beats": [
+        {
+          "beatId": "beat-1-1",
+          "visualEvent": "Explicar el ciclo de alertas",
+          "claimIds": []
+        },
+        {
+          "beatId": "beat-2-1",
+          "visualEvent": "Explicar el ciclo de alertas",
+          "claimIds": []
+        },
+        {
+          "beatId": "beat-3-1",
+          "visualEvent": "Explicar el ciclo de alertas",
+          "claimIds": []
+        }
+      ],
+      "entities": [],
+      "scenes": [
+        {
+          "sceneId": "scene-1",
+          "directionId": "cp04-direction",
+          "beatIds": [
+            "beat-1-1"
+          ],
+          "requirementIds": [
+            "requirement-1"
+          ],
+          "typologies": [
+            "divulgacion"
+          ],
+          "continuity": "editorial",
+          "nextSceneId": "scene-2",
+          "constraints": [],
+          "shots": [
+            {
+              "id": "scene-1-main",
+              "beatIds": [
+                "beat-1-1"
+              ],
+              "weight": 1,
+              "framing": "Encuadre frontal",
+              "slots": [
+                {
+                  "id": "title",
+                  "capabilities": [
+                    "title"
+                  ],
+                  "actions": [],
+                  "purpose": "Presentar el tema",
+                  "textRationale": "El título identifica el tema sobre el fondo de la escena."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sceneId": "scene-2",
+          "directionId": "cp04-direction",
+          "beatIds": [
+            "beat-2-1"
+          ],
+          "requirementIds": [
+            "requirement-2"
+          ],
+          "typologies": [
+            "divulgacion"
+          ],
+          "continuity": "editorial",
+          "previousSceneId": "scene-1",
+          "nextSceneId": "scene-3",
+          "constraints": [],
+          "shots": [
+            {
+              "id": "scene-2-main",
+              "beatIds": [
+                "beat-2-1"
+              ],
+              "weight": 1,
+              "framing": "Encuadre frontal",
+              "slots": [
+                {
+                  "id": "title",
+                  "capabilities": [
+                    "title"
+                  ],
+                  "actions": [],
+                  "purpose": "Presentar el tema",
+                  "textRationale": "El título identifica el tema sobre el fondo de la escena."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sceneId": "scene-3",
+          "directionId": "cp04-direction",
+          "beatIds": [
+            "beat-3-1"
+          ],
+          "requirementIds": [
+            "requirement-3"
+          ],
+          "typologies": [
+            "divulgacion"
+          ],
+          "continuity": "editorial",
+          "previousSceneId": "scene-2",
+          "constraints": [],
+          "shots": [
+            {
+              "id": "scene-3-main",
+              "beatIds": [
+                "beat-3-1"
+              ],
+              "weight": 1,
+              "framing": "Encuadre frontal",
+              "slots": [
+                {
+                  "id": "title",
+                  "capabilities": [
+                    "title"
+                  ],
+                  "actions": [],
+                  "purpose": "Presentar el tema",
+                  "textRationale": "El título identifica el tema sobre el fondo de la escena."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "assignments": [
+      {
+        "sceneId": "scene-1",
+        "strategy": "B",
+        "slots": [
+          {
+            "shotId": "scene-1-main",
+            "slotId": "title",
+            "resource": {
+              "componentId": "typography.animated-title",
+              "version": "1.0.0"
+            },
+            "contentHash": "08324e7cc4fb133430af35bd0306c6ef9883ef79067c329cc8ff5f4c1860bb0e",
+            "dependencyRefs": []
+          }
+        ],
+        "missing": []
+      },
+      {
+        "sceneId": "scene-2",
+        "strategy": "B",
+        "slots": [
+          {
+            "shotId": "scene-2-main",
+            "slotId": "title",
+            "resource": {
+              "componentId": "typography.animated-title",
+              "version": "1.0.0"
+            },
+            "contentHash": "08324e7cc4fb133430af35bd0306c6ef9883ef79067c329cc8ff5f4c1860bb0e",
+            "dependencyRefs": []
+          }
+        ],
+        "missing": []
+      },
+      {
+        "sceneId": "scene-3",
+        "strategy": "B",
+        "slots": [
+          {
+            "shotId": "scene-3-main",
+            "slotId": "title",
+            "resource": {
+              "componentId": "typography.animated-title",
+              "version": "1.0.0"
+            },
+            "contentHash": "08324e7cc4fb133430af35bd0306c6ef9883ef79067c329cc8ff5f4c1860bb0e",
+            "dependencyRefs": []
+          }
+        ],
+        "missing": []
+      }
+    ],
+    "shots": [
+      {
+        "id": "scene-1-main",
+        "sceneId": "scene-1",
+        "directionId": "cp04-direction",
+        "beatIds": [
+          "beat-1-1"
+        ],
+        "layers": [
+          {
+            "slotId": "title",
+            "resource": {
+              "componentId": "typography.animated-title",
+              "version": "1.0.0"
+            },
+            "props": {
+              "text": "Automatización"
+            },
+            "initial": {
+              "x": 0.5,
+              "y": 0.5,
+              "scale": 1,
+              "opacity": 1
+            },
+            "final": {
+              "x": 0.5,
+              "y": 0.5,
+              "scale": 1,
+              "opacity": 1
+            }
+          }
+        ],
+        "actions": []
+      },
+      {
+        "id": "scene-2-main",
+        "sceneId": "scene-2",
+        "directionId": "cp04-direction",
+        "beatIds": [
+          "beat-2-1"
+        ],
+        "layers": [
+          {
+            "slotId": "title",
+            "resource": {
+              "componentId": "typography.animated-title",
+              "version": "1.0.0"
+            },
+            "props": {
+              "text": "Automatización"
+            },
+            "initial": {
+              "x": 0.5,
+              "y": 0.5,
+              "scale": 1,
+              "opacity": 1
+            },
+            "final": {
+              "x": 0.5,
+              "y": 0.5,
+              "scale": 1,
+              "opacity": 1
+            }
+          }
+        ],
+        "actions": []
+      },
+      {
+        "id": "scene-3-main",
+        "sceneId": "scene-3",
+        "directionId": "cp04-direction",
+        "beatIds": [
+          "beat-3-1"
+        ],
+        "layers": [
+          {
+            "slotId": "title",
+            "resource": {
+              "componentId": "typography.animated-title",
+              "version": "1.0.0"
+            },
+            "props": {
+              "text": "Automatización"
+            },
+            "initial": {
+              "x": 0.5,
+              "y": 0.5,
+              "scale": 1,
+              "opacity": 1
+            },
+            "final": {
+              "x": 0.5,
+              "y": 0.5,
+              "scale": 1,
+              "opacity": 1
+            }
+          }
+        ],
+        "actions": []
+      }
+    ]
+  },
+  "datasets": []
+}

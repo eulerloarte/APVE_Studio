@@ -1,0 +1,28 @@
+{
+  "name": "@apve/component-registry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "exports": {
+    ".": "./src/index.tsx",
+    "./catalog": "./src/catalog.ts",
+    "./fingerprints": "./src/fingerprints.ts"
+  },
+  "dependencies": {
+    "@apve/motion": "workspace:*",
+    "react": "19.2.4",
+    "@apve/typography": "workspace:*",
+    "@apve/visual-2d": "workspace:*",
+    "@apve/visual-3d": "workspace:*",
+    "@apve/data-visualization": "workspace:*",
+    "@apve/characters": "workspace:*",
+    "@apve/contracts": "workspace:*",
+    "ajv": "8.18.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14"
+  }
+}

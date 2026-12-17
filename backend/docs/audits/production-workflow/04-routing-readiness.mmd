@@ -1,0 +1,45 @@
+flowchart TD
+    Studio["APVE Studio · Manual, Plantilla o Asistido"]
+    Draft["Guardar brief y plan inicial opcional en PostgreSQL"]
+    Action{"Acción explícita en Studio"}
+    Generate{"Modo para generar un plan nuevo"}
+    Local["Materializar plantilla y parámetros fijados"]
+    Existing["Cargar versión vigente del plan"]
+    Gate{"Comprobar PostgreSQL, RabbitMQ, colas y bindings<br/>y consumidores con disponibilidad vigente"}
+    Creative["Creative Worker · Codex SDK"]
+    CreativeGate{"Comprobar ruta creativa y sesión de ChatGPT sin inferencia<br/>En ejecución continua, comprobar también la ruta audiovisual"}
+    Approved{"Política de ejecución"}
+    Review["PLAN_VALIDATED · edición y aprobación<br/>vinculada a la versión vigente"]
+    Diagnostic["Studio · diagnóstico de infraestructura,<br/>ejecución o validación"]
+    Invalid["Studio · guardar o reutilizar un plan explícito"]
+    Audio{"Audio del brief"}
+    Ready["Render Worker · compilación y vista previa"]
+    Align["Audio Worker · alineación y subtítulos"]
+    Synthesize["Audio Worker · Piper y perfil seleccionado"]
+    Quality["Quality Worker · validar vista previa"]
+    Final["Render Worker · MP4 final"]
+    Validate["Quality Worker · validación final"]
+
+    Studio --> Draft
+    Draft -->|"Incluye copia si se elige Reutilizar"| Action
+    Action -->|"Generar un plan nuevo"| Generate
+    Action -->|"Renderizar el plan vigente"| Existing
+    Generate -->|"Manual"| Invalid
+    Generate -->|"Plantilla"| Local
+    Local --> Gate
+    Generate -->|"Asistido o histórico Automatic"| CreativeGate
+    CreativeGate -->|"Falta un requisito"| Diagnostic
+    CreativeGate -->|"Disponible"| Creative
+    Creative --> Approved
+    Approved -->|"REVIEW_REQUIRED"| Review
+    Approved -->|"CONTINUOUS · comprobar de nuevo"| Gate
+    Existing -->|"Plan con revisión pendiente"| Review
+    Existing -->|"Plan renderizable"| Gate
+    Review -->|"Aprobar y renderizar la versión abierta"| Gate
+    Gate -->|"Falta un requisito"| Diagnostic
+    Gate -->|"Ruta audiovisual disponible"| Audio
+    Audio -->|"Sin narración"| Ready
+    Audio -->|"Importado"| Align
+    Audio -->|"Generado"| Synthesize --> Align
+    Align --> Ready
+    Ready --> Quality --> Final --> Validate

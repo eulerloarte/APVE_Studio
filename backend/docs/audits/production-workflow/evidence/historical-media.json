@@ -1,0 +1,175 @@
+{
+  "evidence": "Extractos de la prueba sintética histórica de Studio; ids de trabajo y huellas omitidos.",
+  "audioManifest": {
+    "schemaVersion": "1.0.0",
+    "language": "es",
+    "method": "asr-aligned",
+    "durationUs": 2449750,
+    "sampleRate": 16000,
+    "channels": 1,
+    "provider": "piper",
+    "voiceId": "es_MX-ald-medium",
+    "diagnosticCodes": [
+      "audio.forced.low-coverage",
+      "audio.script.reconciled"
+    ]
+  },
+  "wordAlignment": {
+    "segment": {
+      "endUs": 2225000,
+      "id": "salida",
+      "language": "es",
+      "schemaVersion": "1.0.0",
+      "startUs": 91000,
+      "text": "La voz comienza en la última escena",
+      "wordIds": [
+        "salida-w1",
+        "salida-w2",
+        "salida-w3",
+        "salida-w4",
+        "salida-w5",
+        "salida-w6",
+        "salida-w7"
+      ]
+    },
+    "firstWord": {
+      "confidence": 0.835,
+      "endUs": 192000,
+      "normalized": "la",
+      "original": "La",
+      "position": 0,
+      "provenance": "whisperx:ctc:transcript",
+      "segmentId": "salida",
+      "startUs": 91000,
+      "status": "aligned",
+      "wordId": "salida-w1"
+    }
+  },
+  "captionTrack": {
+    "waveTime": {
+      "endUs": 2225000,
+      "id": "c1",
+      "startUs": 91000,
+      "text": "La voz comienza en la última escena.",
+      "wordIds": [
+        "salida-w1",
+        "salida-w2",
+        "salida-w3",
+        "salida-w4",
+        "salida-w5",
+        "salida-w6",
+        "salida-w7"
+      ]
+    },
+    "videoTime": {
+      "wordIds": [
+        "salida-w1",
+        "salida-w2",
+        "salida-w3",
+        "salida-w4",
+        "salida-w5",
+        "salida-w6",
+        "salida-w7"
+      ],
+      "text": "La voz comienza en la última escena.",
+      "startUs": 4091000,
+      "endUs": 6225000,
+      "id": "mixed-caption-1"
+    }
+  },
+  "compiledVideoDsl": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 270,
+    "audioClip": {
+      "startFrame": 120,
+      "durationInFrames": 74,
+      "sourceStartFrame": 0,
+      "sourceDurationInFrames": 74
+    },
+    "renderManifestExcerpt": {
+      "schemaVersion": "1.0.0",
+      "compilerVersion": "1.0.0",
+      "createdAt": "1970-01-01T00:00:00Z",
+      "rendererVersion": "4.0.547",
+      "codec": "h264",
+      "audioCodec": "aac"
+    }
+  },
+  "qualityReportExcerptsMatchingTimeline": [
+    {
+      "status": "passed",
+      "durationInFrames": 270,
+      "findings": [],
+      "measurements": {
+        "width": 540,
+        "height": 960,
+        "fps": 30.0,
+        "codec": "h264",
+        "durationSeconds": 9.003,
+        "decodedAudioAndVideo": true,
+        "sampledFrames": 5,
+        "audibilitySamples": 1,
+        "maximumSampleRmsDbfs": -16.69
+      }
+    },
+    {
+      "status": "passed",
+      "durationInFrames": 270,
+      "findings": [],
+      "measurements": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "codec": "h264",
+        "durationSeconds": 9.003,
+        "decodedAudioAndVideo": true,
+        "sampledFrames": 5,
+        "audibilitySamples": 1,
+        "maximumSampleRmsDbfs": -16.69
+      }
+    }
+  ],
+  "download": {
+    "matchedFinalFileBySHA256": true,
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1080,
+          "height": 1920,
+          "avg_frame_rate": "30/1",
+          "nb_frames": "270",
+          "side_data_list": [
+            {}
+          ]
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "avg_frame_rate": "0/0",
+          "nb_frames": "424"
+        }
+      ],
+      "format": {
+        "duration": "9.003000"
+      }
+    },
+    "rms": {
+      "intro": {
+        "startSeconds": 0,
+        "lengthSeconds": 3,
+        "rmsDbfs": "-inf"
+      },
+      "sceneWithVoice": {
+        "startSeconds": 4,
+        "lengthSeconds": 2,
+        "rmsDbfs": -15.979914
+      }
+    }
+  }
+}

@@ -1,0 +1,1279 @@
+{
+  "evidence": "Rutas y validadores FastAPI reales, almacenamiento sustituido. El planificador de plantillas se ejecutó localmente.",
+  "create": [
+    {
+      "case": {
+        "mode": "MANUAL",
+        "input": "prompt",
+        "audio": "none"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "MANUAL",
+        "narrativeDescription": "Propón tres escenas y muestra un contador.",
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "MANUAL",
+        "input": "description",
+        "audio": "none"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "MANUAL",
+        "narrativeDescription": "Abre con el problema, explica el ahorro y cierra con un consejo.",
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "MANUAL",
+        "input": "script",
+        "audio": "none"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "MANUAL",
+        "script": "Un pequeño cambio puede ahorrar energía.",
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "MANUAL",
+        "input": "dataset",
+        "audio": "none"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "MANUAL",
+        "datasets": [
+          {
+            "schemaVersion": "1.0.0",
+            "id": "audit-energia",
+            "title": "Energía de prueba",
+            "columns": [
+              {
+                "key": "mes",
+                "label": "Mes",
+                "kind": "category"
+              },
+              {
+                "key": "energia",
+                "label": "Energía",
+                "kind": "number",
+                "unit": "kWh"
+              }
+            ],
+            "rows": [
+              {
+                "mes": "Enero",
+                "energia": 35
+              },
+              {
+                "mes": "Febrero",
+                "energia": 29
+              }
+            ],
+            "source": {
+              "name": "Tabla sintética de auditoría"
+            }
+          }
+        ],
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "TEMPLATE",
+        "input": "prompt",
+        "audio": "none"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "TEMPLATE",
+        "narrativeDescription": "Propón tres escenas y muestra un contador.",
+        "template": {
+          "componentId": "template.technology",
+          "version": "2.0.0"
+        },
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "TEMPLATE",
+        "input": "description",
+        "audio": "none"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "TEMPLATE",
+        "narrativeDescription": "Abre con el problema, explica el ahorro y cierra con un consejo.",
+        "template": {
+          "componentId": "template.technology",
+          "version": "2.0.0"
+        },
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "TEMPLATE",
+        "input": "script",
+        "audio": "none"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "TEMPLATE",
+        "script": "Un pequeño cambio puede ahorrar energía.",
+        "template": {
+          "componentId": "template.technology",
+          "version": "2.0.0"
+        },
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "TEMPLATE",
+        "input": "dataset",
+        "audio": "none"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "TEMPLATE",
+        "datasets": [
+          {
+            "schemaVersion": "1.0.0",
+            "id": "audit-energia",
+            "title": "Energía de prueba",
+            "columns": [
+              {
+                "key": "mes",
+                "label": "Mes",
+                "kind": "category"
+              },
+              {
+                "key": "energia",
+                "label": "Energía",
+                "kind": "number",
+                "unit": "kWh"
+              }
+            ],
+            "rows": [
+              {
+                "mes": "Enero",
+                "energia": 35
+              },
+              {
+                "mes": "Febrero",
+                "energia": 29
+              }
+            ],
+            "source": {
+              "name": "Tabla sintética de auditoría"
+            }
+          }
+        ],
+        "template": {
+          "componentId": "template.technology",
+          "version": "2.0.0"
+        },
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "ASSISTED",
+        "input": "prompt",
+        "audio": "none"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "ASSISTED",
+        "narrativeDescription": "Propón tres escenas y muestra un contador.",
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "ASSISTED",
+        "input": "description",
+        "audio": "none"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "ASSISTED",
+        "narrativeDescription": "Abre con el problema, explica el ahorro y cierra con un consejo.",
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "ASSISTED",
+        "input": "script",
+        "audio": "none"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "ASSISTED",
+        "script": "Un pequeño cambio puede ahorrar energía.",
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "ASSISTED",
+        "input": "dataset",
+        "audio": "none"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "ASSISTED",
+        "datasets": [
+          {
+            "schemaVersion": "1.0.0",
+            "id": "audit-energia",
+            "title": "Energía de prueba",
+            "columns": [
+              {
+                "key": "mes",
+                "label": "Mes",
+                "kind": "category"
+              },
+              {
+                "key": "energia",
+                "label": "Energía",
+                "kind": "number",
+                "unit": "kWh"
+              }
+            ],
+            "rows": [
+              {
+                "mes": "Enero",
+                "energia": 35
+              },
+              {
+                "mes": "Febrero",
+                "energia": 29
+              }
+            ],
+            "source": {
+              "name": "Tabla sintética de auditoría"
+            }
+          }
+        ],
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "AUTOMATIC",
+        "input": "prompt",
+        "audio": "none"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "AUTOMATIC",
+        "narrativeDescription": "Propón tres escenas y muestra un contador.",
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "AUTOMATIC",
+        "input": "description",
+        "audio": "none"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "AUTOMATIC",
+        "narrativeDescription": "Abre con el problema, explica el ahorro y cierra con un consejo.",
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "AUTOMATIC",
+        "input": "script",
+        "audio": "none"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "AUTOMATIC",
+        "script": "Un pequeño cambio puede ahorrar energía.",
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "AUTOMATIC",
+        "input": "dataset",
+        "audio": "none"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "AUTOMATIC",
+        "datasets": [
+          {
+            "schemaVersion": "1.0.0",
+            "id": "audit-energia",
+            "title": "Energía de prueba",
+            "columns": [
+              {
+                "key": "mes",
+                "label": "Mes",
+                "kind": "category"
+              },
+              {
+                "key": "energia",
+                "label": "Energía",
+                "kind": "number",
+                "unit": "kWh"
+              }
+            ],
+            "rows": [
+              {
+                "mes": "Enero",
+                "energia": 35
+              },
+              {
+                "mes": "Febrero",
+                "energia": 29
+              }
+            ],
+            "source": {
+              "name": "Tabla sintética de auditoría"
+            }
+          }
+        ],
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "MANUAL",
+        "input": "script",
+        "audio": "generated"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "MANUAL",
+        "script": "Un pequeño cambio puede ahorrar energía.",
+        "audioMode": "generated",
+        "voiceProfileId": "es_ES-davefx-medium"
+      }
+    },
+    {
+      "case": {
+        "mode": "TEMPLATE",
+        "input": "script",
+        "audio": "generated"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "TEMPLATE",
+        "script": "Un pequeño cambio puede ahorrar energía.",
+        "template": {
+          "componentId": "template.technology",
+          "version": "2.0.0"
+        },
+        "audioMode": "generated",
+        "voiceProfileId": "es_ES-davefx-medium"
+      }
+    },
+    {
+      "case": {
+        "mode": "ASSISTED",
+        "input": "script",
+        "audio": "generated"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "ASSISTED",
+        "script": "Un pequeño cambio puede ahorrar energía.",
+        "audioMode": "generated",
+        "voiceProfileId": "es_ES-davefx-medium"
+      }
+    },
+    {
+      "case": {
+        "mode": "AUTOMATIC",
+        "input": "script",
+        "audio": "generated"
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "AUTOMATIC",
+        "script": "Un pequeño cambio puede ahorrar energía.",
+        "audioMode": "generated",
+        "voiceProfileId": "es_ES-davefx-medium"
+      }
+    },
+    {
+      "case": {
+        "mode": "AUTOMATIC",
+        "input": "dataset",
+        "audio": "none",
+        "csv": true
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "AUTOMATIC",
+        "datasets": [
+          {
+            "schemaVersion": "1.0.0",
+            "id": "audit-energia",
+            "title": "Energía de prueba",
+            "columns": [
+              {
+                "key": "mes",
+                "label": "Mes",
+                "kind": "category"
+              },
+              {
+                "key": "energia",
+                "label": "Energía",
+                "kind": "number",
+                "unit": "kWh"
+              }
+            ],
+            "rows": [
+              {
+                "mes": "Enero",
+                "energia": 35
+              },
+              {
+                "mes": "Febrero",
+                "energia": 29
+              }
+            ],
+            "source": {
+              "name": "Tabla sintética de auditoría"
+            }
+          }
+        ],
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "ASSISTED",
+        "input": "prompt",
+        "audio": "none",
+        "empty": true
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "ASSISTED",
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "AUTOMATIC",
+        "input": "dataset",
+        "audio": "none",
+        "empty": true
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "AUTOMATIC",
+        "audioMode": "none"
+      }
+    },
+    {
+      "case": {
+        "mode": "TEMPLATE",
+        "input": "dataset",
+        "audio": "none",
+        "custom": true
+      },
+      "status": 201,
+      "validatedBrief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Auditoría audiovisual",
+        "objective": "Explicar una mejora",
+        "audience": "Equipo de prueba",
+        "language": "es-PE",
+        "targetDurationSeconds": 72,
+        "mode": "MANUAL",
+        "datasets": [
+          {
+            "schemaVersion": "1.0.0",
+            "id": "audit-energia",
+            "title": "Energía de prueba",
+            "columns": [
+              {
+                "key": "mes",
+                "label": "Mes",
+                "kind": "category"
+              },
+              {
+                "key": "energia",
+                "label": "Energía",
+                "kind": "number",
+                "unit": "kWh"
+              }
+            ],
+            "rows": [
+              {
+                "mes": "Enero",
+                "energia": 35
+              },
+              {
+                "mes": "Febrero",
+                "energia": 29
+              }
+            ],
+            "source": {
+              "name": "Tabla sintética de auditoría"
+            }
+          }
+        ],
+        "audioMode": "none"
+      }
+    }
+  ],
+  "rejected": {
+    "audience": {
+      "status": 422,
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "brief"
+          ],
+          "type": "value_error",
+          "msg": "Value error, $.audience: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' is too long"
+        }
+      ]
+    },
+    "inputKind": {
+      "status": 422,
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "brief"
+          ],
+          "type": "value_error",
+          "msg": "Value error, $: Additional properties are not allowed ('inputKind' was unexpected)"
+        }
+      ]
+    },
+    "targetDurationSeconds": {
+      "status": 422,
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "brief"
+          ],
+          "type": "value_error",
+          "msg": "Value error, $.targetDurationSeconds: 0 is less than the minimum of 1"
+        }
+      ]
+    }
+  },
+  "templatePlans": {
+    "prompt-none": {
+      "title": "Del comando al fotograma",
+      "narrative": "Demostración original del flujo audiovisual programático. Las cifras son sintéticas y se usan para ilustrar estados.",
+      "datasetIds": [],
+      "scenes": [
+        {
+          "purpose": "comando",
+          "seconds": 11.700000000000001,
+          "narration": "Una producción audiovisual puede empezar con una descripción y terminar en una secuencia de imágenes. El plan organiza escenas, duraciones y movimientos para que el resultado se pueda producir de nuevo.",
+          "layers": [
+            "typography.animated-title",
+            "interface.terminal"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "equipo",
+          "seconds": 11.700000000000001,
+          "narration": "La biblioteca reúne componentes que ya tienen propiedades y acciones definidas. Podemos combinar una terminal, un personaje y un panel en la misma historia, y volver a usarlos con otros datos.",
+          "layers": [
+            "typography.animated-title",
+            "interface.dashboard",
+            "character.pixel"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "datos",
+          "seconds": 12.6,
+          "narration": "En este ejemplo sintético, los trabajos completados aumentan a medida que avanza el proceso. El gráfico compara las etapas sobre la misma escala, hasta llegar a cincuenta y tres en la entrega.",
+          "layers": [
+            "typography.animated-title",
+            "data.bar-chart",
+            "data.kpi-widget"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "ciudad",
+          "seconds": 10.8,
+          "narration": "La ciudad parte de una semilla fija. Así, el escenario conserva la posición de sus edificios y vehículos, mientras la cámara cambia el encuadre en los fotogramas previstos por el plan.",
+          "layers": [
+            "typography.animated-title",
+            "environment.procedural-city"
+          ],
+          "transition": {
+            "kind": "slide",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "cola",
+          "seconds": 11.700000000000001,
+          "narration": "El plan pasa a compilación, se genera una vista previa y se revisa el resultado. Cada etapa registra qué versión de los recursos utilizó, de modo que siempre podamos rastrear su origen.",
+          "layers": [
+            "typography.animated-title",
+            "interface.flow-diagram"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "salida",
+          "seconds": 13.5,
+          "narration": "Al final, el sistema entrega un video vertical que conserva la secuencia aprobada. Para preparar otra producción, podemos conservar las piezas reutilizables y cambiar el texto, los datos o la dirección de cada escena.",
+          "layers": [
+            "typography.animated-title",
+            "interface.terminal",
+            "typography.call-to-action"
+          ],
+          "transition": {
+            "kind": "wipe",
+            "durationInFrames": 20
+          }
+        }
+      ]
+    },
+    "description-none": {
+      "title": "Del comando al fotograma",
+      "narrative": "Demostración original del flujo audiovisual programático. Las cifras son sintéticas y se usan para ilustrar estados.",
+      "datasetIds": [],
+      "scenes": [
+        {
+          "purpose": "comando",
+          "seconds": 11.700000000000001,
+          "narration": "Una producción audiovisual puede empezar con una descripción y terminar en una secuencia de imágenes. El plan organiza escenas, duraciones y movimientos para que el resultado se pueda producir de nuevo.",
+          "layers": [
+            "typography.animated-title",
+            "interface.terminal"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "equipo",
+          "seconds": 11.700000000000001,
+          "narration": "La biblioteca reúne componentes que ya tienen propiedades y acciones definidas. Podemos combinar una terminal, un personaje y un panel en la misma historia, y volver a usarlos con otros datos.",
+          "layers": [
+            "typography.animated-title",
+            "interface.dashboard",
+            "character.pixel"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "datos",
+          "seconds": 12.6,
+          "narration": "En este ejemplo sintético, los trabajos completados aumentan a medida que avanza el proceso. El gráfico compara las etapas sobre la misma escala, hasta llegar a cincuenta y tres en la entrega.",
+          "layers": [
+            "typography.animated-title",
+            "data.bar-chart",
+            "data.kpi-widget"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "ciudad",
+          "seconds": 10.8,
+          "narration": "La ciudad parte de una semilla fija. Así, el escenario conserva la posición de sus edificios y vehículos, mientras la cámara cambia el encuadre en los fotogramas previstos por el plan.",
+          "layers": [
+            "typography.animated-title",
+            "environment.procedural-city"
+          ],
+          "transition": {
+            "kind": "slide",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "cola",
+          "seconds": 11.700000000000001,
+          "narration": "El plan pasa a compilación, se genera una vista previa y se revisa el resultado. Cada etapa registra qué versión de los recursos utilizó, de modo que siempre podamos rastrear su origen.",
+          "layers": [
+            "typography.animated-title",
+            "interface.flow-diagram"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "salida",
+          "seconds": 13.5,
+          "narration": "Al final, el sistema entrega un video vertical que conserva la secuencia aprobada. Para preparar otra producción, podemos conservar las piezas reutilizables y cambiar el texto, los datos o la dirección de cada escena.",
+          "layers": [
+            "typography.animated-title",
+            "interface.terminal",
+            "typography.call-to-action"
+          ],
+          "transition": {
+            "kind": "wipe",
+            "durationInFrames": 20
+          }
+        }
+      ]
+    },
+    "script-none": {
+      "title": "Del comando al fotograma",
+      "narrative": "Demostración original del flujo audiovisual programático. Las cifras son sintéticas y se usan para ilustrar estados.",
+      "datasetIds": [],
+      "scenes": [
+        {
+          "purpose": "comando",
+          "seconds": 11.700000000000001,
+          "narration": "Un pequeño cambio puede ahorrar energía.",
+          "layers": [
+            "typography.animated-title",
+            "interface.terminal"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "equipo",
+          "seconds": 11.700000000000001,
+          "narration": null,
+          "layers": [
+            "typography.animated-title",
+            "interface.dashboard",
+            "character.pixel"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "datos",
+          "seconds": 12.6,
+          "narration": null,
+          "layers": [
+            "typography.animated-title",
+            "data.bar-chart",
+            "data.kpi-widget"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "ciudad",
+          "seconds": 10.8,
+          "narration": null,
+          "layers": [
+            "typography.animated-title",
+            "environment.procedural-city"
+          ],
+          "transition": {
+            "kind": "slide",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "cola",
+          "seconds": 11.700000000000001,
+          "narration": null,
+          "layers": [
+            "typography.animated-title",
+            "interface.flow-diagram"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "salida",
+          "seconds": 13.5,
+          "narration": null,
+          "layers": [
+            "typography.animated-title",
+            "interface.terminal",
+            "typography.call-to-action"
+          ],
+          "transition": {
+            "kind": "wipe",
+            "durationInFrames": 20
+          }
+        }
+      ]
+    },
+    "dataset-none": {
+      "title": "Del comando al fotograma",
+      "narrative": "Demostración original del flujo audiovisual programático. Las cifras son sintéticas y se usan para ilustrar estados.",
+      "datasetIds": [],
+      "scenes": [
+        {
+          "purpose": "comando",
+          "seconds": 11.700000000000001,
+          "narration": "Una producción audiovisual puede empezar con una descripción y terminar en una secuencia de imágenes. El plan organiza escenas, duraciones y movimientos para que el resultado se pueda producir de nuevo.",
+          "layers": [
+            "typography.animated-title",
+            "interface.terminal"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "equipo",
+          "seconds": 11.700000000000001,
+          "narration": "La biblioteca reúne componentes que ya tienen propiedades y acciones definidas. Podemos combinar una terminal, un personaje y un panel en la misma historia, y volver a usarlos con otros datos.",
+          "layers": [
+            "typography.animated-title",
+            "interface.dashboard",
+            "character.pixel"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "datos",
+          "seconds": 12.6,
+          "narration": "En este ejemplo sintético, los trabajos completados aumentan a medida que avanza el proceso. El gráfico compara las etapas sobre la misma escala, hasta llegar a cincuenta y tres en la entrega.",
+          "layers": [
+            "typography.animated-title",
+            "data.bar-chart",
+            "data.kpi-widget"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "ciudad",
+          "seconds": 10.8,
+          "narration": "La ciudad parte de una semilla fija. Así, el escenario conserva la posición de sus edificios y vehículos, mientras la cámara cambia el encuadre en los fotogramas previstos por el plan.",
+          "layers": [
+            "typography.animated-title",
+            "environment.procedural-city"
+          ],
+          "transition": {
+            "kind": "slide",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "cola",
+          "seconds": 11.700000000000001,
+          "narration": "El plan pasa a compilación, se genera una vista previa y se revisa el resultado. Cada etapa registra qué versión de los recursos utilizó, de modo que siempre podamos rastrear su origen.",
+          "layers": [
+            "typography.animated-title",
+            "interface.flow-diagram"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "salida",
+          "seconds": 13.5,
+          "narration": "Al final, el sistema entrega un video vertical que conserva la secuencia aprobada. Para preparar otra producción, podemos conservar las piezas reutilizables y cambiar el texto, los datos o la dirección de cada escena.",
+          "layers": [
+            "typography.animated-title",
+            "interface.terminal",
+            "typography.call-to-action"
+          ],
+          "transition": {
+            "kind": "wipe",
+            "durationInFrames": 20
+          }
+        }
+      ]
+    },
+    "script-generated": {
+      "title": "Del comando al fotograma",
+      "narrative": "Demostración original del flujo audiovisual programático. Las cifras son sintéticas y se usan para ilustrar estados.",
+      "datasetIds": [],
+      "scenes": [
+        {
+          "purpose": "comando",
+          "seconds": 11.700000000000001,
+          "narration": "Un pequeño cambio puede ahorrar energía.",
+          "layers": [
+            "typography.animated-title",
+            "interface.terminal"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "equipo",
+          "seconds": 11.700000000000001,
+          "narration": null,
+          "layers": [
+            "typography.animated-title",
+            "interface.dashboard",
+            "character.pixel"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "datos",
+          "seconds": 12.6,
+          "narration": null,
+          "layers": [
+            "typography.animated-title",
+            "data.bar-chart",
+            "data.kpi-widget"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "ciudad",
+          "seconds": 10.8,
+          "narration": null,
+          "layers": [
+            "typography.animated-title",
+            "environment.procedural-city"
+          ],
+          "transition": {
+            "kind": "slide",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "cola",
+          "seconds": 11.700000000000001,
+          "narration": null,
+          "layers": [
+            "typography.animated-title",
+            "interface.flow-diagram"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "salida",
+          "seconds": 13.5,
+          "narration": null,
+          "layers": [
+            "typography.animated-title",
+            "interface.terminal",
+            "typography.call-to-action"
+          ],
+          "transition": {
+            "kind": "wipe",
+            "durationInFrames": 20
+          }
+        }
+      ]
+    },
+    "data-template-1.0-with-table": {
+      "title": "Auditoría audiovisual",
+      "narrative": "Explicar una mejora",
+      "datasetIds": [
+        "audit-energia"
+      ],
+      "scenes": [
+        {
+          "purpose": "hook",
+          "seconds": 24.0,
+          "narration": null,
+          "layers": [
+            "typography.animated-title"
+          ],
+          "transition": null
+        },
+        {
+          "purpose": "exposition",
+          "seconds": 24.0,
+          "narration": null,
+          "layers": [
+            "data.bar-chart"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 8
+          }
+        },
+        {
+          "purpose": "closing",
+          "seconds": 24.0,
+          "narration": null,
+          "layers": [
+            "interface.information-card"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 8
+          }
+        }
+      ]
+    },
+    "data-template-2.0-with-table": {
+      "title": "Ciudades en los datos",
+      "narrative": "Una ciudad ficticia explica cómo leer representaciones territoriales mediante escenarios y datos sintéticos.",
+      "datasetIds": [],
+      "scenes": [
+        {
+          "purpose": "vista",
+          "seconds": 14.4,
+          "narration": "Observemos una ciudad ficticia desde arriba. Los edificios, las calles y los vehículos forman un mapa que podemos volver a generar. Mantener la misma distribución nos permite cambiar de perspectiva sin cambiar el territorio que estamos observando.",
+          "layers": [
+            "typography.animated-title",
+            "environment.procedural-city"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "movilidad",
+          "seconds": 14.4,
+          "narration": "La cámara recorre las conexiones entre las zonas. Las avenidas muestran por dónde se mueven los vehículos y nos ayudan a ubicar cada sector antes de comparar sus medidas. El recorrido usa el mismo mapa que vimos al comienzo.",
+          "layers": [
+            "typography.animated-title",
+            "environment.procedural-city"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "produccion",
+          "seconds": 14.4,
+          "narration": "Ahora comparamos cuatro zonas con datos sintéticos. Cada altura representa una cantidad en la misma unidad. Podemos reconocer qué zona tiene un valor mayor, porque todas parten de la misma base y comparten una escala.",
+          "layers": [
+            "typography.animated-title",
+            "data.bar-chart-3d"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "escala",
+          "seconds": 14.4,
+          "narration": "Los edificios también pueden representar datos. En este segundo gráfico, su altura depende del valor de cada grupo. Comparemos primero las diferencias sobre la base común y luego leamos las etiquetas para confirmar lo que vemos.",
+          "layers": [
+            "typography.animated-title",
+            "data.data-driven-building"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        },
+        {
+          "purpose": "noche",
+          "seconds": 14.4,
+          "narration": "La iluminación cambia al caer la noche, pero la ubicación de las calles y la escala de los datos siguen iguales. Con un escenario estable, podemos cambiar el encuadre y el ambiente sin alterar la comparación.",
+          "layers": [
+            "typography.animated-title",
+            "environment.procedural-city"
+          ],
+          "transition": {
+            "kind": "fade",
+            "durationInFrames": 14
+          }
+        }
+      ]
+    },
+    "data-template-1.0-without-table": {
+      "error": "La plantilla seleccionada requiere un dataset con fuente y unidad"
+    }
+  }
+}

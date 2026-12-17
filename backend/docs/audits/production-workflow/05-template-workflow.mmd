@@ -1,0 +1,26 @@
+flowchart TD
+    Studio["Studio · elegir plantilla y versión"]
+    Catalog["Asset Registry · plantillas originales 3.0"]
+    Revisions["Proyecto · plantilla propia o revisión guardada"]
+    Profile["Mostrar perfil visual, parámetros, restricciones y entradas admitidas"]
+    Demo["Abrir demostración o revisión para inspeccionar y editar"]
+    Save["Guardar como plantilla o publicar nueva revisión"]
+    Input["Brief TEMPLATE · referencia fijada, literales, segmentos y datos"]
+    Valid{"¿La entrada encaja en el esquema y las capacidades?"}
+    Error["Corregir el campo indicado o elegir Asistido explícitamente"]
+    Bind["Materializar plan independiente · restricciones, valores del usuario y defaults autorizados"]
+    Registry{"¿Recursos, acciones, columnas y propiedades válidos?"}
+    Draft["Guardar brief y plan versionado · origen template"]
+    Render["Renderizar plan vigente · comprobación operativa existente"]
+    Compile["Scene Compiler · snapshot autorizado y compiled.json"]
+    History["Versiones 1.0 y 2.0 y planes históricos conservados"]
+
+    Catalog --> Studio
+    Revisions --> Studio
+    Studio --> Profile --> Input --> Valid
+    Studio -.-> Demo --> Save --> Revisions
+    Valid -->|No| Error
+    Valid -->|Sí| Bind --> Registry
+    Registry -->|No| Error
+    Registry -->|Sí| Draft --> Render --> Compile
+    History -.-> Render

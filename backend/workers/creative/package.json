@@ -1,0 +1,24 @@
+{
+  "name": "@apve/creative-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev": "node --env-file-if-exists=../../../.env --import tsx src/worker.ts",
+    "codex:login": "node --env-file-if-exists=../../../.env --import tsx src/login.ts login",
+    "codex:status": "node --env-file-if-exists=../../../.env --import tsx src/login.ts status",
+    "codex:logout": "node --env-file-if-exists=../../../.env --import tsx src/login.ts logout"
+  },
+  "dependencies": {
+    "@apve/component-registry": "workspace:*",
+    "@apve/contracts": "workspace:*",
+    "@apve/messaging": "workspace:*",
+    "@apve/scene-compiler": "workspace:*",
+    "@openai/codex": "0.172.0",
+    "@openai/codex-sdk": "0.172.0",
+    "ajv": "8.20.0",
+    "tsx": "4.21.0"
+  }
+}

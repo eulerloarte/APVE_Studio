@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/creative-provider-settings.schema.json",
+  "title": "CreativeProviderSettings",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "narrativeProvider", "audiovisualProvider", "timeoutSeconds", "concurrency"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "narrativeProvider": {"type": "string", "enum": ["CODEX_SDK", "CHATGPT"]},
+    "audiovisualProvider": {"const": "CODEX_SDK"},
+    "chatgptNarrative": {"$ref": "https://schemas.apve.invalid/v1/chatgpt-narrative-settings.schema.json"},
+    "codexSelection": {"$ref": "https://schemas.apve.invalid/v1/codex-model-selection.schema.json"},
+    "model": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,128}$"},
+    "reasoningEffort": {"type": "string", "enum": ["minimal", "low", "medium", "high", "xhigh", "max", "ultra", "persistent"]},
+    "timeoutSeconds": {"type": "integer", "minimum": 1, "maximum": 480},
+    "concurrency": {"type": "integer", "minimum": 1, "maximum": 4}
+  }
+}

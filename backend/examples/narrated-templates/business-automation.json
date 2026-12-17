@@ -1,0 +1,282 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "La oficina que recuperó su mañana",
+  "narrative": "Una historia ficticia de una oficina que adopta automatización. Datos y empresa de demostración.",
+  "scenes": [
+    {
+      "id": "inicio",
+      "narrativePurpose": "inicio",
+      "strategy": "template",
+      "targetDurationSeconds": 14,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "La oficina que\nrecuperó su mañana",
+            "kicker": "AUTOMATIZACIÓN",
+            "subtitle": "Nora atiende mensajes, hojas de cálculo y tareas repetidas."
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "environment.office",
+          "version": "1.0.0",
+          "props": {
+            "seed": 19,
+            "lighting": "dusk"
+          },
+          "id": "world"
+        },
+        {
+          "componentId": "character.vector",
+          "version": "1.0.0",
+          "props": {
+            "name": "Nora",
+            "action": "Idle"
+          },
+          "id": "actor"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      },
+      "template": {
+        "componentId": "template.business",
+        "version": "2.0.0"
+      },
+      "narration": "En esta historia ficticia, Nora empieza la mañana con solicitudes que llegan por varios canales. Antes de atenderlas, necesita averiguar quién debe resolver cada una y qué información falta."
+    },
+    {
+      "id": "entrada",
+      "narrativePurpose": "entrada",
+      "strategy": "template",
+      "targetDurationSeconds": 14,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Una bandeja,\ndemasiadas tareas",
+            "kicker": "PRIMER TURNO"
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "interface.chat-interface",
+          "version": "1.0.0",
+          "props": {
+            "title": "Equipo de operaciones",
+            "items": [
+              {
+                "label": "Nora",
+                "detail": "¿Qué solicitudes siguen sin registrar?"
+              },
+              {
+                "label": "Cola",
+                "detail": "12 mensajes necesitan revisión"
+              },
+              {
+                "label": "Nora",
+                "detail": "Voy a agruparlas por prioridad."
+              }
+            ]
+          },
+          "id": "panel"
+        },
+        {
+          "componentId": "character.vector",
+          "version": "1.0.0",
+          "props": {
+            "name": "Nora",
+            "action": "Speak"
+          },
+          "id": "actor"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      },
+      "template": {
+        "componentId": "template.business",
+        "version": "2.0.0"
+      },
+      "narration": "El equipo reúne las solicitudes en una sola bandeja. La entrada de cada petición queda registrada, y las personas pueden consultar su estado sin repetir la misma pregunta en distintas conversaciones."
+    },
+    {
+      "id": "reglas",
+      "narrativePurpose": "reglas",
+      "strategy": "template",
+      "targetDurationSeconds": 14,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "El flujo se activa",
+            "kicker": "REGLAS"
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "interface.flow-diagram",
+          "version": "1.0.0",
+          "props": {
+            "title": "Automatización diaria",
+            "items": [
+              {
+                "label": "Detectar",
+                "detail": "Cada correo entrante"
+              },
+              {
+                "label": "Validar",
+                "detail": "Campos y prioridad"
+              },
+              {
+                "label": "Asignar",
+                "detail": "Según el equipo responsable"
+              },
+              {
+                "label": "Notificar",
+                "detail": "Con comprobante"
+              }
+            ]
+          },
+          "id": "panel"
+        },
+        {
+          "componentId": "character.vector",
+          "version": "1.0.0",
+          "props": {
+            "name": "Nora",
+            "action": "UseLaptop"
+          },
+          "id": "actor"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      },
+      "template": {
+        "componentId": "template.business",
+        "version": "2.0.0"
+      },
+      "narration": "El flujo valida los datos de la solicitud, identifica la regla aplicable y asigna la tarea. Cuando hay una excepción, la envía a revisión en lugar de decidir por el equipo."
+    },
+    {
+      "id": "resultados",
+      "narrativePurpose": "resultados",
+      "strategy": "template",
+      "targetDurationSeconds": 14,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "La carga se\nvuelve visible",
+            "kicker": "MEDICIÓN"
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "data.line-chart",
+          "version": "1.0.0",
+          "props": {
+            "source": "Serie de demostración APVE",
+            "synthetic": true,
+            "title": "Trabajos completados",
+            "unit": "tareas",
+            "period": "Cuatro ciclos de prueba",
+            "data": [
+              {
+                "label": "Inicio",
+                "value": 12
+              },
+              {
+                "label": "Cola",
+                "value": 28
+              },
+              {
+                "label": "Motor",
+                "value": 41
+              },
+              {
+                "label": "Entrega",
+                "value": 53
+              }
+            ]
+          },
+          "id": "chart"
+        },
+        {
+          "componentId": "data.kpi-widget",
+          "version": "1.0.0",
+          "props": {
+            "label": "Solicitudes resueltas",
+            "value": 53,
+            "unit": "tareas",
+            "source": "Serie de demostración APVE",
+            "synthetic": true
+          },
+          "id": "metric"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      },
+      "template": {
+        "componentId": "template.business",
+        "version": "2.0.0"
+      },
+      "narration": "En el ejercicio de simulación, el indicador muestra cómo crece el total de solicitudes resueltas por etapa. Las cifras son ficticias y permiten comparar el proceso con una misma unidad."
+    },
+    {
+      "id": "manana",
+      "narrativePurpose": "mañana",
+      "strategy": "template",
+      "targetDurationSeconds": 14,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Más tiempo\npara decidir",
+            "kicker": "SEGUNDO TURNO"
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "environment.office",
+          "version": "1.0.0",
+          "props": {
+            "seed": 19,
+            "lighting": "day"
+          },
+          "id": "world"
+        },
+        {
+          "componentId": "character.vector",
+          "version": "1.0.0",
+          "props": {
+            "name": "Nora",
+            "action": "Celebrate"
+          },
+          "id": "actor"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      },
+      "template": {
+        "componentId": "template.business",
+        "version": "2.0.0"
+      },
+      "narration": "Cuando una tarea termina, el equipo recibe una notificación y puede pasar a la siguiente decisión. Nora recupera parte de la mañana porque puede dedicar su atención a las excepciones y a las personas. Cada decisión queda registrada para el equipo."
+    }
+  ]
+}

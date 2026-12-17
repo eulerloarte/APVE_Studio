@@ -1,0 +1,41 @@
+{
+  "name": "@apve/studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --webpack --hostname 127.0.0.1 --port 3001",
+    "build": "next build --webpack",
+    "typecheck": "tsc --noEmit",
+    "test-e2e": "playwright test --project=flows",
+    "test-visual": "playwright test --project=visual",
+    "start": "next start --hostname 127.0.0.1 --port 3001"
+  },
+  "dependencies": {
+    "@apve/contracts": "workspace:*",
+    "@apve/scene-compiler": "workspace:*",
+    "@apve/component-registry": "workspace:*",
+    "@apve/video-compositions": "workspace:*",
+    "@fontsource-variable/inter": "5.2.8",
+    "@fontsource-variable/newsreader": "5.2.10",
+    "@hookform/resolvers": "7.0.9",
+    "@radix-ui/react-slot": "1.5.0",
+    "@remotion/player": "4.0.547",
+    "@tanstack/react-query": "5.108.4",
+    "lucide-react": "1.83.0",
+    "next": "16.4.6",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-hook-form": "7.92.0",
+    "tailwindcss": "4.3.5",
+    "zustand": "5.1.0",
+    "zod": "4.6.7",
+    "@apve/templates": "workspace:*"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@tailwindcss/postcss": "4.3.5"
+  }
+}

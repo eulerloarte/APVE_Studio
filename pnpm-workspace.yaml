@@ -1,0 +1,13 @@
+packages:
+  - backend
+  - backend/contracts
+  - backend/packages/*
+  - backend/workers/*
+  - frontend
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+
+minimumReleaseAgeExclude:
+  - lucide-react@1.83.0

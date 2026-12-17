@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Validación de compras",
+  "narrative": "Aviso de una solicitud que requiere revisión.",
+  "scenes": [
+    {
+      "id": "warning",
+      "narrativePurpose": "Reutilizar la notificación aprobada con texto y nivel nuevos.",
+      "strategy": "composition",
+      "targetDurationSeconds": 4,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Compras en seguimiento",
+            "kicker": "VALIDACIÓN"
+          }
+        },
+        {
+          "componentId": "interface.notification-banner",
+          "version": "1.1.0",
+          "props": {
+            "title": "Revisión pendiente",
+            "message": "La solicitud de compra necesita la validación del responsable.",
+            "level": "warning"
+          }
+        }
+      ]
+    }
+  ]
+}

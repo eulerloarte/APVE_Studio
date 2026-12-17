@@ -1,0 +1,54 @@
+name: apve-integration
+
+services:
+  postgres-test:
+    image: postgres:18.7-alpine3.23
+    environment:
+      POSTGRES_USER: apve_test_admin
+      POSTGRES_PASSWORD: ${APVE_TEST_POSTGRES_PASSWORD:?set APVE_TEST_POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    ports:
+      - "127.0.0.1:${APVE_TEST_POSTGRES_PORT:-15432}:5432"
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "apve_test_admin", "-d", "postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  rabbitmq-test:
+    image: rabbitmq:4.2.9-management
+    environment:
+      RABBITMQ_DEFAULT_USER: apve_test
+      RABBITMQ_DEFAULT_PASS: ${APVE_TEST_RABBITMQ_PASSWORD:?set APVE_TEST_RABBITMQ_PASSWORD}
+      RABBITMQ_DEFAULT_VHOST: apve
+    ports:
+      - "127.0.0.1:${APVE_TEST_AMQP_PORT:-15673}:5672"
+      - "127.0.0.1:${APVE_TEST_RABBITMQ_UI_PORT:-15674}:15672"
+    volumes:
+      - ./backend/infrastructure/rabbitmq/definitions.json:/etc/apve/rabbitmq-definitions.json:ro
+    tmpfs:
+      - /var/lib/rabbitmq
+    post_start:
+      - command:
+          - /bin/sh
+          - -ec
+          - |
+            attempts=20
+            until rabbitmq-diagnostics -q --timeout 3 check_running >/dev/null 2>&1; do
+              attempts=$$((attempts - 1))
+              if [ "$$attempts" -eq 0 ]; then
+                echo 'RabbitMQ did not become ready for APVE topology import.' >&2
+                exit 1
+              fi
+              sleep 2
+            done
+            exec rabbitmqctl -q import_definitions /etc/apve/rabbitmq-definitions.json
+    healthcheck:
+      test: ["CMD-SHELL", "rabbitmq-diagnostics -q check_running && rabbitmq-diagnostics -q check_port_connectivity"]
+      interval: 10s
+      timeout: 8s
+      retries: 6
+      start_period: 10s

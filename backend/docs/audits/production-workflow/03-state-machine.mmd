@@ -1,0 +1,70 @@
+stateDiagram-v2
+  direction TB
+  [*] --> CREATED
+  CREATED --> PLAN_VALIDATED: POST plans o plantilla local
+  CREATED --> PLANNING: start asistido/automático sin plan
+  PLANNING --> PLAN_VALIDATED: acepta plan del worker
+  PLAN_VALIDATED --> PLAN_VALIDATED: guarda revisión
+  PLAN_VALIDATED --> AUDIO_GENERATING: voz local y texto disponible
+  PLAN_VALIDATED --> AUDIO_ALIGNING: audio importado
+  PLAN_VALIDATED --> AUDIO_READY: narración omitida
+  AUDIO_GENERATING --> AUDIO_ALIGNING: voice.wav válido
+  AUDIO_ALIGNING --> AUDIO_READY: manifest, alineación y captions coherentes
+  AUDIO_READY --> COMPILING: automático
+  COMPILING --> COMPILED: DSL válido y snapshot fijado
+  COMPILED --> PREVIEW_RENDERING: automático
+  PREVIEW_RENDERING --> PREVIEW_READY: MP4 preview aceptado
+  PREVIEW_READY --> QUALITY_CHECKING: automático
+  QUALITY_CHECKING --> QUALITY_APPROVED: reporte passed del preview
+  QUALITY_APPROVED --> RENDERING: automático
+  RENDERING --> FINAL_VALIDATING: MP4 final aceptado
+  FINAL_VALIDATING --> COMPLETED: reporte passed del final identificado
+  PLANNING --> WAITING_FOR_AUTH: sesión de ChatGPT ausente o inválida
+  PLANNING --> WAITING_FOR_QUOTA: proveedor o presupuesto
+  PLANNING --> NEEDS_REPAIR: plan inválido o lease incierto
+  PLANNING --> FAILED: error definitivo o publicación agotada
+  AUDIO_GENERATING --> FAILED: síntesis fallida
+  AUDIO_ALIGNING --> FAILED: alineación fallida
+  COMPILING --> FAILED: diagnóstico del compilador
+  PREVIEW_RENDERING --> FAILED: error del render de vista previa
+  RENDERING --> FAILED: error del render final
+  QUALITY_CHECKING --> NEEDS_REPAIR: reporte fallido o salida inválida
+  FINAL_VALIDATING --> NEEDS_REPAIR: reporte fallido o salida inválida
+  WAITING_FOR_AUTH --> PLANNING: retry sin plan
+  WAITING_FOR_QUOTA --> PLANNING: retry sin plan
+  NEEDS_REPAIR --> PLANNING: retry creativo sin plan
+  FAILED --> PLANNING: retry creativo sin plan
+  FAILED --> PLAN_VALIDATED: retry con plan o edición
+  NEEDS_REPAIR --> PLAN_VALIDATED: retry con plan o edición
+  WAITING_FOR_ASSET --> PLAN_VALIDATED: edición o retry con plan
+  WAITING_FOR_ASSET --> PLANNING: retry creativo sin plan
+  CREATED --> CANCELLED: POST cancel, también válido desde otros estados no terminales
+  COMPLETED --> [*]
+  CANCELLED --> [*]
+  classDef verified fill:#dcfce7,stroke:#15803d,color:#17231b
+  classDef partial fill:#fef3c7,stroke:#b45309,color:#31230c
+  classDef defective fill:#fee2e2,stroke:#b91c1c,color:#331411
+  classDef absent fill:#f1f5f9,stroke:#64748b,color:#213040
+  class CREATED,PLAN_VALIDATED,AUDIO_GENERATING,AUDIO_ALIGNING,AUDIO_READY,COMPILING,COMPILED,PREVIEW_RENDERING,PREVIEW_READY,QUALITY_CHECKING,QUALITY_APPROVED,RENDERING,FINAL_VALIDATING,COMPLETED,CANCELLED verified
+  class PLANNING,WAITING_FOR_AUTH,WAITING_FOR_QUOTA partial
+  class FAILED,NEEDS_REPAIR defective
+  class WAITING_FOR_ASSET absent
+  note right of PLAN_VALIDATED
+    El guardado creativo activa audio/render sin una pausa de revisión.
+    Con plan válido, start/retry reutilizan la revisión disponible.
+    Reintentar una plantilla sin plan vuelve a resolverla.
+  end note
+  note right of FAILED
+    Cualquier etapa con job admite los estados bloqueados por resultado.
+    Una salida incoherente entra a NEEDS_REPAIR.
+    Un reintento técnico del mismo job puede conservar el estado.
+    Cualquier bloqueo es editable; su retry usa el plan si existe.
+  end note
+  note right of WAITING_FOR_ASSET
+    Estado aceptado por el dominio, sin productor integrado
+    de solicitudes de recurso en Nueva producción.
+  end note
+  note left of COMPLETED
+    Verde: evidencia local/histórica. Amarillo: verificación parcial.
+    Rojo: rutas de fallo o reparación. Gris: definición sin productor integrado.
+  end note

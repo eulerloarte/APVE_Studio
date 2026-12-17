@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.apve.invalid/v1/narration-timeline.schema.json",
+  "title": "NarrationTimeline",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "speechRevision",
+    "audioMode",
+    "durationUs",
+    "status",
+    "diagnostics"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "speechRevision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "audioMode": {
+      "type": "string",
+      "enum": [
+        "none",
+        "generated",
+        "imported"
+      ]
+    },
+    "durationUs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 7200000000
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "READY",
+        "BLOCKED_REVIEW",
+        "BLOCKED_DURATION"
+      ]
+    },
+    "manifest": {
+      "$ref": "https://schemas.apve.invalid/v1/audio-manifest.schema.json"
+    },
+    "alignment": {
+      "$ref": "https://schemas.apve.invalid/v1/word-alignment.schema.json"
+    },
+    "captionPlan": {
+      "$ref": "https://schemas.apve.invalid/v1/caption-track.schema.json"
+    },
+    "calibration": {
+      "$ref": "https://schemas.apve.invalid/v1/narration-timeline.schema.json#/$defs/DurationCalibration"
+    },
+    "acoustics": {
+      "$ref": "https://schemas.apve.invalid/v1/narration-timeline.schema.json#/$defs/AcousticValidation"
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.apve.invalid/v1/common.schema.json#/$defs/Diagnostic"
+      },
+      "maxItems": 4000
+    }
+  },
+  "allOf": [{
+    "if": {"properties": {"audioMode": {"const": "none"}}},
+    "then": {"not": {"anyOf": [
+      {"required": ["manifest"], "properties": {"manifest": {}}},
+      {"required": ["alignment"], "properties": {"alignment": {}}},
+      {"required": ["captionPlan"], "properties": {"captionPlan": {}}},
+      {"required": ["calibration"], "properties": {"calibration": {}}},
+      {"required": ["acoustics"], "properties": {"acoustics": {}}}
+    ]}},
+    "else": {"required": ["manifest", "alignment", "acoustics"], "properties": {
+      "manifest": {}, "alignment": {}, "acoustics": {}
+    }}
+  }],
+  "$defs": {
+    "DurationCalibration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "originalDurationUs",
+        "originalSpeed",
+        "adjustedSpeed"
+      ],
+      "properties": {
+        "originalDurationUs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7200000000
+        },
+        "originalSpeed": {
+          "type": "number",
+          "minimum": 0.75,
+          "maximum": 1.25
+        },
+        "adjustedSpeed": {
+          "type": "number",
+          "minimum": 0.75,
+          "maximum": 1.25
+        }
+      }
+    },
+    "AcousticValidation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coverage",
+        "peakDbfs",
+        "clippedSamples",
+        "frames",
+        "durationDeltaUs",
+        "perceptualReview"
+      ],
+      "properties": {
+        "coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "peakDbfs": {
+          "type": "number",
+          "minimum": -200,
+          "maximum": 0
+        },
+        "clippedSamples": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 350000000
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 350000000
+        },
+        "durationDeltaUs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7200000000
+        },
+        "perceptualReview": {
+          "const": "PENDING"
+        }
+      }
+    }
+  }
+}

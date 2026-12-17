@@ -1,0 +1,19 @@
+{
+  "status": "VALIDATED",
+  "checks": [
+    "checkpoint-lineage",
+    "literal-fidelity",
+    "factual-verification",
+    "audio-and-duration",
+    "requirements",
+    "continuity",
+    "registry",
+    "semantic-anchors",
+    "synchronization",
+    "visual-coverage",
+    "compiler-contract"
+  ],
+  "diagnostics": [],
+  "semantic": "REVIEW_REQUIRED",
+  "perceptual": "REVIEW_REQUIRED"
+}

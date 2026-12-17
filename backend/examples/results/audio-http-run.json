@@ -1,0 +1,37 @@
+{
+  "productionId": "1b4f498b-af37-4643-88be-f7f559f5bdf9",
+  "statesObserved": [
+    "AUDIO_GENERATING",
+    "AUDIO_ALIGNING",
+    "PREVIEW_RENDERING",
+    "RENDERING",
+    "FINAL_VALIDATING",
+    "COMPLETED"
+  ],
+  "audioMethod": "forced",
+  "artifactKinds": [
+    "alignment",
+    "audio",
+    "captions",
+    "compiled",
+    "final",
+    "narration",
+    "preview",
+    "quality",
+    "voice"
+  ],
+  "anchorWord": {
+    "wordId": "tecnologia-w5",
+    "segmentId": "tecnologia",
+    "position": 4,
+    "original": "30%",
+    "normalized": "treinta por ciento",
+    "startUs": 2083000,
+    "endUs": 3164000,
+    "status": "aligned",
+    "provenance": "whisperx:ctc:known-script",
+    "confidence": 0.9263333333333333
+  },
+  "recordCount": 14,
+  "anchorFrame": 62
+}

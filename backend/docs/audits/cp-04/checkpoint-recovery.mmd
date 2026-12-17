@@ -1,0 +1,10 @@
+flowchart TD
+  result["Resultado T06 y registro fijados"] --> sync["Validar sincronización T07"]
+  sync --> gate["Validar T08"]
+  gate -->|Válido| ready["PLAN_VALIDATED"]
+  gate -->|Defecto exclusivo de T07| blocked["NEEDS_REPAIR y diagnóstico persistido"]
+  gate -->|Otro propietario| owner["Corregir la unidad propietaria"]
+  blocked --> retry["Reintentar con la misma narrativa y shots"]
+  retry --> local["Única resincronización determinista"]
+  local --> gate
+  gate -->|Defecto persistente| stop["Bloqueo explícito"]

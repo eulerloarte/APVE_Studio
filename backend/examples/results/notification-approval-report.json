@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "notification-banner-approval-1.1.0",
+  "status": "passed",
+  "findings": [],
+  "durationInFrames": 150,
+  "measurements": {
+    "resourceId": "interface.notification-banner",
+    "resourceVersion": "1.1.0",
+    "resourceContentHash": "ae51b0a9bf179a5cc7e2e3fe4e6cab0de14c5e4216f9a9b75dd312562d945907",
+    "reviewedFrame": 115,
+    "fps": 30,
+    "width": 540,
+    "height": 960,
+    "reviewPlan": "../notification-review.json",
+    "reviewPlanSha256": "2737eb25f3d31fe6122512af566ed0306309da99ed4cd4e3de1a3c90bebdd831",
+    "reviewSnapshotId": "registry-537ea7fe4e55898acd59f960dee82c2138b31e32858a53300aea1502e703e04d",
+    "reviewSourceHash": "6b1562dff03857b525bda0cd7c2398abce78e32fa1ada53fe207b414dd34cf47",
+    "sample": "notification-review.png",
+    "sampleSha256": "72294b98491128c38681b2db07c262e6bc61bfcef9f019b550064096d3c21add",
+    "level": "success",
+    "checks": [
+      "El título y el mensaje son legibles a escala 0,5.",
+      "El icono y el color indican éxito.",
+      "La notificación conserva el margen vertical y no se superpone al diagrama."
+    ]
+  }
+}

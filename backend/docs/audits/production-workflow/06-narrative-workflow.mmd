@@ -1,0 +1,24 @@
+flowchart TD
+    Brief["Production Brief · prompt, descripción, guion y datos complementarios"]
+    Inputs["Fuentes literales y segmentos de texto · offsets Unicode"]
+    Mode{"Modo y acción"}
+    Deterministic["Manual o Plantilla · composición aportada o parametrizada"]
+    Assisted["Asistido · el turno creativo vigente propone intención, referencias y composición"]
+    Assign["Reconstruir guion exacto · asignar en orden y respetar silencios"]
+    Graph["StoryBeats → Scene Requirements → escenas → encuadres"]
+    Check{"¿Cobertura, referencias y datos válidos?"}
+    Error["Diagnóstico de entrada o NEEDS_REPAIR"]
+    Saved["Creative Plan versionado · PLAN_VALIDATED"]
+    Approval["Aprobación o continuidad según la política vigente"]
+    Audio["Audio · texto por escena y alineación medida"]
+    Compile["Scene Compiler · validar trazabilidad y resolver el reloj audiovisual"]
+    Router["Contrato neutral para Creative Router en la siguiente fase"]
+    Brief --> Inputs --> Mode
+    Mode --> Deterministic --> Assign
+    Mode --> Assisted --> Assign
+    Assign --> Graph --> Check
+    Check -->|Incompatibilidad| Error
+    Check -->|Válido| Saved --> Approval
+    Approval -->|Procesar audio| Audio --> Compile
+    Approval -->|Audio omitido| Compile
+    Graph -.-> Router

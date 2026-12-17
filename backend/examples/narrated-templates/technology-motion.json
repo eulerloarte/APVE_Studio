@@ -1,0 +1,320 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Del comando al fotograma",
+  "narrative": "Demostración original del flujo audiovisual programático. Las cifras son sintéticas y se usan para ilustrar estados.",
+  "scenes": [
+    {
+      "id": "comando",
+      "narrativePurpose": "comando",
+      "strategy": "template",
+      "targetDurationSeconds": 13,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Del comando\nal fotograma",
+            "kicker": "INGENIERÍA AUDIOVISUAL",
+            "subtitle": "Un plan JSON puede dirigir una producción completa."
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "interface.terminal",
+          "version": "1.0.0",
+          "props": {
+            "title": "apve · terminal",
+            "lines": [
+              "$ apve compile demo.json",
+              "✓ recursos verificados",
+              "✓ timeline: 2 400 fotogramas",
+              "$ apve render timeline.json"
+            ]
+          },
+          "id": "terminal"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      },
+      "template": {
+        "componentId": "template.technology",
+        "version": "2.0.0"
+      },
+      "narration": "Una producción audiovisual puede empezar con una descripción y terminar en una secuencia de imágenes. El plan organiza escenas, duraciones y movimientos para que el resultado se pueda producir de nuevo."
+    },
+    {
+      "id": "equipo",
+      "narrativePurpose": "equipo",
+      "strategy": "template",
+      "targetDurationSeconds": 13,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Recursos que\nse reutilizan",
+            "kicker": "BIBLIOTECA",
+            "subtitle": "Cada componente guarda una versión y un contrato."
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "interface.dashboard",
+          "version": "1.0.0",
+          "props": {
+            "title": "Biblioteca audiovisual",
+            "items": [
+              {
+                "label": "Terminal",
+                "detail": "Texto basado en fotogramas"
+              },
+              {
+                "label": "Personaje",
+                "detail": "Identidad persistente"
+              },
+              {
+                "label": "Escenario 3D",
+                "detail": "Geometría procedural"
+              },
+              {
+                "label": "Subtítulo",
+                "detail": "Texto en zona segura"
+              }
+            ]
+          },
+          "id": "panel"
+        },
+        {
+          "componentId": "character.pixel",
+          "version": "1.0.0",
+          "props": {
+            "name": "Nora",
+            "action": "Walk"
+          },
+          "id": "actor"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      },
+      "template": {
+        "componentId": "template.technology",
+        "version": "2.0.0"
+      },
+      "narration": "La biblioteca reúne componentes que ya tienen propiedades y acciones definidas. Podemos combinar una terminal, un personaje y un panel en la misma historia, y volver a usarlos con otros datos."
+    },
+    {
+      "id": "datos",
+      "narrativePurpose": "datos",
+      "strategy": "template",
+      "targetDurationSeconds": 14,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Los datos cuentan\nla historia",
+            "kicker": "DATOS SINTÉTICOS",
+            "subtitle": "Cada cifra conserva su unidad y procedencia."
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "data.bar-chart",
+          "version": "1.0.0",
+          "props": {
+            "source": "Serie de demostración APVE",
+            "synthetic": true,
+            "title": "Trabajos completados",
+            "unit": "tareas",
+            "period": "Cuatro ciclos de prueba",
+            "data": [
+              {
+                "label": "Inicio",
+                "value": 12
+              },
+              {
+                "label": "Cola",
+                "value": 28
+              },
+              {
+                "label": "Motor",
+                "value": 41
+              },
+              {
+                "label": "Entrega",
+                "value": 53
+              }
+            ]
+          },
+          "id": "chart"
+        },
+        {
+          "componentId": "data.kpi-widget",
+          "version": "1.0.0",
+          "props": {
+            "label": "Trabajos al final del ejemplo",
+            "value": 53,
+            "unit": "tareas",
+            "source": "Serie de demostración APVE",
+            "synthetic": true
+          },
+          "id": "metric"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      },
+      "template": {
+        "componentId": "template.technology",
+        "version": "2.0.0"
+      },
+      "narration": "En este ejemplo sintético, los trabajos completados aumentan a medida que avanza el proceso. El gráfico compara las etapas sobre la misma escala, hasta llegar a cincuenta y tres en la entrega."
+    },
+    {
+      "id": "ciudad",
+      "narrativePurpose": "ciudad",
+      "strategy": "template",
+      "targetDurationSeconds": 12,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Una ciudad\nde código",
+            "kicker": "TRES DIMENSIONES",
+            "subtitle": "Edificios, luces y vehículos salen de la misma semilla."
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "environment.procedural-city",
+          "version": "1.0.0",
+          "props": {
+            "seed": 147,
+            "lighting": "dusk"
+          },
+          "id": "world"
+        }
+      ],
+      "transition": {
+        "kind": "slide",
+        "durationInFrames": 14
+      },
+      "camera": {
+        "preset": "camera.dolly-forward"
+      },
+      "template": {
+        "componentId": "template.technology",
+        "version": "2.0.0"
+      },
+      "narration": "La ciudad parte de una semilla fija. Así, el escenario conserva la posición de sus edificios y vehículos, mientras la cámara cambia el encuadre en los fotogramas previstos por el plan."
+    },
+    {
+      "id": "cola",
+      "narrativePurpose": "cola",
+      "strategy": "template",
+      "targetDurationSeconds": 13,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Cada etapa\ntiene un estado",
+            "kicker": "PRODUCCIÓN",
+            "subtitle": "El trabajo puede observarse desde la entrada hasta la salida."
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "interface.flow-diagram",
+          "version": "1.0.0",
+          "props": {
+            "title": "Secuencia de trabajo",
+            "items": [
+              {
+                "label": "Plan",
+                "detail": "Selección de recursos"
+              },
+              {
+                "label": "Compilación",
+                "detail": "Validación y fotogramas"
+              },
+              {
+                "label": "Render",
+                "detail": "Composición reproducible"
+              },
+              {
+                "label": "Control",
+                "detail": "Códec, tamaño y duración"
+              }
+            ]
+          },
+          "id": "panel"
+        }
+      ],
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      },
+      "template": {
+        "componentId": "template.technology",
+        "version": "2.0.0"
+      },
+      "narration": "El plan pasa a compilación, se genera una vista previa y se revisa el resultado. Cada etapa registra qué versión de los recursos utilizó, de modo que siempre podamos rastrear su origen."
+    },
+    {
+      "id": "salida",
+      "narrativePurpose": "salida",
+      "strategy": "template",
+      "targetDurationSeconds": 15,
+      "layers": [
+        {
+          "componentId": "typography.animated-title",
+          "version": "1.0.0",
+          "props": {
+            "text": "Una salida\nreproducible",
+            "kicker": "ENTREGA",
+            "subtitle": "MP4 vertical · H.264 · 30 fotogramas por segundo"
+          },
+          "id": "heading"
+        },
+        {
+          "componentId": "interface.terminal",
+          "version": "1.0.0",
+          "props": {
+            "title": "apve · salida",
+            "lines": [
+              "✓ 1080 × 1920",
+              "✓ 30 fps",
+              "✓ H.264 / AAC",
+              "✓ render finalizado"
+            ]
+          },
+          "id": "terminal"
+        },
+        {
+          "componentId": "typography.call-to-action",
+          "version": "1.0.0",
+          "props": {
+            "text": "Compón la siguiente historia"
+          },
+          "id": "action"
+        }
+      ],
+      "transition": {
+        "kind": "wipe",
+        "durationInFrames": 20
+      },
+      "template": {
+        "componentId": "template.technology",
+        "version": "2.0.0"
+      },
+      "narration": "Al final, el sistema entrega un video vertical que conserva la secuencia aprobada. Para preparar otra producción, podemos conservar las piezas reutilizables y cambiar el texto, los datos o la dirección de cada escena."
+    }
+  ]
+}

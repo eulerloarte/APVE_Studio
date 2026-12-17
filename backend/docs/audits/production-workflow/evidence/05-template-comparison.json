@@ -1,0 +1,281 @@
+{
+  "2.0.0": {
+    "request": {
+      "projectId": "<proyecto-aislado>",
+      "brief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Consumo del turno",
+        "objective": "Comparar dos lecturas de consumo",
+        "audience": "Equipo de operaciones",
+        "language": "es-PE",
+        "targetDurationSeconds": 75,
+        "mode": "TEMPLATE",
+        "audioMode": "none",
+        "datasets": [
+          {
+            "schemaVersion": "1.0.0",
+            "id": "dataset-281deabcd131166aab771d14a61af61eff8cc715abc660758953e7536891f202",
+            "title": "Consumo del turno",
+            "columns": [
+              {
+                "key": "mes",
+                "label": "Mes",
+                "kind": "category"
+              },
+              {
+                "key": "energia",
+                "label": "Energia",
+                "kind": "number",
+                "unit": "kWh"
+              }
+            ],
+            "rows": [
+              {
+                "mes": "Enero",
+                "energia": 35
+              },
+              {
+                "mes": "Febrero",
+                "energia": 29
+              }
+            ],
+            "source": {
+              "name": "Medidor de campo"
+            }
+          }
+        ],
+        "template": {
+          "componentId": "template.data-story",
+          "version": "2.0.0"
+        }
+      }
+    },
+    "plan": {
+      "title": "Ciudades en los datos",
+      "opening": {
+        "text": "Ciudades\nen los datos",
+        "kicker": "GEOMETRÍA PROCEDURAL",
+        "subtitle": "Un entorno ficticio para interpretar datos territoriales."
+      },
+      "datasetIds": [],
+      "chartScene": {
+        "id": "produccion",
+        "narrativePurpose": "produccion",
+        "strategy": "template",
+        "targetDurationSeconds": 15.0,
+        "layers": [
+          {
+            "componentId": "typography.animated-title",
+            "version": "1.0.0",
+            "props": {
+              "text": "Cuatro zonas,\ncuatro medidas",
+              "kicker": "DATOS SINTÉTICOS"
+            },
+            "id": "heading"
+          },
+          {
+            "componentId": "data.bar-chart-3d",
+            "version": "1.0.0",
+            "props": {
+              "source": "Serie de demostración APVE",
+              "synthetic": true,
+              "values": [
+                31,
+                49,
+                27,
+                66
+              ],
+              "labels": [
+                "Norte",
+                "Este",
+                "Sur",
+                "Oeste"
+              ],
+              "unit": "unidades"
+            },
+            "id": "graph"
+          }
+        ],
+        "narration": "Ahora comparamos cuatro zonas con datos sintéticos. Cada altura representa una cantidad en la misma unidad. Podemos reconocer qué zona tiene un valor mayor, porque todas parten de la misma base y comparten una escala.",
+        "template": {
+          "componentId": "template.data-story",
+          "version": "2.0.0"
+        },
+        "transition": {
+          "kind": "fade",
+          "durationInFrames": 14
+        }
+      }
+    },
+    "compiledChart": {
+      "id": "produccion:graph",
+      "startFrame": 900,
+      "durationInFrames": 450,
+      "layer": 1,
+      "component": {
+        "componentId": "data.bar-chart-3d",
+        "version": "1.0.0"
+      },
+      "props": {
+        "source": "Serie de demostración APVE",
+        "synthetic": true,
+        "values": [
+          31,
+          49,
+          27,
+          66
+        ],
+        "labels": [
+          "Norte",
+          "Este",
+          "Sur",
+          "Oeste"
+        ],
+        "unit": "unidades"
+      },
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      }
+    }
+  },
+  "3.0.0": {
+    "request": {
+      "projectId": "<proyecto-aislado>",
+      "brief": {
+        "schemaVersion": "1.0.0",
+        "topic": "Consumo del turno",
+        "objective": "Comparar dos lecturas de consumo",
+        "audience": "Equipo de operaciones",
+        "language": "es-PE",
+        "targetDurationSeconds": 75,
+        "mode": "TEMPLATE",
+        "audioMode": "none",
+        "datasets": [
+          {
+            "schemaVersion": "1.0.0",
+            "id": "dataset-281deabcd131166aab771d14a61af61eff8cc715abc660758953e7536891f202",
+            "title": "Consumo del turno",
+            "columns": [
+              {
+                "key": "mes",
+                "label": "Mes",
+                "kind": "category"
+              },
+              {
+                "key": "energia",
+                "label": "Energia",
+                "kind": "number",
+                "unit": "kWh"
+              }
+            ],
+            "rows": [
+              {
+                "mes": "Enero",
+                "energia": 35
+              },
+              {
+                "mes": "Febrero",
+                "energia": 29
+              }
+            ],
+            "source": {
+              "name": "Medidor de campo"
+            }
+          }
+        ],
+        "template": {
+          "componentId": "template.data-story",
+          "version": "3.0.0"
+        },
+        "templateParameters": {
+          "labelColumn": "mes",
+          "valueColumn": "energia",
+          "s1.l1.text": "Lecturas del medidor",
+          "s3.l1.text": "Consumo por mes",
+          "s3.narration": "Enero registró treinta y cinco y febrero veintinueve kilovatios hora."
+        }
+      }
+    },
+    "plan": {
+      "title": "Consumo del turno",
+      "opening": {
+        "text": "Lecturas del medidor"
+      },
+      "datasetIds": [
+        "dataset-281deabcd131166aab771d14a61af61eff8cc715abc660758953e7536891f202"
+      ],
+      "chartScene": {
+        "id": "produccion",
+        "narrativePurpose": "Escena 3",
+        "strategy": "template",
+        "targetDurationSeconds": 15.0,
+        "layers": [
+          {
+            "componentId": "typography.animated-title",
+            "version": "1.0.0",
+            "props": {
+              "text": "Consumo por mes"
+            },
+            "id": "heading"
+          },
+          {
+            "componentId": "data.bar-chart-3d",
+            "version": "1.0.0",
+            "props": {
+              "unit": "kWh",
+              "source": "Medidor de campo",
+              "values": [
+                35,
+                29
+              ],
+              "labels": [
+                "Enero",
+                "Febrero"
+              ]
+            },
+            "id": "graph"
+          }
+        ],
+        "narration": "Enero registró treinta y cinco y febrero veintinueve kilovatios hora.",
+        "template": {
+          "componentId": "template.data-story",
+          "version": "3.0.0"
+        },
+        "transition": {
+          "kind": "fade",
+          "durationInFrames": 14
+        },
+        "datasetIds": [
+          "dataset-281deabcd131166aab771d14a61af61eff8cc715abc660758953e7536891f202"
+        ]
+      }
+    },
+    "compiledChart": {
+      "id": "produccion:graph",
+      "startFrame": 900,
+      "durationInFrames": 450,
+      "layer": 1,
+      "component": {
+        "componentId": "data.bar-chart-3d",
+        "version": "1.0.0"
+      },
+      "props": {
+        "unit": "kWh",
+        "source": "Medidor de campo",
+        "values": [
+          35,
+          29
+        ],
+        "labels": [
+          "Enero",
+          "Febrero"
+        ]
+      },
+      "transition": {
+        "kind": "fade",
+        "durationInFrames": 14
+      }
+    }
+  }
+}

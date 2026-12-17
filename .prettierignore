@@ -1,0 +1,4 @@
+pnpm-lock.yaml
+backend/contracts/generated/
+backend/contracts/schemas/
+backend/verification/formal/states/

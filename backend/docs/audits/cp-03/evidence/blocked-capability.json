@@ -1,0 +1,52 @@
+{
+  "status": "BLOCKED_CAPABILITY",
+  "requests": [
+    {
+      "schemaVersion": "1.0.0",
+      "id": "cinema-23e895ad3ae9b422141ea356",
+      "productionId": "cp03-fixture",
+      "sceneId": "exchange",
+      "narrativeNeed": "Cubrir requisitos visuales validados de la escena exchange",
+      "justification": "Sin candidato compatible: map-topology",
+      "alternatives": [],
+      "propsSchema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "capabilities": [
+        "map-topology"
+      ],
+      "actions": [],
+      "technicalConstraints": [
+        "Identificar los valores como datos sintéticos."
+      ],
+      "budget": {
+        "maxCalls": 0,
+        "maxRepairs": 0,
+        "targetTokens": 0,
+        "maxCandidates": 0,
+        "maxContextTokens": 0,
+        "maxSeconds": 1,
+        "maxConcurrency": 1,
+        "allowAssetExtension": false
+      },
+      "acceptanceCriteria": [
+        "Verificar cobertura declarativa de map-topology"
+      ],
+      "status": "REQUESTED"
+    }
+  ],
+  "usage": {
+    "schemaVersion": "1.0.0",
+    "mode": "ASSISTED",
+    "productionId": "cp03-fixture",
+    "creativeCalls": 1,
+    "repairs": 0,
+    "contextTokensEstimated": 3465,
+    "inputTokens": null,
+    "cachedInputTokens": null,
+    "outputTokens": null,
+    "llmApiCostUsd": null,
+    "audioApiCostUsd": 0
+  }
+}

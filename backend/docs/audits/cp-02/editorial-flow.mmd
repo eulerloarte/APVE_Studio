@@ -1,0 +1,15 @@
+flowchart TD
+  brief["ProductionBrief y recursos autorizados"] --> t00["T00 · Normalized Production Brief"]
+  t00 --> mode{"Origen narrativo"}
+  mode -->|Guion definitivo en Asistido| source["Narrativa local"]
+  mode -->|Asistido| t01["T01 · Resolver de CP-01 y un turno global"]
+  t01 --> plan["CreativePlan, NarrativeLayout y relaciones"]
+  source --> plan
+  plan --> ledger["Claims Ledger y clasificación editorial"]
+  evidence["Datasets y extractos autorizados"] --> ledger
+  ledger -->|Contradicción o falta de respaldo requerido| review["BLOCKED_REVIEW"]
+  ledger -->|Validado| t02["T02 · Speech Script y Duration Budget"]
+  t02 --> t03["T03 · Audio Artifact, Word Timeline y Caption Plan"]
+  t03 -->|Validado| handoff["Composición visual con reloj medido y hechos verificados"]
+  handoff --> approved["Plan validado · render con la misma voz según la política de ejecución"]
+  t03 -->|Duración o señal fuera de política| blocked["BLOCKED_DURATION o BLOCKED_REVIEW"]

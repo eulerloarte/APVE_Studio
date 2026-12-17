@@ -1,0 +1,439 @@
+[
+  {
+    "id": "creative-director",
+    "version": "1.0.0",
+    "description": "Define una dirección visual mediante recursos aprobados.",
+    "activation": [
+      "plan"
+    ],
+    "scope": "creative",
+    "context": {
+      "tasks": [
+        "T04",
+        "T06"
+      ],
+      "primaryTasks": [
+        "T04"
+      ],
+      "typologies": [
+        "*"
+      ],
+      "capabilities": [],
+      "decisions": [],
+      "dependencies": [],
+      "references": [
+        "creative-plan",
+        "scene-requirement"
+      ],
+      "mandatoryInstructions": "SKILL.md",
+      "estimatedTokens": 138
+    }
+  },
+  {
+    "id": "narrative-planner",
+    "version": "1.0.0",
+    "description": "Estructura el guion en un arco breve con objetivos verificables.",
+    "activation": [
+      "automatic"
+    ],
+    "scope": "creative",
+    "context": {
+      "tasks": [
+        "T01",
+        "T02"
+      ],
+      "primaryTasks": [
+        "T01",
+        "T02"
+      ],
+      "typologies": [
+        "*"
+      ],
+      "capabilities": [],
+      "decisions": [],
+      "dependencies": [],
+      "references": [
+        "creative-narrative",
+        "narrative-layout"
+      ],
+      "mandatoryInstructions": "SKILL.md",
+      "estimatedTokens": 232
+    }
+  },
+  {
+    "id": "scene-planner",
+    "version": "1.0.0",
+    "description": "Asigna propósito, composición y duración a cada escena.",
+    "activation": [
+      "plan",
+      "repair"
+    ],
+    "scope": "creative",
+    "context": {
+      "tasks": [
+        "T06",
+        "T07"
+      ],
+      "primaryTasks": [
+        "T06"
+      ],
+      "typologies": [
+        "*"
+      ],
+      "capabilities": [],
+      "decisions": [],
+      "dependencies": [],
+      "references": [
+        "scene-requirement",
+        "creative-plan"
+      ],
+      "mandatoryInstructions": "SKILL.md",
+      "estimatedTokens": 147
+    }
+  },
+  {
+    "id": "video-dsl",
+    "version": "1.0.0",
+    "description": "Formula decisiones declarativas compatibles con el compilador.",
+    "activation": [
+      "plan",
+      "repair"
+    ],
+    "scope": "creative",
+    "context": {
+      "tasks": [
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "primaryTasks": [
+        "T08"
+      ],
+      "typologies": [
+        "*"
+      ],
+      "capabilities": [],
+      "decisions": [],
+      "dependencies": [],
+      "references": [
+        "creative-plan",
+        "compiled-video-dsl",
+        "semantic-anchor"
+      ],
+      "mandatoryInstructions": "SKILL.md",
+      "estimatedTokens": 139
+    }
+  },
+  {
+    "id": "asset-discovery",
+    "version": "1.0.0",
+    "description": "Elige recursos del catálogo y detecta necesidades sin cobertura.",
+    "activation": [
+      "plan",
+      "repair"
+    ],
+    "scope": "creative",
+    "context": {
+      "tasks": [
+        "T05",
+        "T06"
+      ],
+      "primaryTasks": [
+        "T05"
+      ],
+      "typologies": [
+        "*"
+      ],
+      "capabilities": [],
+      "decisions": [
+        "asset"
+      ],
+      "dependencies": [],
+      "references": [
+        "resource-manifest",
+        "scene-requirement"
+      ],
+      "mandatoryInstructions": "SKILL.md",
+      "estimatedTokens": 137
+    }
+  },
+  {
+    "id": "data-storytelling",
+    "version": "1.0.0",
+    "description": "Representa valores y fuentes con escalas y etiquetas legibles.",
+    "activation": [
+      "dataset"
+    ],
+    "scope": "creative",
+    "context": {
+      "tasks": [
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ],
+      "primaryTasks": [],
+      "typologies": [
+        "analisis-y-guia"
+      ],
+      "capabilities": [
+        "chart",
+        "data",
+        "kpi"
+      ],
+      "decisions": [
+        "data",
+        "source"
+      ],
+      "dependencies": [
+        "video-dsl"
+      ],
+      "references": [
+        "dataset",
+        "resource-manifest"
+      ],
+      "mandatoryInstructions": "SKILL.md",
+      "estimatedTokens": 143
+    }
+  },
+  {
+    "id": "motion-design",
+    "version": "1.0.0",
+    "description": "Emplea acciones y transiciones con un propósito visual.",
+    "activation": [
+      "motion"
+    ],
+    "scope": "creative",
+    "context": {
+      "tasks": [
+        "T06",
+        "T07"
+      ],
+      "primaryTasks": [
+        "T07"
+      ],
+      "typologies": [
+        "*"
+      ],
+      "capabilities": [
+        "motion"
+      ],
+      "decisions": [
+        "transition"
+      ],
+      "dependencies": [
+        "video-dsl"
+      ],
+      "references": [
+        "semantic-anchor",
+        "creative-plan"
+      ],
+      "mandatoryInstructions": "SKILL.md",
+      "estimatedTokens": 118
+    }
+  },
+  {
+    "id": "procedural-3d",
+    "version": "1.0.0",
+    "description": "Selecciona escenarios, cámaras y movimientos 3D disponibles.",
+    "activation": [
+      "three-d"
+    ],
+    "scope": "creative",
+    "context": {
+      "tasks": [
+        "T04",
+        "T06",
+        "T07"
+      ],
+      "primaryTasks": [],
+      "typologies": [
+        "*"
+      ],
+      "capabilities": [
+        "world"
+      ],
+      "decisions": [
+        "camera"
+      ],
+      "dependencies": [
+        "video-dsl"
+      ],
+      "references": [
+        "resource-manifest",
+        "creative-plan"
+      ],
+      "mandatoryInstructions": "SKILL.md",
+      "estimatedTokens": 131
+    }
+  },
+  {
+    "id": "character-animation",
+    "version": "1.0.0",
+    "description": "Mantiene consistencia de personaje y acciones compatibles.",
+    "activation": [
+      "character"
+    ],
+    "scope": "creative",
+    "context": {
+      "tasks": [
+        "T06",
+        "T07"
+      ],
+      "primaryTasks": [],
+      "typologies": [
+        "*"
+      ],
+      "capabilities": [
+        "character"
+      ],
+      "decisions": [
+        "continuity"
+      ],
+      "dependencies": [
+        "video-dsl"
+      ],
+      "references": [
+        "resource-manifest",
+        "creative-plan"
+      ],
+      "mandatoryInstructions": "SKILL.md",
+      "estimatedTokens": 119
+    }
+  },
+  {
+    "id": "component-builder",
+    "version": "1.0.0",
+    "description": "Define el trabajo técnico de un recurso audiovisual revisado.",
+    "activation": [
+      "asset-development"
+    ],
+    "scope": "development",
+    "context": {
+      "tasks": [
+        "asset-development"
+      ],
+      "primaryTasks": [],
+      "typologies": [
+        "*"
+      ],
+      "capabilities": [],
+      "decisions": [],
+      "dependencies": [],
+      "references": [
+        "resource-manifest",
+        "asset-request"
+      ],
+      "mandatoryInstructions": "SKILL.md",
+      "estimatedTokens": 144
+    }
+  },
+  {
+    "id": "visual-qa",
+    "version": "1.0.0",
+    "description": "Describe problemas artísticos observables por escena y fotograma.",
+    "activation": [
+      "review"
+    ],
+    "scope": "creative",
+    "context": {
+      "tasks": [
+        "review"
+      ],
+      "primaryTasks": [],
+      "typologies": [
+        "*"
+      ],
+      "capabilities": [
+        "quality"
+      ],
+      "decisions": [],
+      "dependencies": [],
+      "references": [
+        "quality-report",
+        "compiled-video-dsl"
+      ],
+      "mandatoryInstructions": "SKILL.md",
+      "estimatedTokens": 147
+    }
+  },
+  {
+    "id": "architecture-review",
+    "version": "1.0.0",
+    "description": "Verifica límites del monorepo y dependencias entre módulos.",
+    "activation": [
+      "architecture"
+    ],
+    "scope": "development",
+    "context": {
+      "tasks": [
+        "architecture"
+      ],
+      "primaryTasks": [],
+      "typologies": [
+        "*"
+      ],
+      "capabilities": [],
+      "decisions": [],
+      "dependencies": [],
+      "references": [
+        "architecture/context-map"
+      ],
+      "mandatoryInstructions": "SKILL.md",
+      "estimatedTokens": 137
+    }
+  },
+  {
+    "id": "token-optimization",
+    "version": "1.0.0",
+    "description": "Reduce contextos y reparaciones manteniendo el contrato.",
+    "activation": [
+      "plan",
+      "repair"
+    ],
+    "scope": "creative",
+    "context": {
+      "tasks": [],
+      "primaryTasks": [],
+      "typologies": [
+        "*"
+      ],
+      "capabilities": [],
+      "decisions": [],
+      "dependencies": [],
+      "references": [
+        "creative-work-unit",
+        "usage-report"
+      ],
+      "mandatoryInstructions": "SKILL.md",
+      "estimatedTokens": 124
+    }
+  },
+  {
+    "id": "render-optimization",
+    "version": "1.0.0",
+    "description": "Mide caché y coste del render con entradas reproducibles.",
+    "activation": [
+      "performance"
+    ],
+    "scope": "development",
+    "context": {
+      "tasks": [
+        "performance"
+      ],
+      "primaryTasks": [],
+      "typologies": [
+        "*"
+      ],
+      "capabilities": [],
+      "decisions": [],
+      "dependencies": [],
+      "references": [
+        "render-manifest",
+        "registry-snapshot"
+      ],
+      "mandatoryInstructions": "SKILL.md",
+      "estimatedTokens": 132
+    }
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "state": "COMPLETED",
+  "approvalStatus": "PUBLISHED",
+  "requestId": "4d3b0a15-3d7a-4a0c-9f93-c8eb42b54a03",
+  "productionId": "b03ef014-068f-4082-8f93-4b898c04fdd4",
+  "absentBeforeApproval": true,
+  "registrySnapshot": {
+    "schemaVersion": "1.0.0",
+    "id": "registry-8c9d6f9b2daa19e52fa2c0bfca9b1db9b23b0aea76758d50d17d5187d2406c62",
+    "createdAt": "2026-11-29T13:40:37Z",
+    "resources": [
+      {
+        "resourceId": "interface.notification-banner",
+        "version": "1.1.0",
+        "contentHash": "ae51b0a9bf179a5cc7e2e3fe4e6cab0de14c5e4216f9a9b75dd312562d945907"
+      },
+      {
+        "resourceId": "typography.animated-title",
+        "version": "1.0.0",
+        "contentHash": "08324e7cc4fb133430af35bd0306c6ef9883ef79067c329cc8ff5f4c1860bb0e"
+      }
+    ]
+  },
+  "compiledSha256": "015f1079b6eb7e19b87c9e97ad9ec5a17c302746bf6f18ab50fb34365166b562",
+  "finalSha256": "02c58459097bf074cb3a0a3de693a223f6c1b87f4ba2fb6c939f8550fb943866",
+  "qualitySha256": "7b1998e8f1e7da3df42c964567fe37d632afb00243cc6918516f290dfbcaafc3",
+  "qualityStatus": "passed",
+  "reviewedReuseFrame": 60,
+  "reuseFrameSha256": "25677b2f5a9ebcda174217a3f98acd789c29437174a8851f0a07183e77260b7d",
+  "notification": {
+    "level": "warning",
+    "title": "Revisión pendiente",
+    "message": "La solicitud de compra necesita la validación del responsable."
+  },
+  "license": "APVE-ORIGINAL"
+}
